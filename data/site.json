@@ -1,0 +1,68 @@
+{
+  "company": {
+    "name": "Zarvan Consultancy Services",
+    "shortName": "ZARVAN",
+    "subtitle": "CONSULTANCY SERVICES",
+    "tagline": "Perspective. Precision. Progress.",
+    "footerTagline": "Independent technical and commercial advisory for resource and infrastructure projects — from first idea to final decision.",
+    "location": "Kabul, Afghanistan",
+    "email": "hello@zarvan.consulting",
+    "phone": "[MISSING: verified telephone number]",
+    "address": "Kabul, Afghanistan",
+    "language": "English",
+    "description": "Independent technical and commercial advisory for resource and infrastructure projects."
+  },
+  "about": {
+    "eyebrow": "About Zarvan",
+    "title": "We make complex projects legible.",
+    "subtitle": "Zarvan Consultancy Services is an independent consultancy for resource and infrastructure projects, bringing disciplines that usually work apart into one coordinated view.",
+    "pillars": [
+      {
+        "title": "Independent",
+        "description": "No equity, no contractor ties. Our only interest is an accurate answer."
+      },
+      {
+        "title": "Integrated",
+        "description": "Geology, engineering, economics and community — modelled together."
+      },
+      {
+        "title": "Senior-led",
+        "description": "The people who scope your work are the people who deliver it."
+      }
+    ],
+    "storyEyebrow": "Our story",
+    "storyTitle": "Built around better decisions.",
+    "storyParagraphs": [
+      "[MISSING: verified company history and founder background]",
+      "With a multidisciplinary focus spanning mining, oil and gas, infrastructure, water, energy and environmental studies, we connect technical understanding with practical project decisions.",
+      "We believe good advice begins with careful questions, transparent assumptions and a sound understanding of context."
+    ],
+    "valuesEyebrow": "Our values",
+    "values": [
+      {
+        "number": "01",
+        "title": "Clarity",
+        "description": "Make findings and assumptions easy to understand."
+      },
+      {
+        "number": "02",
+        "title": "Rigour",
+        "description": "Examine the evidence and recognise its limits."
+      },
+      {
+        "number": "03",
+        "title": "Responsibility",
+        "description": "Consider people, resources and long-term consequences."
+      }
+    ],
+    "milestonesEyebrow": "Milestones",
+    "milestones": [],
+    "quote": "[MISSING: approved founder statement]",
+    "quoteAuthor": "[MISSING: founder name]"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk about your project.",
+    "subtitle": "Tell us about the project, the advice you need and the decision you are preparing to make."
+  }
+}

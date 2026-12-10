@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "mining-minerals",
+    "name": "Mining & Minerals",
+    "tag": "FROM EXPLORATION TO VALUE",
+    "image": "/images/mountains.webp",
+    "intro": "Understand the resource. Define the opportunity.",
+    "text": "Bring geological understanding, engineering judgement and commercial analysis together to inform mineral project decisions.",
+    "areas": [
+      "Geological mapping and exploration planning",
+      "Resource data review and interpretation",
+      "Mine planning and development studies",
+      "Mineral processing options",
+      "Technical and economic assessment"
+    ]
+  },
+  {
+    "slug": "oil-gas",
+    "name": "Oil & Gas",
+    "tag": "CLARITY BELOW THE SURFACE",
+    "image": "/images/oil.webp",
+    "intro": "A clearer view of subsurface potential.",
+    "text": "Connect exploration, development planning and project economics across the petroleum project lifecycle.",
+    "areas": [
+      "Exploration programme development",
+      "Seismic and subsurface study coordination",
+      "Field development planning",
+      "Production and infrastructure studies",
+      "Petroleum project economics"
+    ]
+  },
+  {
+    "slug": "infrastructure",
+    "name": "Infrastructure & Civil Engineering",
+    "tag": "BUILDING ON STRONG FOUNDATIONS",
+    "image": "/images/bridge.webp",
+    "intro": "Practical thinking for lasting infrastructure.",
+    "text": "Evaluate technical options and delivery requirements for infrastructure that supports communities and productive investment.",
+    "areas": [
+      "Concept and feasibility studies",
+      "Geotechnical study coordination",
+      "Infrastructure planning",
+      "Design review and project coordination",
+      "Construction monitoring frameworks"
+    ]
+  },
+  {
+    "slug": "water",
+    "name": "Water Resources",
+    "tag": "A RESOURCE WORTH PROTECTING",
+    "image": "/images/water.webp",
+    "intro": "Better information. Better water decisions.",
+    "text": "Understand water availability, demand and environmental constraints to support responsible planning.",
+    "areas": [
+      "Water resource assessments",
+      "Hydrogeological studies",
+      "Water supply planning",
+      "Water management strategies",
+      "Monitoring programme design"
+    ]
+  },
+  {
+    "slug": "energy",
+    "name": "Energy & Renewables",
+    "tag": "PLANNING THE ENERGY TRANSITION",
+    "image": "/images/energy.webp",
+    "intro": "Evaluate the possibilities of a changing energy landscape.",
+    "text": "Assess energy opportunities through technical studies, financial analysis and practical development planning.",
+    "areas": [
+      "Renewable energy feasibility",
+      "Energy demand and options analysis",
+      "Infrastructure and site assessment",
+      "Project financial modelling",
+      "Investment and delivery planning"
+    ]
+  },
+  {
+    "slug": "environment",
+    "name": "Environment & Sustainability",
+    "tag": "RESPONSIBILITY AT EVERY STAGE",
+    "image": "/images/forest.webp",
+    "intro": "Responsible development starts with understanding.",
+    "text": "Identify environmental and social considerations early and integrate them into project decisions.",
+    "areas": [
+      "Environmental and social baseline studies",
+      "Impact assessment coordination",
+      "Environmental management planning",
+      "Stakeholder engagement frameworks",
+      "Closure and rehabilitation planning"
+    ]
+  }
+]

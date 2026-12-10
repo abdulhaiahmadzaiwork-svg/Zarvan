@@ -1,0 +1,1 @@
+import{N as e}from"./index-DNa_TTn9.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`p-20 text-center`,children:`Something went wrong.`});export{n as errorComponent};

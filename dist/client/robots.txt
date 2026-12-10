@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://zarvan-project-intelligence-khan.nicelyric128.chatgpt.site/sitemap.xml

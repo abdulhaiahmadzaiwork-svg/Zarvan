@@ -1,0 +1,50 @@
+[
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Copper–gold feasibility",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Feasibility Studies",
+    "sector": "Mining & Minerals",
+    "summary": "Integrated scoping and pre-feasibility evaluation aligning mine plan, processing route, and infrastructure capital."
+  },
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Lithium portfolio valuation",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Project Economics",
+    "sector": "Mining & Minerals",
+    "summary": "Multi-asset discounted cash-flow modelling and price/cost sensitivity review for an institutional investment committee."
+  },
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Independent engineer review",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Due Diligence",
+    "sector": "Infrastructure & Civil Engineering",
+    "summary": "Lender's technical due diligence covering resource reliability, haul road engineering, and water supply risk."
+  },
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Brownfield expansion study",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Project Management",
+    "sector": "Oil & Gas",
+    "summary": "Owner's team study management coordinating subsurface, facilities, and phased execution planning."
+  },
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Baseline environmental programme",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Environmental & Social",
+    "sector": "Environment & Sustainability",
+    "summary": "Multi-season environmental and social baseline studies aligned with international lender performance standards."
+  },
+  {
+    "name": "[ILLUSTRATIVE EXAMPLE] Drilling programme design",
+    "place": "[MISSING: verified project location]",
+    "year": "[MISSING: date]",
+    "tag": "Exploration & Engineering",
+    "sector": "Mining & Minerals",
+    "summary": "Targeted infill and geotechnical drilling programme with QA/QC oversight and resource model update."
+  }
+]

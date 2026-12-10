@@ -1,0 +1,1 @@
+import{N as e,j as t}from"./index-DNa_TTn9.js";var n=e(),r=()=>(0,n.jsxs)(`div`,{className:`p-20 text-center`,children:[(0,n.jsx)(`p`,{className:`font-display text-3xl`,children:`Service not found`}),(0,n.jsx)(t,{to:`/`,className:`mt-4 inline-block text-primary`,children:`Back home`})]});export{r as notFoundComponent};

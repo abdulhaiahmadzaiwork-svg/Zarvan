@@ -1,0 +1,392 @@
+{
+  "homeSectors": [
+    {
+      "name": "Mining",
+      "photo": "[REAL MINING PROJECT PHOTO]",
+      "reference": "/images/mountains.webp",
+      "stages": [
+        "Exploration",
+        "Feasibility",
+        "Development",
+        "Operation",
+        "Closure"
+      ],
+      "problems": [
+        "An exploration programme that does not answer the resource question.",
+        "A study whose technical assumptions do not match its cost estimate.",
+        "Work commitments that are difficult to track through the project."
+      ],
+      "caption": "A mining project needs a clear basis for each move into the next stage."
+    },
+    {
+      "name": "Oil & Gas",
+      "photo": "[REAL OIL & GAS PROJECT PHOTO]",
+      "reference": "/images/oil.webp",
+      "stages": [
+        "Block award",
+        "Seismic",
+        "Drilling",
+        "Development",
+        "Production"
+      ],
+      "problems": [
+        "Historical well and seismic records that do not reconcile.",
+        "An exploration programme that is not aligned with the EPSC commitments.",
+        "Procurement and expenditure records that do not support the cost recovery submission."
+      ],
+      "caption": "The subsurface programme, contract and expenditure record have to stay connected."
+    }
+  ],
+  "homeServices": [
+    {
+      "n": "01",
+      "slug": "exploration-feasibility",
+      "title": "Exploration & Feasibility Studies",
+      "summary": "Define the work needed to test an opportunity, then compare the development options against the evidence.",
+      "points": [
+        "Exploration programmes and study scope",
+        "Development options and dependencies",
+        "Capital and operating cost assumptions",
+        "Study findings and remaining data gaps"
+      ],
+      "intro": "A study should answer a decision, not just assemble information. We bring the work programme, technical evidence and commercial assumptions into the same review.",
+      "when": [
+        "A resource opportunity needs a defined investigation programme",
+        "A project needs its options and assumptions tested"
+      ],
+      "deliverables": [
+        "A defined study scope",
+        "An exploration or evaluation work programme",
+        "An assessment of options and assumptions",
+        "A record of findings and unresolved questions"
+      ],
+      "approach": [
+        {
+          "t": "Define",
+          "d": "Agree the decision and the available evidence."
+        },
+        {
+          "t": "Review",
+          "d": "Examine the data and identify the gaps."
+        },
+        {
+          "t": "Compare",
+          "d": "Assess the options on a common basis."
+        },
+        {
+          "t": "Report",
+          "d": "Set out findings, assumptions and next work."
+        }
+      ]
+    },
+    {
+      "n": "02",
+      "slug": "contract-psc-epsc-advisory",
+      "title": "Contract & PSC/EPSC Advisory",
+      "summary": "Read the contract against the work, expenditure and obligations it is meant to govern.",
+      "points": [
+        "Contract structure and defined terms",
+        "PSC and EPSC provisions",
+        "Work obligations and financial terms",
+        "Cross-references and drafting consistency"
+      ],
+      "intro": "Contract wording has to work when a programme changes, a cost is questioned or an obligation falls due. We examine how the provisions operate together and set out points that need a decision.",
+      "when": [
+        "A petroleum or mining agreement is being prepared or revised",
+        "Commercial terms need to be checked against operational obligations"
+      ],
+      "deliverables": [
+        "A clause review",
+        "A list of inconsistencies and open points",
+        "Draft wording for consideration",
+        "A record of proposed changes"
+      ],
+      "approach": [
+        {
+          "t": "Read",
+          "d": "Review the agreement and related documents."
+        },
+        {
+          "t": "Trace",
+          "d": "Follow obligations through their cross-references."
+        },
+        {
+          "t": "Draft",
+          "d": "Prepare wording around the agreed position."
+        },
+        {
+          "t": "Resolve",
+          "d": "Record the points still requiring agreement."
+        }
+      ]
+    },
+    {
+      "n": "03",
+      "slug": "regulatory-licensing-support",
+      "title": "Regulatory & Licensing Support",
+      "summary": "Organise the submission, identify the approvals to be addressed and keep outstanding requirements visible.",
+      "points": [
+        "Submission requirements and document lists",
+        "Application and supporting material",
+        "Approval dependencies",
+        "Queries and follow-up records"
+      ],
+      "intro": "A submission needs a clear purpose and a complete record. We help teams organise the material, distinguish confirmed requirements from open questions and track the next action.",
+      "when": [
+        "An application or authority submission needs preparation",
+        "Outstanding queries are holding up a project decision"
+      ],
+      "deliverables": [
+        "A submission checklist",
+        "An organised document register",
+        "Draft application or response material",
+        "An approvals and follow-up tracker"
+      ],
+      "approach": [
+        {
+          "t": "Identify",
+          "d": "Establish the submission and its intended decision."
+        },
+        {
+          "t": "Check",
+          "d": "Review supporting material for gaps."
+        },
+        {
+          "t": "Prepare",
+          "d": "Organise the application and response documents."
+        },
+        {
+          "t": "Track",
+          "d": "Keep queries and required actions visible."
+        }
+      ]
+    },
+    {
+      "n": "04",
+      "slug": "procurement-cost-recovery",
+      "title": "Procurement & Cost Recovery",
+      "summary": "Connect procurement decisions and expenditure records to the requirements of the contract.",
+      "points": [
+        "Procurement procedures and records",
+        "Tender and evaluation documentation",
+        "Expenditure classification and evidence",
+        "Cost recovery submissions and queries"
+      ],
+      "intro": "The expenditure record should explain what was procured, how the decision was made and how the cost is treated. We review that chain against the contract and its accounting procedures.",
+      "when": [
+        "Procurement or accounting procedures need a clear working format",
+        "An expenditure or cost recovery submission needs review"
+      ],
+      "deliverables": [
+        "A procedures review",
+        "Procurement and evaluation templates",
+        "An expenditure evidence checklist",
+        "A record of cost treatment questions"
+      ],
+      "approach": [
+        {
+          "t": "Trace",
+          "d": "Follow expenditure back to its procurement record."
+        },
+        {
+          "t": "Check",
+          "d": "Read the evidence against the contract."
+        },
+        {
+          "t": "Reconcile",
+          "d": "Identify differences in records and treatment."
+        },
+        {
+          "t": "Document",
+          "d": "Prepare a clear submission or query response."
+        }
+      ]
+    },
+    {
+      "n": "05",
+      "slug": "technical-proposals-bids",
+      "title": "Technical Proposals & Bid Preparation",
+      "summary": "Turn a proposed programme into a submission that states the work, its basis and the commitments being offered.",
+      "points": [
+        "Submission structure and compliance checks",
+        "Technical work programmes",
+        "Schedules and investment assumptions",
+        "Commitment and cross-reference review"
+      ],
+      "intro": "A proposal should make it easy to understand what is offered and what supports it. We connect the technical narrative to the programme, schedule and stated commitments.",
+      "when": [
+        "A direct proposal or tender response is being prepared",
+        "Technical and financial sections need to be reconciled"
+      ],
+      "deliverables": [
+        "A proposal structure",
+        "Draft technical sections",
+        "An integrated programme and schedule",
+        "A commitment and consistency review"
+      ],
+      "approach": [
+        {
+          "t": "Frame",
+          "d": "Set out the submission requirements and decision sought."
+        },
+        {
+          "t": "Develop",
+          "d": "Build the narrative from the supplied evidence."
+        },
+        {
+          "t": "Align",
+          "d": "Check programme, schedule and commitments together."
+        },
+        {
+          "t": "Review",
+          "d": "Resolve gaps and prepare the submission for review."
+        }
+      ]
+    },
+    {
+      "n": "06",
+      "slug": "project-supervision-monitoring",
+      "title": "Project Supervision & Monitoring",
+      "summary": "Compare reported work with the agreed programme and make progress, gaps and follow-up actions clear.",
+      "points": [
+        "Work programme and progress review",
+        "Field and contractor reporting",
+        "Technical observations and outstanding work",
+        "Action registers and management reports"
+      ],
+      "intro": "A progress report should distinguish completed work from work still under way. We help teams examine the evidence, record deviations and keep the required follow-up visible.",
+      "when": [
+        "A project needs consistent technical progress reporting",
+        "Reported accomplishments need to be checked against the programme"
+      ],
+      "deliverables": [
+        "A reporting framework",
+        "Progress and accomplishment summaries",
+        "A register of deviations and open items",
+        "Follow-up actions for project review"
+      ],
+      "approach": [
+        {
+          "t": "Establish",
+          "d": "Read the approved programme and reporting basis."
+        },
+        {
+          "t": "Observe",
+          "d": "Review reported activities and supporting records."
+        },
+        {
+          "t": "Compare",
+          "d": "Separate completed work, gaps and deviations."
+        },
+        {
+          "t": "Follow up",
+          "d": "Record the next action and its status."
+        }
+      ]
+    },
+    {
+      "n": "07",
+      "slug": "geological-data-review",
+      "title": "Geological Data Review",
+      "summary": "Examine the source records, reconcile differences and identify what the interpretation can support.",
+      "points": [
+        "Historical well and survey records",
+        "Data inventory and name reconciliation",
+        "Geological and subsurface interpretation review",
+        "Uncertainty and further data requirements"
+      ],
+      "intro": "An interpretation is only as useful as its underlying records. We examine what is available, how the records fit together and which uncertainties affect the next technical decision.",
+      "when": [
+        "Historical or incomplete records need a structured review",
+        "A technical interpretation needs its assumptions tested"
+      ],
+      "deliverables": [
+        "A data inventory",
+        "A record reconciliation table",
+        "A review of interpretation and assumptions",
+        "A prioritised list of data gaps"
+      ],
+      "approach": [
+        {
+          "t": "Inventory",
+          "d": "Identify the available source records."
+        },
+        {
+          "t": "Reconcile",
+          "d": "Resolve naming and record differences."
+        },
+        {
+          "t": "Interpret",
+          "d": "Examine the technical basis of the interpretation."
+        },
+        {
+          "t": "Prioritise",
+          "d": "Identify the information needed next."
+        }
+      ]
+    },
+    {
+      "n": "08",
+      "slug": "esg-hse",
+      "title": "ESG & HSE",
+      "summary": "Bring environmental, social, health and safety considerations into the programme before work starts.",
+      "points": [
+        "Baseline and impact assessment planning",
+        "Environmental and social management measures",
+        "Operational safety and emergency planning",
+        "Monitoring, rehabilitation and closure"
+      ],
+      "intro": "These considerations belong in the work programme from the start. We help teams set out what needs to be studied, the measures to be applied and the evidence to be reported.",
+      "when": [
+        "A project needs an environmental or safety management framework",
+        "Operational plans need their environmental and social interfaces reviewed"
+      ],
+      "deliverables": [
+        "An assessment and baseline study scope",
+        "Draft management commitments",
+        "A monitoring and reporting framework",
+        "A register of outstanding environmental and safety questions"
+      ],
+      "approach": [
+        {
+          "t": "Scope",
+          "d": "Identify the activities and their interfaces."
+        },
+        {
+          "t": "Assess",
+          "d": "Review baseline information and possible effects."
+        },
+        {
+          "t": "Plan",
+          "d": "Set out management and response measures."
+        },
+        {
+          "t": "Monitor",
+          "d": "Define the observations and records needed."
+        }
+      ]
+    }
+  ],
+  "workSteps": [
+    {
+      "title": "Understand",
+      "sentence": "We ask what decision you need to make and read the material you already have."
+    },
+    {
+      "title": "Study",
+      "sentence": "We examine the evidence and identify the gaps that could change the decision."
+    },
+    {
+      "title": "Draft",
+      "sentence": "We put the programme, terms or findings into a document you can review."
+    },
+    {
+      "title": "Support",
+      "sentence": "We work through the questions raised during review and record the agreed changes."
+    },
+    {
+      "title": "Follow through",
+      "sentence": "We keep outstanding actions visible as the work moves into the next stage."
+    }
+  ]
+}

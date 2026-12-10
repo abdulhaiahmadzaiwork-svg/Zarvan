@@ -1,0 +1,183 @@
+[
+  {
+    "n": "01",
+    "slug": "feasibility-studies",
+    "title": "Feasibility Studies",
+    "summary": "Turn an early opportunity into a structured decision, with technical options, development requirements and project economics considered together.",
+    "points": [
+      "Scoping & concept options",
+      "Pre-feasibility & feasibility",
+      "Development pathway & schedule",
+      "Integrated capital & operating estimates"
+    ],
+    "intro": "A feasibility study is the bridge between an interesting opportunity and a committed investment. We bring geology, engineering, environment and economics into a single, consistent study so every option is compared on the same basis.",
+    "when": [
+      "You have a discovery or concept and need to know if it can work",
+      "Investors or lenders need a bankable study",
+      "Several development options need to be ranked"
+    ],
+    "deliverables": [
+      "Scoping, pre-feasibility or feasibility report",
+      "Option trade-off studies",
+      "Capital and operating cost estimates",
+      "Development schedule and execution plan",
+      "Integrated financial model"
+    ],
+    "approach": [
+      { "t": "Frame", "d": "Agree the decision, study level and success criteria." },
+      { "t": "Option", "d": "Develop and screen realistic development options." },
+      { "t": "Define", "d": "Engineer the preferred case to the right level of accuracy." },
+      { "t": "Recommend", "d": "Present a clear go, change or stop recommendation." }
+    ]
+  },
+  {
+    "n": "02",
+    "slug": "project-economics",
+    "title": "Project Economics & Valuation",
+    "summary": "Understand the commercial drivers of a project and how value changes when assumptions change.",
+    "points": [
+      "Financial modelling",
+      "Sensitivity & scenario analysis",
+      "Asset & portfolio valuation",
+      "Investment case review"
+    ],
+    "intro": "Value lives in the assumptions. We build transparent models that show exactly how price, cost, schedule and risk drive the outcome, so decisions rest on understanding rather than a single number.",
+    "when": [
+      "Preparing for an acquisition, divestment or funding round",
+      "Testing the assumptions in an existing model",
+      "Comparing projects across a portfolio"
+    ],
+    "deliverables": [
+      "Discounted cash-flow and financial models",
+      "Sensitivity, scenario and Monte Carlo analysis",
+      "Independent valuation reports",
+      "Investment committee papers"
+    ],
+    "approach": [
+      { "t": "Collect", "d": "Gather technical, market and fiscal inputs." },
+      { "t": "Model", "d": "Build a clear, auditable model." },
+      { "t": "Stress", "d": "Test what changes value — and by how much." },
+      { "t": "Advise", "d": "Translate results into commercial guidance." }
+    ]
+  },
+  {
+    "n": "03",
+    "slug": "exploration-engineering",
+    "title": "Exploration & Engineering",
+    "summary": "Build a clear technical foundation through coordinated investigations, interpretation and engineering review.",
+    "points": [
+      "Exploration programme design",
+      "Data interpretation & modelling",
+      "Engineering design review",
+      "Field investigation oversight"
+    ],
+    "intro": "Strong projects are built on strong data. We design and oversee investigation programmes, interpret results and review engineering work so the technical basis holds up under scrutiny.",
+    "when": [
+      "Planning a drilling or field investigation programme",
+      "Data needs independent interpretation",
+      "Engineering designs need a second opinion"
+    ],
+    "deliverables": [
+      "Exploration and drilling programme design",
+      "Geological and resource models",
+      "Geotechnical and hydrogeological reviews",
+      "Engineering design reviews"
+    ],
+    "approach": [
+      { "t": "Plan", "d": "Target the data that most reduces uncertainty." },
+      { "t": "Collect", "d": "Supervise field work and quality control." },
+      { "t": "Interpret", "d": "Turn raw data into reliable models." },
+      { "t": "Review", "d": "Check designs against the evidence." }
+    ]
+  },
+  {
+    "n": "04",
+    "slug": "technical-due-diligence",
+    "title": "Technical Due Diligence",
+    "summary": "Examine the evidence behind a project before investment or development decisions are made.",
+    "points": [
+      "Independent technical review",
+      "Lender's & investor's engineer",
+      "Risk registers & red-flag reports",
+      "Data room assessment"
+    ],
+    "intro": "Before money moves, the evidence should be tested. Our independent reviews identify what is solid, what is uncertain and what could stop a project — in plain, decision-ready language.",
+    "when": [
+      "Acquiring or investing in a project",
+      "Acting as lender's or independent engineer",
+      "Assessing a joint-venture partner's asset"
+    ],
+    "deliverables": [
+      "Red-flag and full due diligence reports",
+      "Risk registers with mitigation options",
+      "Independent engineer monitoring reports",
+      "Data room reviews"
+    ],
+    "approach": [
+      { "t": "Scope", "d": "Focus on the risks that matter to the transaction." },
+      { "t": "Examine", "d": "Review data, studies and site conditions." },
+      { "t": "Rate", "d": "Grade each risk by likelihood and impact." },
+      { "t": "Report", "d": "Deliver clear findings on your timetable." }
+    ]
+  },
+  {
+    "n": "05",
+    "slug": "environmental-social",
+    "title": "Environmental & Social Studies",
+    "summary": "Bring environmental and community considerations into the project from its earliest stages.",
+    "points": [
+      "Baseline studies",
+      "Impact assessment",
+      "Stakeholder engagement",
+      "Closure & rehabilitation planning"
+    ],
+    "intro": "Environmental and community factors shape whether a project gets built and how well it performs. We bring them in from day one, so design choices reflect them rather than react to them.",
+    "when": [
+      "Starting baseline work for a new project",
+      "Preparing an impact assessment for permitting",
+      "Aligning with international lender standards"
+    ],
+    "deliverables": [
+      "Environmental and social baseline studies",
+      "Impact assessments and management plans",
+      "Stakeholder engagement programmes",
+      "Closure and rehabilitation plans"
+    ],
+    "approach": [
+      { "t": "Baseline", "d": "Understand existing conditions and communities." },
+      { "t": "Engage", "d": "Listen early to the people affected." },
+      { "t": "Assess", "d": "Identify impacts and practical mitigations." },
+      { "t": "Integrate", "d": "Feed findings back into project design." }
+    ]
+  },
+  {
+    "n": "06",
+    "slug": "project-management",
+    "title": "Project Management & Advisory",
+    "summary": "Translate plans into coordinated work programmes, clear responsibilities and informed oversight.",
+    "points": [
+      "Study management",
+      "Owner's team support",
+      "Contractor coordination",
+      "Governance & reporting"
+    ],
+    "intro": "Good plans need good delivery. We help owners organise studies and early works, coordinate specialists and keep decision-makers informed with honest, timely reporting.",
+    "when": [
+      "Running a multi-disciplinary study",
+      "Building or supplementing an owner's team",
+      "Needing independent oversight of contractors"
+    ],
+    "deliverables": [
+      "Study and project execution plans",
+      "Schedules, budgets and responsibility matrices",
+      "Contractor coordination and reviews",
+      "Governance and progress reporting"
+    ],
+    "approach": [
+      { "t": "Organise", "d": "Set scope, roles and interfaces." },
+      { "t": "Coordinate", "d": "Keep specialists working to one plan." },
+      { "t": "Control", "d": "Track cost, schedule and quality." },
+      { "t": "Report", "d": "Give leadership a clear view of progress." }
+    ]
+  }
+]

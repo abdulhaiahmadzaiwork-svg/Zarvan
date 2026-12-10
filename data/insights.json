@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "from-resource-to-investment",
+    "title": "From resource potential to an investment decision",
+    "date": "Draft article · date to confirm",
+    "kind": "Project Development",
+    "read": "",
+    "image": "/images/mountains.webp",
+    "summary": "A practical introduction to the questions a feasibility study should answer.",
+    "body": [
+      "A resource opportunity is the beginning of a project, not the investment case. A feasibility study connects technical evidence with development options, cost estimates, market assumptions and implementation requirements.",
+      "The most useful studies make assumptions visible. They explain which data is reliable, where further investigation is needed and how uncertainty affects the decision.",
+      "Project economics should be tested across a range of credible scenarios. Price, operating costs, capital requirements and timing can all change the outcome. The objective is a clear basis for deciding what to do next."
+    ]
+  },
+  {
+    "slug": "understanding-project-risk",
+    "title": "Better questions. Better project decisions.",
+    "date": "Draft article · date to confirm",
+    "kind": "Technical Perspectives",
+    "read": "",
+    "image": "/images/bridge.webp",
+    "summary": "Why understanding uncertainty is as important as understanding opportunity.",
+    "body": [
+      "Every project contains uncertainty. The task is to identify the uncertainties that matter, understand their consequences and decide what evidence is needed next.",
+      "Technical due diligence brings together data review, assumptions testing and an assessment of practical delivery constraints. Its value lies in making the basis for a decision easier to examine.",
+      "A clear risk register connects each concern to a potential consequence, a responsible person and an action. This turns a list of issues into a useful management tool."
+    ]
+  },
+  {
+    "slug": "assumptions-decide-project-value",
+    "title": "Why assumptions, not models, decide project value",
+    "date": "Draft article · date to confirm",
+    "kind": "Article",
+    "read": "",
+    "image": "/images/oil.webp",
+    "summary": "Complex spreadsheets often hide simple fragility. Testing key drivers early protects capital.",
+    "body": [
+      "Financial models rarely fail because of arithmetic errors. They fail when optimistic recovery, schedule, or capital assumptions are treated as fixed facts rather than ranges.",
+      "Decision-makers need models that isolate the few variables that truly move NPV and IRR, and link each assumption back to the underlying engineering or geological evidence."
+    ]
+  },
+  {
+    "slug": "five-red-flags-data-rooms",
+    "title": "Five red flags we see in technical data rooms",
+    "date": "Draft article · date to confirm",
+    "kind": "Briefing",
+    "read": "",
+    "image": "/images/energy.webp",
+    "summary": "Common gaps in technical documentation that surface during independent due diligence.",
+    "body": [
+      "Across transactions and project financings, the same technical gaps appear repeatedly: unverified historical drill logs, disconnected mine and process schedules, underestimated sustaining capital, unpermitted water sources, and outdated closure estimates.",
+      "Spotting these early gives buyers, lenders, and sponsors time to price risk or design targeted verification programmes before commitments are signed."
+    ]
+  },
+  {
+    "slug": "communities-in-scoping",
+    "title": "Bringing communities into scoping, not just permitting",
+    "date": "Draft article · date to confirm",
+    "kind": "Perspective",
+    "read": "",
+    "image": "/images/forest.webp",
+    "summary": "Early stakeholder engagement shapes better engineering choices and prevents costly redesigns.",
+    "body": [
+      "When environmental and social teams are brought in only after engineering designs are frozen, mitigations become expensive retrofits.",
+      "Integrating local water, land-use, and livelihood considerations during scoping often reveals lower-risk alignments for access roads, tailings, and water supply."
+    ]
+  },
+  {
+    "slug": "pre-feasibility-to-decision",
+    "title": "From pre-feasibility to decision: closing the gap",
+    "date": "Draft article · date to confirm",
+    "kind": "Article",
+    "read": "",
+    "image": "/images/water.webp",
+    "summary": "How to structure the transition from option screening to bankable engineering.",
+    "body": [
+      "Pre-feasibility should narrow options decisively. Carrying too many unresolved trade-offs into feasibility dilutes engineering focus and inflates study budgets.",
+      "A disciplined gate review confirms that resource confidence, metallurgical testwork, infrastructure corridors, and fiscal terms are aligned before committing to full feasibility."
+    ]
+  }
+]
