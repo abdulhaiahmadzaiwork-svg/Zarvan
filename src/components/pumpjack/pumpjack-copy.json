@@ -1,0 +1,12 @@
+{
+ "title":"Conventional crank-balanced oil pumpjack",
+ "description":"Side view of a conventional pumpjack. An electric motor drives a gearbox and rotating crank. A fixed-length pitman rocks the walking beam on its saddle. The curved horsehead pays out a vertical bridle to a carrier bar and polished rod. In the underground cutaway, sucker-rod couplings follow the same stroke inside casing and amber tubing; amber fluid dashes rise only during the upstroke. Conceptual diagram, not a dimensioned design or a complete downhole pump assembly.",
+ "caption":"The pumpjack lifts oil from the well to the surface when reservoir pressure alone is not enough.",
+ "pause":"Pause pumpjack animation",
+ "play":"Play pumpjack animation",
+ "pauseShort":"Pause",
+ "playShort":"Play",
+ "speed":"Pumpjack strokes per minute",
+ "spm":"strokes/min",
+ "labels":{"horsehead":"Horsehead","beam":"Walking beam","weight":"Counterweight","gearbox":"Gearbox","polished":"Polished rod","wellhead":"Wellhead","rod":"Sucker rod"}
+}

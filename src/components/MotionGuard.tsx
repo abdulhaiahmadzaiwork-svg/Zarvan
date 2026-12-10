@@ -1,0 +1,3 @@
+import {useEffect} from 'react';
+import {useRouterState} from '@tanstack/react-router';
+export function MotionGuard(){const path=useRouterState({select:s=>s.location.pathname});useEffect(()=>{if(!('IntersectionObserver' in window))return;const observer=new IntersectionObserver(entries=>{for(const entry of entries)entry.target.classList.toggle('is-offscreen',!entry.isIntersecting);});const observe=()=>document.querySelectorAll('.hp-reveal,.sector-reveal,.contour-line,.marquee').forEach(el=>observer.observe(el));observe();const changes=new MutationObserver(observe);changes.observe(document.getElementById('main-content')!,{childList:true,subtree:true});return()=>{observer.disconnect();changes.disconnect();};},[path]);return null;}
