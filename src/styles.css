@@ -1,0 +1,213 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./styles/zarvan-tokens.css";
+@import "./styles/audit.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --radius: .5rem;
+  --background: var(--zarvan-ivory);
+  --foreground: var(--zarvan-charcoal);
+  --card: var(--zarvan-white);
+  --card-foreground: var(--foreground);
+  --popover: var(--zarvan-white);
+  --popover-foreground: var(--foreground);
+  --primary: var(--zarvan-dark-gold);
+  --primary-foreground: var(--zarvan-white);
+  --secondary: #EAE7DF;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: var(--zarvan-muted);
+  --accent: #32664D;
+  --accent-foreground: var(--zarvan-white);
+  --destructive: #AF302D;
+  --destructive-foreground: var(--zarvan-white);
+  --border: #D1CFC6;
+  --input: #7B8277;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: #576B66;
+  --chart-4: #7E613C;
+  --chart-5: #945E45;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Shared shell, present on every public page. */
+header { background: var(--zarvan-white); }
+footer {
+  --foreground: var(--zarvan-ivory);
+  --muted-foreground: #D5D9D2;
+  --primary: var(--zarvan-gold-light);
+  --ring: var(--zarvan-ivory);
+  --border: #646C62;
+  background: var(--zarvan-footer);
+  color: var(--zarvan-ivory);
+  border-top: 1px solid var(--zarvan-gold);
+}
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--zarvan-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 30% 20%, black 20%, transparent 75%);
+}
+
+@keyframes contour {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sector-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sector-reveal { animation: sector-reveal 220ms ease-out; }
+@utility contour-line {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: contour 4s ease-out forwards;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@utility marquee {
+  animation: marquee 40s linear infinite;
+}
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@utility radar-spin {
+  animation: radar-spin 18s linear infinite;
+  transform-origin: 260px 210px;
+}
+@keyframes signal-flow {
+  from { stroke-dashoffset: 180; }
+  to { stroke-dashoffset: 0; }
+}
+@utility signal-flow {
+  stroke-dasharray: 8 10;
+  animation: signal-flow 6s linear infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.12); opacity: 0.12; }
+}
+@utility pulse-ring {
+  animation: pulse-ring 3.6s ease-in-out infinite;
+  transform-origin: 260px 210px;
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@utility float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sector-reveal, .marquee, .contour-line, .radar-spin, .signal-flow, .pulse-ring, .float-slow {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

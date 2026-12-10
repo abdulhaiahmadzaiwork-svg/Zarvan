@@ -1,0 +1,58 @@
+/* Shared brand palette and type scale. */
+:root {
+  --zarvan-surface: #FFFFFF;
+  --zarvan-footer: #303631;
+  --zarvan-soft: #F4F2ED;
+  --zarvan-dark-gold: #8A6A32;
+  --zarvan-white: #FFFFFF;
+  --zarvan-light: #E8EDF2;
+  --zarvan-on-dark-muted: #C0CBD6;
+  --zarvan-contour: #D4D3C9;
+  --zarvan-sand: #B5A184;
+  --zarvan-clay: #A77D64;
+  --zarvan-slate: #73869A;
+  --zarvan-sand-light: #C8B99D;
+  --zarvan-clay-dark: #94735F;
+  --zarvan-slate-dark: #62778B;
+  --zarvan-gold: #B8935A;
+  --zarvan-gold-light: #C5A46C;
+  --zarvan-ivory: #F6F3EC;
+  --zarvan-charcoal: #303631;
+  --zarvan-muted: #60685F;
+  --zarvan-sage: #4E9A7A;
+  --zarvan-heading: "Fraunces", Georgia, serif;
+  --zarvan-body: "Inter", system-ui, sans-serif;
+  --zarvan-mono: "JetBrains Mono", ui-monospace, monospace;
+  --zarvan-h1: 4.5rem;
+  --zarvan-h2: 3rem;
+  --zarvan-h3: 1.625rem;
+  --zarvan-body-size: 1.125rem;
+  --zarvan-label: .8125rem;
+  --zarvan-heading-leading: 1.05;
+  --zarvan-heading-tracking: -.02em;
+  --zarvan-body-leading: 1.65;
+  --zarvan-label-tracking: .12em;
+  --zarvan-measure: 62ch;
+  --zarvan-unit: .5rem;
+  --zarvan-space-1: var(--zarvan-unit);
+  --zarvan-space-2: calc(var(--zarvan-unit) * 2);
+  --zarvan-space-3: calc(var(--zarvan-unit) * 3);
+  --zarvan-space-4: calc(var(--zarvan-unit) * 4);
+  --zarvan-space-6: calc(var(--zarvan-unit) * 6);
+  --zarvan-space-8: calc(var(--zarvan-unit) * 8);
+  --zarvan-section: calc(var(--zarvan-unit) * 16);
+  --zarvan-container: 80rem;
+  --zarvan-button-height: 3rem;
+  --zarvan-button-radius: .5rem;
+  --zarvan-rule: color-mix(in srgb, var(--zarvan-charcoal) 20%, transparent);
+}
+@media (max-width: 767px) {
+  :root {
+    --zarvan-h1: 2.5rem;
+    --zarvan-h2: 2rem;
+    --zarvan-h3: 1.375rem;
+    --zarvan-body-size: 1rem;
+    --zarvan-label: .75rem;
+    --zarvan-section: calc(var(--zarvan-unit) * 9);
+  }
+}
