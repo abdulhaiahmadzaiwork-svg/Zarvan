@@ -1,0 +1,46 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
+import { PageHero } from "../../components/Shell";
+import { company, meta, sectors } from "../../lib/site";
+const EngineeringExplorer = lazy(
+  () => import("../../components/engineering/EngineeringExplorer"),
+);
+const sector = sectors.find((item) => item.slug === "mining-minerals")!;
+export const Route = createFileRoute("/sectors/mining-minerals")({
+  head: () => ({
+    meta: meta(`Mining & Minerals — ${company.name}`, sector.text),
+  }),
+  component: MiningMinerals,
+});
+function MiningMinerals() {
+  return (
+    <>
+      <PageHero eyebrow={sector.name} title={sector.intro} text={sector.text} />
+      <Suspense
+        fallback={
+          <div
+            aria-busy="true"
+            style={{ minHeight: "100vh", background: "#171a18" }}
+          />
+        }
+      >
+        <EngineeringExplorer
+          scenes={["copper", "antimony", "zinc"]}
+          label="Mining operations in 3D"
+          title="Open pit, decline and shaft."
+          intro="Three conceptual operations show how different deposits are mined and processed: an open-pit copper mine, a vein-hosted antimony mine reached by decline and a stratabound zinc mine served by a shaft."
+          skipTo="mining-areas"
+        />
+      </Suspense>
+      <section id="mining-areas" className="mx-auto max-w-7xl px-6 py-16">
+        <ul className="grid gap-4 md:grid-cols-2">
+          {sector.areas.map((area) => (
+            <li key={area} className="border-t border-border py-4">
+              {area}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

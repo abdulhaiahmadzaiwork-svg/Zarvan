@@ -18,7 +18,6 @@
   "18": "Form and Label UI",
   "19": "Alerts, Badges and Toggles",
   "20": "Menubar UI",
-  "21": "Carousel UI",
   "22": "Accordion and OTP UI",
   "23": "Vite Build Toolchain",
   "24": "Chart UI",
@@ -30,7 +29,5 @@
   "31": "Dependency Overrides",
   "34": "Collapsible UI",
   "39": "Progress Dependency",
-  "44": "React Three Fiber Dependency",
-  "45": "Recharts Dependency",
   "48": "Graphify Tooling Note"
 }
