@@ -34,10 +34,17 @@ export interface EngineOptions {
   reducedMotion: boolean;
   coarsePointer: boolean;
   onModeChange?: (mode: "guided" | "free") => void;
+  /** Called when the guided camera reaches a different view (scroll or site tour). */
+  onViewChange?: (index: number) => void;
+  /** Called when an automatic site tour reaches its last view. */
+  onTourEnd?: () => void;
 }
 
 interface Pin {
   el: HTMLDivElement;
+  label: HTMLSpanElement;
+  width: number;
+  height: number;
   world: THREE.Vector3;
   view: number;
   visible: boolean;
@@ -91,6 +98,12 @@ export class EngineeringEngine {
   }[] = [];
   private basePos = new THREE.Vector3();
   private time = 0;
+  private fieldUpdate: ((time: number, delta: number) => void) | undefined;
+  private shadowFollow = false;
+  private shadowLimit = 100;
+  private positionCurve: THREE.CatmullRomCurve3 | undefined;
+  private targetCurve: THREE.CatmullRomCurve3 | undefined;
+  private touring = false;
 
   constructor(
     private container: HTMLElement,
@@ -199,23 +212,44 @@ export class EngineeringEngine {
     onProgress?: (fraction: number) => void,
   ): Promise<void> {
     const token = ++this.loadToken;
-    const [gltf, environment] = await Promise.all([
-      new GLTFLoader().loadAsync(def.model, (event) => {
-        if (event.total) onProgress?.(event.loaded / event.total);
-      }),
+    const fieldId = def.field;
+    const [loaded, environment] = await Promise.all([
+      fieldId
+        ? import("./fields").then((module) => {
+            onProgress?.(1);
+            return { field: module.buildField(fieldId), gltf: undefined };
+          })
+        : new GLTFLoader()
+            .loadAsync(def.model, (event) => {
+              if (event.total) onProgress?.(event.loaded / event.total);
+            })
+            .then((gltf) => ({ field: undefined, gltf })),
       loadEnvironment(),
     ]);
+    const root = loaded.field?.root ?? loaded.gltf!.scene;
     this.scene.environment = environment;
     if (this.disposed || token !== this.loadToken) {
-      disposeObject(gltf.scene);
+      disposeObject(root);
       return;
     }
     this.unloadModel();
     this.def = def;
-    const root = gltf.scene;
+    const field = loaded.field;
+    this.fieldUpdate = field?.update;
+    this.shadowFollow = !!field;
     root.traverse((object) => {
       const mesh = object as THREE.Mesh;
       if (!mesh.isMesh) return;
+      if (field) {
+        const list = Array.isArray(mesh.material)
+          ? mesh.material
+          : [mesh.material];
+        if (list.every((m) => m.userData["upgraded"])) {
+          if (!isSeeThrough(mesh.material) && mesh !== field.ground)
+            this.meshes.push(mesh);
+          return;
+        }
+      }
       mesh.material = Array.isArray(mesh.material)
         ? mesh.material.map((item) =>
             upgradeMaterial(item, { unifiedStrata: !!def.unifiedStrata }),
@@ -233,8 +267,10 @@ export class EngineeringEngine {
     this.model = root;
     root.updateMatrixWorld(true);
 
-    // Fit the sun's shadow camera to the model and the ground it shades.
+    // Fit the sun's shadow camera to the model and the ground it shades (field ground excluded).
+    if (field) root.remove(field.ground);
     const box = new THREE.Box3().setFromObject(root);
+    if (field) root.add(field.ground);
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
     const radius = size.length() / 2;
@@ -248,7 +284,8 @@ export class EngineeringEngine {
     cam.near = radius * 0.5;
     cam.far = radius * 6;
     cam.updateProjectionMatrix();
-    this.controls.minDistance = radius * 0.25;
+    this.controls.minDistance = field ? 10 : radius * 0.25;
+    this.shadowLimit = radius * 1.7;
     this.controls.maxDistance = radius * 4;
 
     // Landscape, ground cover and dust.
@@ -257,16 +294,30 @@ export class EngineeringEngine {
     root.traverse((object) => {
       const mesh = object as THREE.Mesh;
       if (!mesh.isMesh) return;
+      if (field) {
+        (mesh === field.ground ? ground : blockers).push(mesh);
+        return;
+      }
       const materials = Array.isArray(mesh.material)
         ? mesh.material
         : [mesh.material];
       (materials.some(isGroundMaterial) ? ground : blockers).push(mesh);
     });
     const high = this.options.quality === "high";
-    this.surroundings.add(createGroundedSky(environment, box.min.y));
-    this.surroundings.add(createShadowCatcher(box.min.y, radius * 8));
+    const groundY = field ? 0 : box.min.y;
+    this.surroundings.add(createGroundedSky(environment, groundY));
+    if (!field)
+      this.surroundings.add(createShadowCatcher(box.min.y, radius * 8));
+    const scatterBox = field
+      ? box.clone().expandByVector(new THREE.Vector3(60, 0, 60))
+      : box;
     this.surroundings.add(
-      scatterGround(ground, blockers, box, high ? 900 : 450),
+      scatterGround(
+        ground,
+        blockers,
+        scatterBox,
+        field ? (high ? 4000 : 1800) : high ? 900 : 450,
+      ),
     );
     for (const nodeName of ["Receiving_hopper", "Crushing_feed_hopper"]) {
       const node = root.getObjectByName(nodeName);
@@ -282,12 +333,7 @@ export class EngineeringEngine {
     // Scene-specific illustrations.
     const seismic = def.id === "exploration";
     effectUniforms.uSeismic.value = seismic ? 1 : 0;
-    effectUniforms.uWells.value.set(
-      def.id === "petroleum" ? -3 : -999,
-      25.6,
-      13,
-      25.6,
-    );
+    effectUniforms.uWells.value.set(-999, 25.6, 13, 25.6);
     if (seismic) {
       const plate = root.getObjectByName("Animated_conceptual_source_plate");
       if (plate)
@@ -323,11 +369,26 @@ export class EngineeringEngine {
       });
     }
 
-    if (gltf.animations.length) {
+    const gltf = loaded.gltf;
+    if (gltf?.animations.length) {
       this.mixer = new THREE.AnimationMixer(root);
       for (const clip of gltf.animations) this.mixer.clipAction(clip).play();
     }
 
+    this.positionCurve = this.targetCurve = undefined;
+    if (def.tour && def.views.length > 1) {
+      this.positionCurve = new THREE.CatmullRomCurve3(
+        def.views.map((v) => new THREE.Vector3(...v.position)),
+        false,
+        "centripetal",
+      );
+      this.targetCurve = new THREE.CatmullRomCurve3(
+        def.views.map((v) => new THREE.Vector3(...v.target)),
+        false,
+        "centripetal",
+      );
+    }
+    this.touring = false;
     this.buildPins(def);
     this.mode = "guided";
     this.options.onModeChange?.("guided");
@@ -342,6 +403,7 @@ export class EngineeringEngine {
 
   /** Scroll-driven progress through the scene's views, 0 to 1. */
   setProgress(progress: number) {
+    if (this.touring) return;
     this.progress = clamp01(progress);
     if (this.mode === "guided") this.computeGoal(false);
   }
@@ -360,6 +422,21 @@ export class EngineeringEngine {
     this.setMode("guided");
     this.computeGoal(false);
     if (this.options.reducedMotion) this.snap();
+  }
+
+  /** Start or stop the automatic site tour along the scene's views. */
+  setTour(on: boolean) {
+    if (!this.def) return;
+    this.touring = on;
+    if (on) {
+      if (this.progress > 0.98) this.progress = 0;
+      this.setMode("guided");
+      this.computeGoal(false);
+    }
+  }
+
+  get isTouring() {
+    return this.touring;
   }
 
   setPaused(paused: boolean) {
@@ -446,6 +523,10 @@ export class EngineeringEngine {
   private computeGoal(initial: boolean) {
     const views = this.def?.views;
     if (!views?.length) return;
+    // Field scenes are wide and flat: on narrow screens widen the lens rather than climbing too high.
+    const distanceScale = this.def?.field
+      ? Math.min(this.distanceScale, 1.45)
+      : this.distanceScale;
     const span = Math.max(1, views.length - 1);
     const scaled = this.progress * span;
     const index = Math.min(views.length - 1, Math.floor(scaled));
@@ -454,15 +535,27 @@ export class EngineeringEngine {
     const local = smooth(clamp01((scaled - index - 0.2) / 0.6));
     const a = views[index]!,
       b = views[next]!;
-    this.goalPos.fromArray(a.position).lerp(tmp2.fromArray(b.position), local);
-    this.goalTarget.fromArray(a.target).lerp(tmp2.fromArray(b.target), local);
+    if (this.positionCurve && this.targetCurve) {
+      // Site tours follow a smooth path through the views rather than straight cuts between them.
+      const u = Math.min(1, (index + local) / span);
+      this.positionCurve.getPoint(u, this.goalPos);
+      this.targetCurve.getPoint(u, this.goalTarget);
+    } else {
+      this.goalPos
+        .fromArray(a.position)
+        .lerp(tmp2.fromArray(b.position), local);
+      this.goalTarget.fromArray(a.target).lerp(tmp2.fromArray(b.target), local);
+    }
     // Narrow screens need the camera further out to keep the subject in frame.
     this.goalPos
       .sub(this.goalTarget)
-      .multiplyScalar(this.distanceScale)
+      .multiplyScalar(distanceScale)
       .add(this.goalTarget);
+    const previous = this.activeView;
     this.activeView = Math.round(scaled);
     if (initial) this.activeView = index;
+    if (this.activeView !== previous)
+      this.options.onViewChange?.(this.activeView);
   }
 
   private buildPins(def: EngineeringSceneDef) {
@@ -490,6 +583,9 @@ export class EngineeringEngine {
         this.labelLayer.appendChild(el);
         this.pins.push({
           el,
+          label: text,
+          width: 0,
+          height: 0,
           world,
           view: viewIndex,
           visible: false,
@@ -503,6 +599,8 @@ export class EngineeringEngine {
     const width = this.container.clientWidth,
       height = this.container.clientHeight;
     const checkOcclusion = this.frame % 12 === 0;
+    // Labels already placed this frame, in priority order; later labels that would overlap are hidden.
+    const placed: [number, number, number, number][] = [];
     for (const pin of this.pins) {
       const shouldShow = pin.view === this.activeView;
       tmp.copy(pin.world).project(this.camera);
@@ -518,15 +616,41 @@ export class EngineeringEngine {
         pin.occluded =
           this.raycaster.intersectObjects(this.meshes, false).length > 0;
       }
-      const visible = shouldShow && onScreen && !pin.occluded;
+      let visible = shouldShow && onScreen && !pin.occluded;
+      const x = (tmp.x * 0.5 + 0.5) * width;
+      const y = (-tmp.y * 0.5 + 0.5) * height;
+      let shift = 0;
+      if (visible) {
+        if (!pin.width) {
+          pin.width = pin.label.offsetWidth;
+          pin.height = pin.label.offsetHeight;
+        }
+        // Keep the label inside the frame, then skip it if it would cover a label already shown.
+        const half = pin.width / 2;
+        shift =
+          Math.min(0, width - 8 - (x + half)) + Math.max(0, 8 - (x - half));
+        const box: [number, number, number, number] = [
+          x + shift - half - 4,
+          x + shift + half + 4,
+          y - 10 - pin.height - 4,
+          y - 6,
+        ];
+        if (
+          placed.some(
+            (b) =>
+              box[0] < b[1] && box[1] > b[0] && box[2] < b[3] && box[3] > b[2],
+          )
+        )
+          visible = false;
+        else placed.push(box);
+      }
       if (visible !== pin.visible) {
         pin.visible = visible;
         pin.el.classList.toggle("is-visible", visible);
       }
       if (visible) {
-        const x = (tmp.x * 0.5 + 0.5) * width;
-        const y = (-tmp.y * 0.5 + 0.5) * height;
         pin.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+        pin.label.style.setProperty("--shift", `${shift.toFixed(1)}px`);
       }
     }
   }
@@ -550,6 +674,20 @@ export class EngineeringEngine {
     const delta = Math.min(elapsed, 0.05);
     if (this.mixer && !this.paused) this.mixer.update(delta);
     if (!this.paused) this.time += delta;
+    if (!this.paused) this.fieldUpdate?.(this.time, delta);
+    if (this.touring && this.def) {
+      // About eleven seconds per stop of the tour, including the pause at each view.
+      const span = Math.max(1, this.def.views.length - 1);
+      this.progress = Math.min(
+        1,
+        this.progress + Math.min(elapsed, 0.1) / (span * 11),
+      );
+      this.computeGoal(false);
+      if (this.progress >= 1) {
+        this.touring = false;
+        this.options.onTourEnd?.();
+      }
+    }
     this.updateEffects();
     if (this.mode === "guided") {
       // Exponential approach: smooth for scroll scrubbing and for view jumps.
@@ -569,6 +707,7 @@ export class EngineeringEngine {
       }
     }
     this.controls.update(delta);
+    if (this.shadowFollow) this.fitShadow();
     this.composer.render(delta);
     this.updatePins();
   }
@@ -587,13 +726,35 @@ export class EngineeringEngine {
     this.finish.uniforms["uTime"]!.value = this.time;
   }
 
+  /** Large field scenes: keep the sun's shadow map centred on what the camera is looking at. */
+  private fitShadow() {
+    const target = this.controls.target;
+    const distance = this.camera.position.distanceTo(target);
+    const half = THREE.MathUtils.clamp(distance * 0.85, 30, this.shadowLimit);
+    const cam = this.key.shadow.camera;
+    // Snap to whole shadow texels so the shadows do not shimmer as the camera moves.
+    const texel = (half * 2) / this.key.shadow.mapSize.x;
+    const snap = (v: number) => Math.round(v / texel) * texel;
+    this.key.target.position.set(snap(target.x), 0, snap(target.z));
+    this.key.position
+      .copy(this.key.target.position)
+      .add(tmp.copy(sunDirection()).multiplyScalar(half * 3));
+    if (Math.abs(cam.right - half) > half * 0.05) {
+      cam.left = cam.bottom = -half;
+      cam.right = cam.top = half;
+      cam.near = half * 0.5;
+      cam.far = half * 6;
+      cam.updateProjectionMatrix();
+    }
+  }
+
   private resize() {
     const width = Math.max(1, this.container.clientWidth),
       height = Math.max(1, this.container.clientHeight);
     const aspect = width / height;
     this.camera.aspect = aspect;
     // Portrait and narrow layouts: wider lens and a longer camera distance.
-    this.camera.fov = aspect < 1 ? 42 : 32;
+    this.camera.fov = aspect < 1 ? (this.def?.field ? 52 : 42) : 32;
     this.distanceScale =
       1.2 *
       (aspect < 1.35
@@ -647,6 +808,8 @@ export class EngineeringEngine {
     for (const plume of this.dust) plume.dispose();
     this.dust = [];
     this.geophones = [];
+    this.fieldUpdate = undefined;
+    this.shadowFollow = false;
     this.model = undefined;
     this.meshes = [];
     this.pins = [];

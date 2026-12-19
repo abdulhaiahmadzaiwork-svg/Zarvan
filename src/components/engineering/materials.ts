@@ -307,6 +307,65 @@ export function upgradeMaterial(
       m.roughness = 0.45;
       addSurfaceDetail(m, "reservoir");
       return m;
+    case "Dark steel":
+      m.color.set(lin("#3f4a4c"));
+      m.metalness = 0.55;
+      m.roughness = 0.45;
+      return m;
+    case "Vessel white":
+      m.color.set(lin("#cfcdc4"));
+      m.metalness = 0.15;
+      m.roughness = 0.42;
+      return m;
+    case "Equipment green":
+      m.color.set(lin("#46604f"));
+      m.metalness = 0.2;
+      m.roughness = 0.48;
+      return m;
+    case "Oxide red":
+      m.color.set(lin("#7c4a35"));
+      m.metalness = 0.25;
+      m.roughness = 0.62;
+      return m;
+    case "Blockwork":
+    case "Building render":
+      m.color.set(lin(name === "Blockwork" ? "#a8977c" : "#c2bdac"));
+      m.metalness = 0;
+      m.roughness = 0.92;
+      addSurfaceDetail(m, "concrete");
+      return m;
+    case "Roof sheeting":
+      m.color.set(lin("#a9b1ad"));
+      m.metalness = 0.6;
+      m.roughness = 0.4;
+      return m;
+    case "Foliage":
+      m.color.set(lin("#6a6c4a"));
+      m.metalness = 0;
+      m.roughness = 0.95;
+      return m;
+    case "Bark":
+      m.color.set(lin("#4e4438"));
+      m.metalness = 0;
+      m.roughness = 1;
+      return m;
+    case "Lane paint":
+      m.color.set(lin("#d8d0b0"));
+      m.metalness = 0;
+      m.roughness = 0.8;
+      return m;
+    case "Drilling mud":
+      m.color.set(lin("#3f3428"));
+      m.metalness = 0;
+      m.roughness = 0.25;
+      return m;
+    case "Site earth":
+      // Dry desert soil matching the photographed ground beyond it.
+      m.color.setRGB(0.4, 0.33, 0.24);
+      m.metalness = 0;
+      m.roughness = 0.97;
+      addSurfaceDetail(m, "concrete");
+      return m;
     default:
       break;
   }

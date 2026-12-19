@@ -221,7 +221,7 @@
   position: absolute;
   left: 0;
   bottom: 10px;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--shift, 0px)));
   white-space: nowrap;
   padding: 0.28rem 0.55rem;
   font-family: var(--zarvan-mono, monospace);
@@ -405,6 +405,13 @@
 .eng-tools button[aria-pressed="true"] {
   color: var(--eng-gold);
 }
+.eng-tools .eng-tour {
+  color: var(--eng-gold);
+  box-shadow: inset 0 0 0 1px rgba(184, 147, 90, 0.55);
+}
+.eng-tools .eng-tour[aria-pressed="true"] {
+  background: rgba(184, 147, 90, 0.18);
+}
 .eng-tools button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -504,6 +511,10 @@
     flex: 1;
     min-width: 0;
     padding: 0 0.4rem;
+    white-space: nowrap;
+  }
+  .eng-tools .eng-zoom {
+    display: none;
   }
   .eng-notice {
     left: 0.75rem;

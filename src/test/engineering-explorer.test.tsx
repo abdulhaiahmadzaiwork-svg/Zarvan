@@ -15,14 +15,15 @@ afterEach(() => {
 
 describe('Engineering explorer', () => {
   it('offers a sector selector, view list and captions, and falls back to a still image without WebGL', async () => {
-    render(<EngineeringExplorer scenes={['petroleum', 'copper']} label="Engineering explorer" title="See the operation beneath the surface." intro="Intro" />);
+    render(<EngineeringExplorer scenes={['oilfield', 'copper']} label="Engineering explorer" title="See the operation beneath the surface." intro="Intro" />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map(tab => tab.textContent)).toEqual(['Oil & Gas', 'Copper']);
-    expect(screen.getByRole('heading', { name: 'From rig to loading bay', level: 3 })).toBeInTheDocument();
+    expect(tabs.map(tab => tab.textContent)).toEqual(['Oil field', 'Copper']);
+    expect(screen.getByRole('heading', { name: 'The field from the air', level: 3 })).toBeInTheDocument();
     expect(await screen.findByText(/does not support interactive 3D/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Well cutaway/ }));
-    expect(screen.getByRole('heading', { name: 'Inside the completed well', level: 3 })).toBeInTheDocument();
+    expect(screen.getByText(/names and coordinates removed/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Rig floor/ }));
+    expect(screen.getByRole('heading', { name: 'On the rig floor', level: 3 })).toBeInTheDocument();
 
     fireEvent.click(tabs[1]!);
     expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
@@ -33,7 +34,8 @@ describe('Engineering explorer', () => {
   it('labels every scene as conceptual and keeps the supplied camera views', () => {
     for (const scene of Object.values(engineeringScenes)) {
       expect(scene.views.length).toBeGreaterThanOrEqual(3);
-      expect(scene.model).toMatch(/^\/models\/[a-z]+\/model\.glb$/);
+      if (!scene.field) expect(scene.model).toMatch(/^\/models\/[a-z]+\/model\.glb$/);
+      expect(scene.poster).toMatch(/^\/models\/[a-z]+\/poster\.webp$/);
       for (const view of scene.views) expect(view.caption).not.toMatch(/\d+\s?(m|km|bbl|t|%|ppm|g\/t)\b/);
     }
   });

@@ -34,13 +34,14 @@ export function EngineeringExplorer({
   skipTo,
 }: EngineeringExplorerProps) {
   const uid = useId().replace(/:/g, "");
-  const [activeId, setActiveId] = useState<SceneId>(scenes[0] ?? "petroleum");
+  const [activeId, setActiveId] = useState<SceneId>(scenes[0] ?? "oilfield");
   const [view, setView] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [loaded, setLoaded] = useState(0);
   const [paused, setPaused] = useState(false);
   const [explore, setExplore] = useState(false);
   const [mode, setMode] = useState<"guided" | "free">("guided");
+  const [touring, setTouring] = useState(false);
   const [reduced] = useState(() => media("(prefers-reduced-motion: reduce)"));
   const [coarse] = useState(() => media("(pointer: coarse)"));
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,6 +96,10 @@ export function EngineeringExplorer({
           reducedMotion: reduced,
           coarsePointer: coarse,
           onModeChange: setMode,
+          onViewChange: (index) => {
+            if (engineRef.current?.isTouring) setView(index);
+          },
+          onTourEnd: () => setTouring(false),
         });
         engineRef.current.setPaused(reduced);
         setPaused(reduced);
@@ -176,8 +181,35 @@ export function EngineeringExplorer({
     };
   }, [reduced, views.length, activeId]);
 
+  // Any manual scroll or touch hands the camera back to the reader.
+  useEffect(() => {
+    if (!touring) return;
+    const stop = () => {
+      engineRef.current?.setTour(false);
+      setTouring(false);
+    };
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchmove", stop, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+    };
+  }, [touring]);
+
+  const toggleTour = () => {
+    const next = !touring;
+    setTouring(next);
+    if (next && paused) {
+      setPaused(false);
+      engineRef.current?.setPaused(false);
+    }
+    engineRef.current?.setTour(next);
+  };
+
   const selectScene = (id: SceneId) => {
     if (id === activeId) return;
+    engineRef.current?.setTour(false);
+    setTouring(false);
     setActiveId(id);
     setView(0);
     // Return to the start of the story so the new scene opens on its overview.
@@ -385,6 +417,16 @@ export function EngineeringExplorer({
                           {explore ? "Done" : "Explore"}
                         </button>
                       )}
+                      {def.tour && !reduced && (
+                        <button
+                          type="button"
+                          className="eng-tour"
+                          aria-pressed={touring}
+                          onClick={toggleTour}
+                        >
+                          {touring ? "Stop tour" : "Site tour"}
+                        </button>
+                      )}
                       <button
                         type="button"
                         aria-pressed={paused}
@@ -394,6 +436,7 @@ export function EngineeringExplorer({
                       </button>
                       <button
                         type="button"
+                        className="eng-zoom"
                         aria-label="Zoom in"
                         onClick={() => engineRef.current?.zoom(1 / 1.2)}
                       >
@@ -401,6 +444,7 @@ export function EngineeringExplorer({
                       </button>
                       <button
                         type="button"
+                        className="eng-zoom"
                         aria-label="Zoom out"
                         onClick={() => engineRef.current?.zoom(1.2)}
                       >
@@ -423,7 +467,7 @@ export function EngineeringExplorer({
                     ? "Tap Explore to rotate and pinch to zoom. "
                     : "Drag to rotate, right-drag to pan, Ctrl + scroll to zoom. "}
                 </span>
-                {conceptualNotice}
+                {def.notice ?? conceptualNotice}
               </p>
             </div>
           </div>

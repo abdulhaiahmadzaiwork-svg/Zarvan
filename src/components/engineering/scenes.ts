@@ -1,6 +1,7 @@
 // Scene definitions for the engineering explorer.
 // Camera views come from each model's scene-config.json in the Zarvan 3D Visual Pack (model units).
-// Overview cameras for petroleum, antimony, zinc and exploration are lowered so the horizon and sky are in frame.
+// The oil field and processing scenes are built in code (fields.ts); the others load the supplied GLBs.
+// Overview cameras for antimony, zinc and exploration are lowered so the horizon and sky are in frame.
 // Every scene is a conceptual illustration: no reserves, grades, depths, rates or capacities are implied.
 
 export type Vec3 = [number, number, number];
@@ -33,11 +34,17 @@ export interface EngineeringSceneDef {
   ground: number;
   /** Colour rock by depth instead of by the model's per-face materials. */
   unifiedStrata?: boolean;
+  /** Procedural field scene built in code instead of loading a GLB model. */
+  field?: "oilfield" | "processing";
+  /** Views form a continuous site tour: smooth camera path and a play button. */
+  tour?: boolean;
+  /** Replaces the general conceptual notice for this scene. */
+  notice?: string;
   views: SceneView[];
 }
 
 export type SceneId =
-  "petroleum" | "copper" | "antimony" | "zinc" | "exploration";
+  "oilfield" | "processing" | "copper" | "antimony" | "zinc" | "exploration";
 
 // Paths follow the build base, so the same scenes work from the site root or a self-contained preview.
 const base = import.meta.env.BASE_URL;
@@ -47,100 +54,190 @@ const asset = (id: SceneId) => ({
 });
 
 export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
-  petroleum: {
-    id: "petroleum",
-    ...asset("petroleum"),
+  oilfield: {
+    id: "oilfield",
+    ...asset("oilfield"),
+    field: "oilfield",
+    tour: true,
     sector: "Oil & Gas",
-    tab: "Oil & Gas",
-    title: "Petroleum field operations",
+    tab: "Oil field",
+    notice:
+      "Layout of an operating facility, with names and coordinates removed. Well spacing is compressed; equipment detail, routes and movements are illustrative.",
+    title: "Oil field and central processing facility",
     summary:
-      "A conceptual onshore field followed from the drilling rig to crude dispatch, with the block cut away to show the stratigraphy beneath the surface facilities.",
-    ground: -44,
+      "A site visit across a producing oil field: a drilling rig on a new location, beam-pumped and flowing wells, the inlet manifold, separation, heating, storage and tanker loading.",
+    ground: 0,
+    views: [
+      {
+        name: "Arrival",
+        position: [335, 92, 165],
+        target: [-15, 0, -150],
+        title: "The field from the air",
+        caption:
+          "Wells spread across the field feed one central processing facility through buried and surface flowlines. A drilling rig works on a new location to the north-west.",
+        labels: [
+          { node: "Drilling rig", text: "Drilling rig" },
+          { node: "Storage tanks", text: "Central processing facility" },
+          { node: "Beam pumping unit", text: "Producing wells" },
+        ],
+      },
+      {
+        name: "Drilling rig",
+        position: [44, 40, -160],
+        target: [-60, 19, -221],
+        title: "Drilling a new well",
+        caption:
+          "The top drive turns the drill string and lowers it one stand at a time. Mud pumps circulate drilling fluid down the string; returns pass over the shale shakers into the mud tanks.",
+        labels: [
+          { node: "Top drive", text: "Top drive" },
+          { node: "Mud pumps", text: "Mud pumps" },
+          { node: "Shale shakers", text: "Shale shakers" },
+          { node: "Generator sets", text: "Power generation" },
+        ],
+      },
+      {
+        name: "Rig floor",
+        position: [-18, 24, -184],
+        target: [-62, 15, -221],
+        title: "On the rig floor",
+        caption:
+          "Drill pipe is fed up the V-door ramp from the pipe racks. The driller works the drawworks from the cabin while the blowout preventer stack sits beneath the floor.",
+        labels: [
+          { node: "Driller's cabin", text: "Driller's cabin" },
+          { node: "Drawworks drum", text: "Drawworks" },
+          { node: "Drill string", text: "Drill string", anchor: "centre" },
+        ],
+      },
+      {
+        name: "Wells",
+        position: [150, 18, -300],
+        target: [100, 3, -358],
+        title: "Producing wells",
+        caption:
+          "Beam pumping units lift oil from wells that no longer flow naturally; others flow through the wellhead and choke. Each well has its own flowline to the facility.",
+        labels: [
+          { node: "Beam pumping unit", text: "Beam pumping unit" },
+          { node: "Flowing wellhead", text: "Flowing wellhead" },
+        ],
+      },
+      {
+        name: "Gathering",
+        position: [44, 15, -124],
+        target: [14, 1, -84],
+        title: "Gathering at the inlet manifold",
+        caption:
+          "Flowlines from every well meet at the inlet manifold outside the north gate, where each well can be routed to production or isolated for testing.",
+        labels: [{ node: "Inlet manifold", text: "Inlet manifold" }],
+      },
+      {
+        name: "Processing",
+        position: [82, 17, -14],
+        target: [30, 2, -48],
+        title: "Separation and heating",
+        caption:
+          "Horizontal separators split the well stream into oil, gas and water. The equipment bank beside them heats the oil so that water drops out before storage.",
+        labels: [
+          { node: "Separators", text: "Separators" },
+          { node: "Heaters", text: "Heaters" },
+          { node: "Control building", text: "Control building" },
+        ],
+      },
+      {
+        name: "Storage and loading",
+        position: [30, 16, 32],
+        target: [-24, 3, -26],
+        title: "Storage and tanker loading",
+        caption:
+          "Treated oil is held in the bunded tank farm, then pumped to the loading points where road tankers are filled before leaving the site.",
+        labels: [
+          { node: "Storage tanks", text: "Storage tanks" },
+          { node: "Loading points", text: "Loading points" },
+          { node: "Tanker park", text: "Tanker park" },
+        ],
+      },
+    ],
+  },
+  processing: {
+    id: "processing",
+    ...asset("processing"),
+    field: "processing",
+    tour: true,
+    sector: "Oil & Gas",
+    tab: "Process plant",
+    notice:
+      "Layout of a facility design, with names and coordinates removed. Equipment detail, routes and vehicle movements are illustrative.",
+    title: "Field processing facility",
+    summary:
+      "A walk round a field processing facility: tanker loading at the gate, the separator train, heaters and chemical injection, bunded crude storage and the flare.",
+    ground: 0,
     views: [
       {
         name: "Overview",
-        position: [150, 52, 192],
-        target: [0, -6, 0],
-        title: "From rig to loading bay",
+        position: [185, 95, 240],
+        target: [30, 0, 92],
+        title: "The facility from the air",
         caption:
-          "An exploration rig, two completed producers, a gathering line, separation, crude storage and road loading, shown on one cutaway block.",
+          "Process, storage, utilities and loading are laid out on one fenced platform, with the flare set apart to the west.",
         labels: [
-          { node: "Crown_block", text: "Drilling rig" },
-          { node: "Horizontal_separation_vessel", text: "Separation" },
-          { node: "Crude_storage_tank_0_roof", text: "Crude storage" },
+          { node: "Crude storage tanks", text: "Crude storage" },
+          { node: "Separator train", text: "Separator train" },
+          { node: "Loading gantries", text: "Loading gantries" },
+          { node: "Flare", text: "Flare" },
         ],
       },
       {
-        name: "Drilling",
-        position: [-70, 28, 90],
-        target: [-36, -5, 24],
-        title: "Drilling the well",
+        name: "Gate and loading",
+        position: [140, 15, 222],
+        target: [64, 3, 166],
+        title: "Through the gate to loading",
         caption:
-          "The top drive turns the drill string while the bit cuts through successive formations. Mud pumps circulate drilling fluid down the string and return cuttings to surface.",
+          "Road tankers enter at the south gate and pull up under the loading gantries, then leave round the perimeter road.",
         labels: [
-          { node: "Crown_block", text: "Crown block" },
-          { node: "Animated_top_drive", text: "Top drive" },
-          { node: "Mud_pump_and_drive", text: "Mud pump" },
-          { node: "Generator_skid", text: "Power generation" },
-          {
-            node: "Drill_well_surface_casing",
-            text: "Surface casing",
-            anchor: "centre",
-          },
-          { node: "Animated_rotating_drill_bit", text: "Drill bit" },
+          { node: "Loading gantries", text: "Loading gantries" },
+          { node: "Control building", text: "Control building" },
         ],
       },
       {
-        name: "Well cutaway",
-        position: [-10, 9, 83],
-        target: [-12, -17, 25],
-        title: "Inside the completed well",
+        name: "Separation",
+        position: [150, 17, 140],
+        target: [102, 3, 110],
+        title: "The separator train",
         caption:
-          "Production tubing carries fluid from the reservoir interval to the wellhead. The porous sandstone represents a conceptual reservoir, not a mapped horizon, and the tracers show direction of flow only.",
+          "Incoming production passes through a train of horizontal separators that split oil, gas and produced water.",
+        labels: [{ node: "Separator train", text: "Separator train" }],
+      },
+      {
+        name: "Heating and chemicals",
+        position: [104, 13, 150],
+        target: [76, 3, 112],
+        title: "Heating and chemical injection",
+        caption:
+          "Fired heaters warm the oil to help water separate. The raised skid doses treatment chemicals into the process.",
         labels: [
-          { node: "Production_wellhead_stem", text: "Wellhead" },
-          {
-            node: "Visible_production_tubing_0",
-            text: "Production tubing",
-            anchor: "centre",
-          },
-          {
-            node: "Visible_completed_casing",
-            text: "Casing",
-            anchor: "centre",
-          },
-          {
-            node: "Stratigraphic_unit_02",
-            text: "Reservoir sandstone (conceptual)",
-          },
+          { node: "Heaters", text: "Heaters" },
+          { node: "Chemical skid", text: "Chemical injection" },
         ],
       },
       {
-        name: "Production",
-        position: [44, 23, 80],
-        target: [7, -5, 20],
-        title: "Gathering the production",
+        name: "Storage",
+        position: [118, 30, 92],
+        target: [74, 6, 36],
+        title: "Bunded crude storage",
         caption:
-          "Each producing well is fitted with a wellhead and valve assembly. Flowlines carry the wellstream to a gathering manifold ahead of the processing facility.",
+          "Stabilised crude is stored in large fixed-roof tanks inside a bund wall, with smaller tanks for other services beside them.",
         labels: [
-          { node: "Tree_outlet_and_valves001", text: "Wellhead valves" },
-          { node: "Gathering_line_0_2", text: "Gathering line" },
-          { node: "Gathering_manifold_0", text: "Gathering manifold" },
+          { node: "Crude storage tanks", text: "Crude storage" },
+          { node: "Small storage tanks", text: "Service tanks" },
         ],
       },
       {
-        name: "Surface facility",
-        position: [81, 44, 63],
-        target: [34, 3, -7],
-        title: "Separation, storage and dispatch",
+        name: "Flare",
+        position: [-30, 16, 100],
+        target: [-73, 11, 63],
+        title: "The flare",
         caption:
-          "Separators divide the wellstream into oil, gas and water. Treated crude is pumped to storage tanks and transferred to road tankers at the loading bay.",
-        labels: [
-          { node: "Separator_overhead_nozzle", text: "Separators" },
-          { node: "Transfer_pump_motor001", text: "Transfer pumps" },
-          { node: "Crude_storage_tank_0_roof", text: "Crude storage tanks" },
-          { node: "Tanker_loading_platform_canopy", text: "Tanker loading" },
-        ],
+          "Gas that cannot be used or exported is burnt safely at the flare, inside its own fenced area away from the process plant.",
+        labels: [{ node: "Flare", text: "Flare stack" }],
       },
     ],
   },

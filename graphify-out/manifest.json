@@ -642,9 +642,9 @@
     "semantic_hash": "ee678e2b4a4dbe8e99ff77be842eb2ce"
   },
   "src/routes/index.tsx": {
-    "mtime": 1797679317.009828,
-    "seen": 1797679425.1896336,
-    "ast_hash": "b6338afc598cd90f6a12c29313e76458",
+    "mtime": 1797682306.2525237,
+    "seen": 1797682929.2807438,
+    "ast_hash": "971ad2f5bd9ed1c875080aa8d97321fb",
     "semantic_hash": ""
   },
   "src/routes/insights/$slug.tsx": {
@@ -672,9 +672,9 @@
     "semantic_hash": ""
   },
   "src/routes/sectors/oil-gas.tsx": {
-    "mtime": 1797679317.009828,
-    "seen": 1797679425.1896436,
-    "ast_hash": "aad33af07414bae002db0fcd582b6ccb",
+    "mtime": 1797682306.252852,
+    "seen": 1797682929.2807515,
+    "ast_hash": "f926b670aa56c3178bad60362c009168",
     "semantic_hash": ""
   },
   "src/routes/services/$slug.tsx": {
@@ -858,33 +858,33 @@
     "semantic_hash": ""
   },
   "src/components/engineering/EngineeringExplorer.tsx": {
-    "mtime": 1797679310.1693103,
-    "seen": 1797679425.1894677,
-    "ast_hash": "11fc8d3d389aad9078feb2a1cb17c45d",
+    "mtime": 1797682642.2122297,
+    "seen": 1797682929.2806334,
+    "ast_hash": "574b710926f4b9e2a6c9ba4aa5ab0b1a",
     "semantic_hash": ""
   },
   "src/components/engineering/engine.ts": {
-    "mtime": 1797680834.6580362,
-    "seen": 1797680854.2067714,
-    "ast_hash": "3375f94ba6e683e2e3031621322bfa12",
+    "mtime": 1797682888.1726532,
+    "seen": 1797682929.2806356,
+    "ast_hash": "e89d830ce350e2883fbc62b33241efd9",
     "semantic_hash": ""
   },
   "src/components/engineering/engineering.css": {
-    "mtime": 1797679310.0973105,
-    "seen": 1797679425.1894712,
-    "ast_hash": "55e8d8f5cb5e3c7e4840694b0cf8f5a5",
+    "mtime": 1797682642.2119365,
+    "seen": 1797682929.280637,
+    "ast_hash": "ba2478bb3f7237da756a5a54cbd60144",
     "semantic_hash": ""
   },
   "src/components/engineering/materials.ts": {
-    "mtime": 1797680834.9260361,
-    "seen": 1797680854.2067776,
-    "ast_hash": "9ad2d4e504915e36579d7198e0bd5369",
+    "mtime": 1797682664.1725137,
+    "seen": 1797682929.2806442,
+    "ast_hash": "271dd4d9d6eb9b8f592f0042427ae3c3",
     "semantic_hash": ""
   },
   "src/components/engineering/scenes.ts": {
-    "mtime": 1797680687.2360826,
-    "seen": 1797680854.2067788,
-    "ast_hash": "1ce01de04e6b88e2a387db208e092de2",
+    "mtime": 1797682642.2124627,
+    "seen": 1797682929.2806456,
+    "ast_hash": "690e4ff06b39fc7ec73b0806b13d19d3",
     "semantic_hash": ""
   },
   "src/routes/sectors/mining-minerals.tsx": {
@@ -894,15 +894,33 @@
     "semantic_hash": ""
   },
   "src/test/engineering-explorer.test.tsx": {
-    "mtime": 1797679333.7919943,
-    "seen": 1797679425.1896584,
-    "ast_hash": "2bf9f0f9a26ee29a0e7a3a56fea1f771",
+    "mtime": 1797682339.2907424,
+    "seen": 1797682929.280762,
+    "ast_hash": "784aedeb38a78ea44c40cd359e5571e3",
     "semantic_hash": ""
   },
   "src/components/engineering/environment.ts": {
     "mtime": 1797680834.8820362,
     "seen": 1797680854.2067752,
     "ast_hash": "3efb4bd14a0ac916803e0055c6b1dc86",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/equipment.ts": {
+    "mtime": 1797682915.404655,
+    "seen": 1797682929.2806406,
+    "ast_hash": "adb5ad074b3456579496e3aa3eef7273",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/fields.ts": {
+    "mtime": 1797682888.5006533,
+    "seen": 1797682929.2806418,
+    "ast_hash": "72e61b22f5bf9c15cb856e065d528ed2",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/kit.ts": {
+    "mtime": 1797682888.5726533,
+    "seen": 1797682929.2806427,
+    "ast_hash": "ddfb9331416595c95cdc17b0853c7166",
     "semantic_hash": ""
   }
 }
