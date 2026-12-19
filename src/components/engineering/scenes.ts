@@ -1,5 +1,6 @@
 // Scene definitions for the engineering explorer.
 // Camera views come from each model's scene-config.json in the Zarvan 3D Visual Pack (model units).
+// Overview cameras for petroleum, antimony, zinc and exploration are lowered so the horizon and sky are in frame.
 // Every scene is a conceptual illustration: no reserves, grades, depths, rates or capacities are implied.
 
 export type Vec3 = [number, number, number];
@@ -38,9 +39,11 @@ export interface EngineeringSceneDef {
 export type SceneId =
   "petroleum" | "copper" | "antimony" | "zinc" | "exploration";
 
+// Paths follow the build base, so the same scenes work from the site root or a self-contained preview.
+const base = import.meta.env.BASE_URL;
 const asset = (id: SceneId) => ({
-  model: `/models/${id}/model.glb`,
-  poster: `/models/${id}/poster.webp`,
+  model: `${base}models/${id}/model.glb`,
+  poster: `${base}models/${id}/poster.webp`,
 });
 
 export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
@@ -56,8 +59,8 @@ export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
     views: [
       {
         name: "Overview",
-        position: [126, 100, 153],
-        target: [0, -7, 0],
+        position: [150, 52, 192],
+        target: [0, -6, 0],
         title: "From rig to loading bay",
         caption:
           "An exploration rig, two completed producers, a gathering line, separation, crude storage and road loading, shown on one cutaway block.",
@@ -209,8 +212,8 @@ export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
     views: [
       {
         name: "Overview",
-        position: [97, 83, 151],
-        target: [0, -10, 0],
+        position: [118, 46, 186],
+        target: [0, -9, 0],
         title: "Decline, levels and plant",
         caption:
           "A decline from the portal reaches the mining levels. Ore is hauled to surface and treated in the crushing and concentrating plant.",
@@ -286,8 +289,8 @@ export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
     views: [
       {
         name: "Overview",
-        position: [97, 83, 151],
-        target: [0, -10, 0],
+        position: [118, 46, 186],
+        target: [0, -9, 0],
         title: "Shaft, levels and concentrator",
         caption:
           "A headframe and hoist serve the shaft. Levels driven from the shaft give access to the mineralised horizons, and the surface plant produces a zinc concentrate.",
@@ -360,7 +363,7 @@ export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
     views: [
       {
         name: "Overview",
-        position: [105, 85, 142],
+        position: [128, 46, 176],
         target: [0, -7, 0],
         title: "Imaging the subsurface",
         caption:

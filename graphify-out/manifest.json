@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "src/components/engineering/engine.ts": {
-    "mtime": 1797679310.0093105,
-    "seen": 1797679425.1894698,
-    "ast_hash": "b330dc7924c1c0a16c44d92eec38dbb2",
+    "mtime": 1797680834.6580362,
+    "seen": 1797680854.2067714,
+    "ast_hash": "3375f94ba6e683e2e3031621322bfa12",
     "semantic_hash": ""
   },
   "src/components/engineering/engineering.css": {
@@ -876,15 +876,15 @@
     "semantic_hash": ""
   },
   "src/components/engineering/materials.ts": {
-    "mtime": 1797679310.2133105,
-    "seen": 1797679425.1894727,
-    "ast_hash": "cf952d5ad5fcc6e66dd16e6876f7c430",
+    "mtime": 1797680834.9260361,
+    "seen": 1797680854.2067776,
+    "ast_hash": "9ad2d4e504915e36579d7198e0bd5369",
     "semantic_hash": ""
   },
   "src/components/engineering/scenes.ts": {
-    "mtime": 1797679310.257598,
-    "seen": 1797679425.189474,
-    "ast_hash": "1d0109d77efb19ca54f6297422d39085",
+    "mtime": 1797680687.2360826,
+    "seen": 1797680854.2067788,
+    "ast_hash": "1ce01de04e6b88e2a387db208e092de2",
     "semantic_hash": ""
   },
   "src/routes/sectors/mining-minerals.tsx": {
@@ -897,6 +897,12 @@
     "mtime": 1797679333.7919943,
     "seen": 1797679425.1896584,
     "ast_hash": "2bf9f0f9a26ee29a0e7a3a56fea1f771",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/environment.ts": {
+    "mtime": 1797680834.8820362,
+    "seen": 1797680854.2067752,
+    "ast_hash": "3efb4bd14a0ac916803e0055c6b1dc86",
     "semantic_hash": ""
   }
 }

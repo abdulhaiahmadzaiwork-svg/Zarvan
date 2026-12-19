@@ -3,13 +3,31 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import type { EngineeringSceneDef } from "./scenes";
-import { isSeeThrough, upgradeMaterial } from "./materials";
+import {
+  SEISMIC_PERIOD,
+  SEISMIC_SPEED,
+  effectUniforms,
+  isGroundMaterial,
+  isSeeThrough,
+  upgradeMaterial,
+} from "./materials";
+import {
+  DustPlume,
+  ENVIRONMENT_ROTATION,
+  createGroundedSky,
+  createShadowCatcher,
+  finishShader,
+  loadEnvironment,
+  scatterGround,
+  sunDirection,
+} from "./environment";
 
 export interface EngineOptions {
   quality: "high" | "low";
@@ -26,7 +44,7 @@ interface Pin {
   occluded: boolean;
 }
 
-const BG = new THREE.Color("#171a18");
+const HAZE = new THREE.Color("#c4b8a4");
 const tmp = new THREE.Vector3();
 const tmp2 = new THREE.Vector3();
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -35,7 +53,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export class EngineeringEngine {
   readonly renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
-  private camera = new THREE.PerspectiveCamera(32, 1, 0.5, 3000);
+  private camera = new THREE.PerspectiveCamera(32, 1, 0.5, 8000);
   private controls: OrbitControls;
   private composer: EffectComposer;
   private ao: GTAOPass | undefined;
@@ -63,7 +81,16 @@ export class EngineeringEngine {
   private resizeObserver: ResizeObserver;
   private loadToken = 0;
   private explore = false;
-  private shadowGround: THREE.Mesh | undefined;
+  private surroundings = new THREE.Group();
+  private dust: DustPlume[] = [];
+  private finish: ShaderPass;
+  private bloom: UnrealBloomPass | undefined;
+  private geophones: {
+    material: THREE.MeshStandardMaterial;
+    distance: number;
+  }[] = [];
+  private basePos = new THREE.Vector3();
+  private time = 0;
 
   constructor(
     private container: HTMLElement,
@@ -78,10 +105,10 @@ export class EngineeringEngine {
       Math.min(window.devicePixelRatio || 1, high ? 1.75 : 1.25),
     );
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.92;
+    this.renderer.toneMappingExposure = 0.95;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.type = THREE.VSMShadowMap;
     const canvas = this.renderer.domElement;
     canvas.className = "eng-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -92,27 +119,31 @@ export class EngineeringEngine {
     this.labelLayer.setAttribute("aria-hidden", "true");
     container.appendChild(this.labelLayer);
 
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    const room = new RoomEnvironment();
-    this.scene.environment = pmrem.fromScene(room, 0.04).texture;
-    room.dispose();
-    pmrem.dispose();
-    this.scene.background = BG;
-    this.scene.environmentIntensity = 0.35;
+    // Outdoor setting: a photographed environment (loaded with the first model) lights and surrounds the scene.
+    this.scene.background = new THREE.Color("#171a18");
+    this.scene.environmentRotation.y = ENVIRONMENT_ROTATION;
+    this.scene.environmentIntensity = 0.55;
+    this.scene.fog = new THREE.Fog(HAZE, 1400, 5200);
 
-    // Lighting: warm low key light for relief, cool sky fill, rim from behind and a soft fill on the cutaway faces.
-    const hemi = new THREE.HemisphereLight("#e8e2d4", "#2b2a26", 0.45);
-    this.key = new THREE.DirectionalLight("#fff1dc", 2.1);
+    const hemi = new THREE.HemisphereLight("#d8d3c6", "#5b4a37", 0.35);
+    this.key = new THREE.DirectionalLight("#ffd7a6", 2.3);
     this.key.castShadow = true;
     this.key.shadow.mapSize.set(high ? 2048 : 1024, high ? 2048 : 1024);
-    this.key.shadow.bias = -0.0012;
-    this.key.shadow.normalBias = 0.12;
-    this.key.shadow.radius = 3;
-    const rim = new THREE.DirectionalLight("#a9bccf", 0.9);
-    rim.position.set(60, 60, -140);
-    const face = new THREE.DirectionalLight("#f3e6cf", 0.5);
-    face.position.set(30, 10, 160);
-    this.scene.add(hemi, this.key, this.key.target, rim, face, this.stage);
+    this.key.shadow.bias = -0.0004;
+    this.key.shadow.normalBias = 0.05;
+    this.key.shadow.radius = high ? 7 : 4;
+    this.key.shadow.blurSamples = high ? 16 : 8;
+    // Weak bounce from the sunlit ground onto the cutaway faces.
+    const bounce = new THREE.DirectionalLight("#d8c3a2", 0.35);
+    bounce.position.set(20, -10, 160);
+    this.scene.add(
+      hemi,
+      this.key,
+      this.key.target,
+      bounce,
+      this.stage,
+      this.surroundings,
+    );
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -142,7 +173,18 @@ export class EngineeringEngine {
       });
       this.composer.addPass(this.ao);
     }
+    if (high) {
+      this.bloom = new UnrealBloomPass(
+        new THREE.Vector2(1, 1),
+        0.18,
+        0.55,
+        0.9,
+      );
+      this.composer.addPass(this.bloom);
+    }
     this.composer.addPass(new OutputPass());
+    this.finish = new ShaderPass(finishShader);
+    this.composer.addPass(this.finish);
 
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -157,9 +199,13 @@ export class EngineeringEngine {
     onProgress?: (fraction: number) => void,
   ): Promise<void> {
     const token = ++this.loadToken;
-    const gltf = await new GLTFLoader().loadAsync(def.model, (event) => {
-      if (event.total) onProgress?.(event.loaded / event.total);
-    });
+    const [gltf, environment] = await Promise.all([
+      new GLTFLoader().loadAsync(def.model, (event) => {
+        if (event.total) onProgress?.(event.loaded / event.total);
+      }),
+      loadEnvironment(),
+    ]);
+    this.scene.environment = environment;
     if (this.disposed || token !== this.loadToken) {
       disposeObject(gltf.scene);
       return;
@@ -187,46 +233,95 @@ export class EngineeringEngine {
     this.model = root;
     root.updateMatrixWorld(true);
 
-    // Fit the shadow camera to the model so shadows stay crisp.
+    // Fit the sun's shadow camera to the model and the ground it shades.
     const box = new THREE.Box3().setFromObject(root);
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
     const radius = size.length() / 2;
     this.key.position
       .copy(centre)
-      .add(
-        new THREE.Vector3(-0.55, 0.85, 0.45)
-          .normalize()
-          .multiplyScalar(radius * 2.4),
-      );
+      .add(sunDirection().multiplyScalar(radius * 3));
     this.key.target.position.copy(centre);
     const cam = this.key.shadow.camera;
-    cam.left = cam.bottom = -radius * 1.05;
-    cam.right = cam.top = radius * 1.05;
+    cam.left = cam.bottom = -radius * 1.7;
+    cam.right = cam.top = radius * 1.7;
     cam.near = radius * 0.5;
-    cam.far = radius * 4.5;
+    cam.far = radius * 6;
     cam.updateProjectionMatrix();
-    this.scene.fog = new THREE.Fog(BG, radius * 4.2, radius * 9);
     this.controls.minDistance = radius * 0.25;
     this.controls.maxDistance = radius * 4;
 
-    // Soft contact shadow under the block, so it sits in space rather than floating.
-    this.shadowGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(size.x * 1.9, size.z * 2.2),
-      new THREE.MeshBasicMaterial({
-        map: contactShadowTexture(),
-        transparent: true,
-        depthWrite: false,
-        opacity: 0.85,
-      }),
+    // Landscape, ground cover and dust.
+    const ground: THREE.Mesh[] = [];
+    const blockers: THREE.Mesh[] = [];
+    root.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const materials = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
+      (materials.some(isGroundMaterial) ? ground : blockers).push(mesh);
+    });
+    const high = this.options.quality === "high";
+    this.surroundings.add(createGroundedSky(environment, box.min.y));
+    this.surroundings.add(createShadowCatcher(box.min.y, radius * 8));
+    this.surroundings.add(
+      scatterGround(ground, blockers, box, high ? 900 : 450),
     );
-    this.shadowGround.rotation.x = -Math.PI / 2;
-    this.shadowGround.position.set(
-      centre.x + size.x * 0.06,
-      box.min.y - 0.05,
-      centre.z - size.z * 0.05,
+    for (const nodeName of ["Receiving_hopper", "Crushing_feed_hopper"]) {
+      const node = root.getObjectByName(nodeName);
+      if (!node) continue;
+      const top = new THREE.Box3().setFromObject(node);
+      const origin = top.getCenter(new THREE.Vector3());
+      origin.y = top.max.y;
+      const plume = new DustPlume(origin, high ? 110 : 60);
+      this.dust.push(plume);
+      this.surroundings.add(plume.points);
+    }
+
+    // Scene-specific illustrations.
+    const seismic = def.id === "exploration";
+    effectUniforms.uSeismic.value = seismic ? 1 : 0;
+    effectUniforms.uWells.value.set(
+      def.id === "petroleum" ? -3 : -999,
+      25.6,
+      13,
+      25.6,
     );
-    this.stage.add(this.shadowGround);
+    if (seismic) {
+      const plate = root.getObjectByName("Animated_conceptual_source_plate");
+      if (plate)
+        effectUniforms.uSeismicSource.value
+          .copy(
+            new THREE.Box3()
+              .setFromObject(plate)
+              .getCenter(new THREE.Vector3()),
+          )
+          .setY(0);
+      root.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (
+          mesh.isMesh &&
+          /^Animated_conceptual_seismic_wavefront/.test(mesh.name)
+        )
+          mesh.visible = false;
+        if (!mesh.isMesh || !/^Geophone_station_\d+$/.test(mesh.name)) return;
+        const material = (mesh.material as THREE.MeshStandardMaterial).clone();
+        material.emissive.set("#ffcf7a");
+        material.emissiveIntensity = 0;
+        mesh.material = material;
+        const p = new THREE.Box3()
+          .setFromObject(mesh)
+          .getCenter(new THREE.Vector3());
+        // Two-way path via the shallowest interface (image source below it).
+        const src = effectUniforms.uSeismicSource.value;
+        const yi = effectUniforms.uSeismicInterfaces.value.x;
+        const distance = p.distanceTo(
+          new THREE.Vector3(src.x, 2 * yi - src.y, src.z),
+        );
+        this.geophones.push({ material, distance });
+      });
+    }
 
     if (gltf.animations.length) {
       this.mixer = new THREE.AnimationMixer(root);
@@ -237,6 +332,7 @@ export class EngineeringEngine {
     this.mode = "guided";
     this.options.onModeChange?.("guided");
     this.computeGoal(true);
+    this.basePos.copy(this.goalPos);
     this.camera.position.copy(this.goalPos);
     this.controls.target.copy(this.goalTarget);
     this.controls.update();
@@ -335,11 +431,13 @@ export class EngineeringEngine {
 
   private setMode(mode: "guided" | "free") {
     if (this.mode === mode) return;
+    if (mode === "guided") this.basePos.copy(this.camera.position);
     this.mode = mode;
     this.options.onModeChange?.(mode);
   }
 
   private snap() {
+    this.basePos.copy(this.goalPos);
     this.camera.position.copy(this.goalPos);
     this.controls.target.copy(this.goalTarget);
   }
@@ -451,17 +549,42 @@ export class EngineeringEngine {
     // Animation steps are capped so a stalled tab does not jump; camera damping uses real time.
     const delta = Math.min(elapsed, 0.05);
     if (this.mixer && !this.paused) this.mixer.update(delta);
+    if (!this.paused) this.time += delta;
+    this.updateEffects();
     if (this.mode === "guided") {
       // Exponential approach: smooth for scroll scrubbing and for view jumps.
       const k = this.options.reducedMotion
         ? 1
         : 1 - Math.exp(-Math.min(elapsed, 0.5) * 3.2);
-      this.camera.position.lerp(this.goalPos, k);
+      this.basePos.lerp(this.goalPos, k);
       this.controls.target.lerp(this.goalTarget, k);
+      this.camera.position.copy(this.basePos);
+      if (!this.options.reducedMotion) {
+        // A slow, barely perceptible drift, as if filmed from a stabilised camera.
+        const t = performance.now() / 1000;
+        const amount = this.basePos.distanceTo(this.goalTarget) * 0.006;
+        this.camera.position.x += Math.sin(t * 0.21) * amount;
+        this.camera.position.y += Math.sin(t * 0.17 + 1.3) * amount * 0.5;
+        this.camera.position.z += Math.cos(t * 0.13) * amount;
+      }
     }
     this.controls.update(delta);
     this.composer.render(delta);
     this.updatePins();
+  }
+
+  private updateEffects() {
+    effectUniforms.uEngTime.value = this.time;
+    const t = this.time % SEISMIC_PERIOD;
+    effectUniforms.uSeismicT.value = t;
+    const front = t * SEISMIC_SPEED;
+    for (const geophone of this.geophones) {
+      const x = (front - geophone.distance) / 1.6;
+      geophone.material.emissiveIntensity = Math.exp(-x * x) * 1.6;
+    }
+    const pixelScale = this.renderer.domElement.height * 0.5;
+    for (const plume of this.dust) plume.update(this.time, pixelScale);
+    this.finish.uniforms["uTime"]!.value = this.time;
   }
 
   private resize() {
@@ -490,6 +613,7 @@ export class EngineeringEngine {
     this.renderer.setSize(width, height, false);
     this.composer.setSize(width, height);
     this.ao?.setSize(width, height);
+    this.bloom?.setSize(width, height);
     if (this.mode === "guided") this.computeGoal(false);
     if (this.model) this.renderFrame(0);
   }
@@ -512,11 +636,17 @@ export class EngineeringEngine {
       this.stage.remove(this.model);
       disposeObject(this.model);
     }
-    if (this.shadowGround) {
-      this.stage.remove(this.shadowGround);
-      disposeObject(this.shadowGround);
-      this.shadowGround = undefined;
+    for (const child of [...this.surroundings.children]) {
+      this.surroundings.remove(child);
+      // The environment photograph is shared between scenes; do not dispose it with the skybox.
+      const mesh = child as THREE.Mesh;
+      if (mesh.isMesh && mesh.material instanceof THREE.MeshBasicMaterial)
+        mesh.material.map = null;
+      disposeObject(child);
     }
+    for (const plume of this.dust) plume.dispose();
+    this.dust = [];
+    this.geophones = [];
     this.model = undefined;
     this.meshes = [];
     this.pins = [];
@@ -537,21 +667,6 @@ function disposeObject(root: THREE.Object3D) {
       material.dispose();
     }
   });
-}
-
-function contactShadowTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 256;
-  const ctx = canvas.getContext("2d")!;
-  const gradient = ctx.createRadialGradient(128, 128, 20, 128, 128, 128);
-  gradient.addColorStop(0, "rgba(0,0,0,0.75)");
-  gradient.addColorStop(0.45, "rgba(0,0,0,0.45)");
-  gradient.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 256, 256);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
 
 /** WebGL2 availability check, used to choose between the live model and the still fallback. */

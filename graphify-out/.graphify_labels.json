@@ -1,5 +1,4 @@
 {
-  "0": "Site Content and Page Shell",
   "1": "Worker CMS, Auth and SEO",
   "2": "Sidebar and Sheet UI",
   "3": "Menus, Cards and Tables UI",
@@ -18,7 +17,6 @@
   "18": "Form and Label UI",
   "19": "Alerts, Badges and Toggles",
   "20": "Menubar UI",
-  "22": "Accordion and OTP UI",
   "23": "Vite Build Toolchain",
   "24": "Chart UI",
   "25": "npm Scripts",
