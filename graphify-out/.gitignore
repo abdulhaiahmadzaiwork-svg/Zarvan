@@ -1,0 +1,5 @@
+# Machine-specific or regenerable Graphify files
+.graphify_python
+.graphify_root
+cache/
+cost.json

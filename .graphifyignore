@@ -1,0 +1,10 @@
+# Graphify scan exclusions (does not affect the application build)
+# Build output: generated from src/ and worker/, would duplicate every node
+dist/
+# Static images, fonts and the archived site snapshot
+public/
+*.zip
+# Lockfile: thousands of dependency entries with no project semantics
+package-lock.json
+# Generated route tree (TanStack Router)
+src/routeTree.gen.ts
