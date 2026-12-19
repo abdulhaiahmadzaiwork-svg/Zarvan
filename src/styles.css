@@ -10,6 +10,7 @@
 @import "tw-animate-css";
 @import "./styles/zarvan-tokens.css";
 @import "./styles/audit.css";
+@import "./styles/type-motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
