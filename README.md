@@ -88,4 +88,4 @@ Validation: `npm test`, `npx tsc --noEmit`, and `npm run build`. Deployment outp
 
 Eight-hour random sessions are stored server-side with only a hashed session token as the key. Cookies are HttpOnly, SameSite=Strict, and Secure on HTTPS. Each request also checks the configured Sites owner identity. Logging out revokes the stored session; changing the password hash invalidates earlier sessions. Login attempts are limited per authenticated owner with conditional writes in persistent storage.
 
-Local preview uses a fixture account defined in `scripts/local-cms.ts`, separate from hosted credentials and sessions. The fixture is restricted to the development adapter and only works on localhost with `LOCAL_PREVIEW=true`. Do not publish its password in documentation.
+Local preview signs in as `local.admin` with the password in `LOCAL_PREVIEW_PASSWORD`. If that variable is not set, `npm run dev` generates a one-off password and prints it in the terminal. This account is separate from hosted credentials and sessions, is restricted to the development adapter, and only works on localhost.
