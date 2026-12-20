@@ -11,6 +11,7 @@
 @import "./styles/zarvan-tokens.css";
 @import "./styles/audit.css";
 @import "./styles/type-motion.css";
+@import "./styles/pages.css";
 
 @custom-variant dark (&:is(.dark *));
 

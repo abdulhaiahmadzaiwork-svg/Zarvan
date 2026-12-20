@@ -16,7 +16,6 @@
   "17": "Command Palette UI",
   "18": "Form and Label UI",
   "19": "Alerts, Badges and Toggles",
-  "20": "Menubar UI",
   "23": "Vite Build Toolchain",
   "24": "Chart UI",
   "25": "npm Scripts",
@@ -26,6 +25,5 @@
   "30": "Toast Notifications",
   "31": "Dependency Overrides",
   "34": "Collapsible UI",
-  "39": "Progress Dependency",
   "48": "Graphify Tooling Note"
 }

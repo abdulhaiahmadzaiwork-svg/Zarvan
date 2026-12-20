@@ -84,7 +84,7 @@ export function TypeMotion() {
           el.classList.add("tm-rise");
           reveal.observe(el);
         });
-      document.querySelectorAll(".tm-draw, .tm-timeline").forEach((el) => {
+      document.querySelectorAll(".tm-draw, .tm-timeline, .tm-observe").forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
         reveal.observe(el);

@@ -3,7 +3,7 @@
 import { Link } from "@tanstack/react-router";
 import { services } from "../lib/site";
 
-const STAGES: { title: string; text: string; services: string[] }[] = [
+export const STAGES: { title: string; text: string; services: string[] }[] = [
   {
     title: "Exploration",
     text: "Define the target, plan the investigations and build the first technical picture.",
