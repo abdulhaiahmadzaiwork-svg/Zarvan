@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "src/routes/index.tsx": {
-    "mtime": 1797754145.080532,
-    "seen": 1797754455.401934,
-    "ast_hash": "1f98cfd3e7ac215e1fa6e256d3f0176b",
+    "mtime": 1797757651.4371572,
+    "seen": 1797757795.9699388,
+    "ast_hash": "718234d9cf20ef9b4aa6f0dc45933373",
     "semantic_hash": ""
   },
   "src/routes/insights/$slug.tsx": {
@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "src/components/engineering/engineering.css": {
-    "mtime": 1797754433.724776,
-    "seen": 1797754455.401849,
-    "ast_hash": "3e9af8b5123e87805aa836f405dad5a5",
+    "mtime": 1797757651.4267898,
+    "seen": 1797757795.9698482,
+    "ast_hash": "2439044cf62e3e2d5bfdff1b1a69b15a",
     "semantic_hash": ""
   },
   "src/components/engineering/materials.ts": {
@@ -951,6 +951,24 @@
     "mtime": 1797746097.720768,
     "seen": 1797746357.5589833,
     "ast_hash": "2b156b09d0fd9bff0dcac594c54bb81a",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/ProcessShowcase.tsx": {
+    "mtime": 1797757752.2256196,
+    "seen": 1797757795.9698439,
+    "ast_hash": "5c4fc7be07a1389ebf772c5436caf298",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/processScene.ts": {
+    "mtime": 1797757752.2140362,
+    "seen": 1797757795.9698558,
+    "ast_hash": "df92c633ae27169e8dd80d6ae55dfb8f",
+    "semantic_hash": ""
+  },
+  "src/test/process-showcase.test.tsx": {
+    "mtime": 1797757776.759763,
+    "seen": 1797757795.9699605,
+    "ast_hash": "d0f1808ea622b5c72a9cb82ffbf0b673",
     "semantic_hash": ""
   }
 }

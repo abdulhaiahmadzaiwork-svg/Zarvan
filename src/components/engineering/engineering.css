@@ -580,3 +580,21 @@
     transition: none !important;
   }
 }
+
+/* Mineral processing centrepiece on the home page. */
+.eng-process-stage {
+  background: linear-gradient(180deg, #24343c 0%, #4f5f63 55%, #6e7a7a 100%);
+}
+.eng-lede p + p {
+  margin-top: 0.75rem;
+}
+.eng-more {
+  font-size: 0.875rem;
+  color: var(--eng-dim);
+}
+.eng-more a {
+  color: var(--eng-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--eng-gold);
+  text-underline-offset: 3px;
+}
