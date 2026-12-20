@@ -1,7 +1,7 @@
 # Graph Report - Zarvan  (2026-12-20)
 
 ## Corpus Check
-- 158 files · ~58,825 words
+- 158 files · ~58,898 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .toml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 57,826 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `34f7c487`
+- Built from commit: `bfe3cbcf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -284,16 +284,16 @@ Nodes (12): EngineeringExplorer(), reset(), toggleExplore(), EngineeringExplorer
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `React Overlay Primitives` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `package.json`, `Data Intelligence Hero`, `Dialogs, Buttons and Calendar`, `Pumpjack Animation`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `menubar.tsx`, `breadcrumb.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `t`, `@tanstack/react-router`, `carousel.tsx`, `projects.tsx`, `routes/index.tsx`, `EngineeringExplorer.tsx`?**
-  _High betweenness centrality (0.305) - this node is a cross-community bridge._
+  _High betweenness centrality (0.318) - this node is a cross-community bridge._
 - **What connects `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `meta` be split into smaller, more focused modules?**
   _Cohesion score 0.12873563218390804 - nodes in this community are weakly interconnected._
 - **Why does `three` connect `fields.ts` to `package.json`, `Data Intelligence Hero`, `Build and Content Scripts`, `engine.ts`, `materials.ts`?**
-  _High betweenness centrality (0.125) - this node is a cross-community bridge._
+  _High betweenness centrality (0.138) - this node is a cross-community bridge._
 - **Should `Worker CMS, Auth and SEO` be split into smaller, more focused modules?**
   _Cohesion score 0.05462962962962963 - nodes in this community are weakly interconnected._
 - **Why does `cn()` connect `Menus, Cards and Tables UI` to `Sidebar and Sheet UI`, `React Overlay Primitives`, `Dialogs, Buttons and Calendar`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `menubar.tsx`, `breadcrumb.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `carousel.tsx`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `Sidebar and Sheet UI` be split into smaller, more focused modules?**
   _Cohesion score 0.060408163265306125 - nodes in this community are weakly interconnected._

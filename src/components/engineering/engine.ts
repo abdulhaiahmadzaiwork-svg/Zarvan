@@ -104,6 +104,7 @@ export class EngineeringEngine {
   private level = 1;
   private maxLevel = 1;
   private frameTimes: number[] = [];
+  private pending = 0;
   private shadowDirty = true;
   private shadowLimit = 100;
   private positionCurve: THREE.CatmullRomCurve3 | undefined;
@@ -121,7 +122,8 @@ export class EngineeringEngine {
     });
     // Start at the standard level; frame-time measurement raises or lowers it (see adapt()).
     this.maxLevel = high ? 2 : 1;
-    this.level = high ? 1 : 0;
+    // Every device starts at the light level and moves up only when frames stay fast.
+    this.level = 0;
     this.renderer.setPixelRatio(this.pixelRatioFor(this.level));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.95;
@@ -679,8 +681,13 @@ export class EngineeringEngine {
       if (this.disposed || !this.visible || document.hidden) return;
       this.clock.update();
       const delta = this.clock.getDelta();
-      this.renderFrame(delta);
       this.adapt(delta);
+      // The light level draws at about 30 frames a second, which halves the graphics load.
+      this.pending += delta;
+      if (this.level > 0 || this.pending >= 1 / 32) {
+        this.renderFrame(this.pending);
+        this.pending = 0;
+      }
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -731,7 +738,9 @@ export class EngineeringEngine {
       this.renderer.shadowMap.needsUpdate = true;
       this.shadowDirty = false;
     }
-    this.composer.render(delta);
+    // The light level draws straight to the screen; post-processing passes start at the standard level.
+    if (this.level === 0) this.renderer.render(this.scene, this.camera);
+    else this.composer.render(delta);
     this.updatePins();
   }
 
@@ -787,8 +796,8 @@ export class EngineeringEngine {
       this.container.clientWidth * this.container.clientHeight,
     );
     const budget = Math.sqrt(2_400_000 / area);
-    const cap = [0.85, 1.25, 1.75][level]!;
-    return Math.max(0.6, Math.min(dpr, cap, Math.max(1, budget)));
+    const cap = [1, 1.25, 1.75][level]!;
+    return Math.max(0.75, Math.min(dpr, cap, Math.max(0.75, budget)));
   }
 
   private setLevel(level: number) {
