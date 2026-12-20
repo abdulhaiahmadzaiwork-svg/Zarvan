@@ -1,17 +1,17 @@
 # Graph Report - Zarvan  (2026-12-20)
 
 ## Corpus Check
-- 158 files · ~58,096 words
+- 158 files · ~58,825 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .toml 1)
+- Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .toml 1)
 
 ## Summary
-- 1075 nodes · 2331 edges · 58 communities (42 shown, 16 thin omitted)
+- 1076 nodes · 2336 edges · 52 communities (43 shown, 9 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 95 edges (avg confidence: 0.85)
 - Token cost: 57,826 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6d60387`
+- Built from commit: `34f7c487`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,10 +21,10 @@
 - Sidebar and Sheet UI
 - Menus, Cards and Tables UI
 - Publishing Studio and Articles
-- dependencies
+- package.json
 - Linting and Test Setup
 - Platform and Project Docs
-- package.json
+- @radix-ui/react-select
 - Data Intelligence Hero
 - React Overlay Primitives
 - Dialogs, Buttons and Calendar
@@ -36,9 +36,9 @@
 - Command Palette UI
 - Form and Label UI
 - Alerts, Badges and Toggles
-- @hookform/resolvers@^5.2.2
+- menubar.tsx
 - fields.ts
-- lucide-react
+- breadcrumb.tsx
 - Vite Build Toolchain
 - Chart UI
 - npm Scripts
@@ -55,31 +55,25 @@
 - t
 - engine.ts
 - EngineeringEngine
-- @radix-ui/react-alert-dialog
+- contact.tsx
 - @radix-ui/react-context-menu
 - @tanstack/react-router
 - carousel.tsx
 - projects.tsx
 - materials.ts
 - site.ts
-- @radix-ui/react-menubar
+- routes/index.tsx
 - EngineeringExplorer.tsx
 - Graphify Tooling Note
-- DustPlume
-- @radix-ui/react-slider
-- @radix-ui/react-tabs
-- cmdk
-- embla-carousel-react
-- input-otp
-- @radix-ui/react-toggle-group
-- tailwindcss@^4.3.5
-- @radix-ui/react-toggle
+- react-day-picker
+- react-dom
+- vaul
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 220 edges
 2. `react` - 63 edges
 3. `t()` - 39 edges
-4. `EngineeringEngine` - 31 edges
+4. `EngineeringEngine` - 34 edges
 5. `@tanstack/react-router` - 30 edges
 6. `buildOilfield()` - 28 edges
 7. `cms()` - 25 edges
@@ -107,11 +101,11 @@
 - **Lovable-managed Resources** — agents_lovable_managed_database, agents_lovable_ai_gateway, agents_lovable_connectors, agents_secrets_policy, agents_generated_files_rule [EXTRACTED 1.00]
 - **Article Content Pipeline (seed JSON -> Worker -> R2 store)** — readme_json_content_data, readme_cloudflare_worker_api, readme_cms_articles_store, readme_local_file_backed_bucket [INFERRED 0.85]
 
-## Communities (58 total, 16 thin omitted)
+## Communities (52 total, 9 thin omitted)
 
 ### Community 0 - "meta"
-Cohesion: 0.11
-Nodes (29): @tanstack/react-router, ProjectLifecycle(), SectorExplorer(), PageHero(), fetchArticles(), useArticles(), company, contact (+21 more)
+Cohesion: 0.13
+Nodes (22): @tanstack/react-router, ProjectLifecycle(), SectorExplorer(), PageHero(), about, meta(), sectors, About() (+14 more)
 
 ### Community 1 - "Worker CMS, Auth and SEO"
 Cohesion: 0.05
@@ -122,16 +116,16 @@ Cohesion: 0.06
 Nodes (39): Input, Separator, SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader(), SheetOverlay (+31 more)
 
 ### Community 3 - "Menus, Cards and Tables UI"
-Cohesion: 0.07
-Nodes (44): Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, ContextMenuCheckboxItem, ContextMenuContent (+36 more)
+Cohesion: 0.08
+Nodes (39): Avatar, AvatarFallback, AvatarImage, Card, CardContent, CardDescription, CardFooter, CardHeader (+31 more)
 
 ### Community 4 - "Publishing Studio and Articles"
 Cohesion: 0.08
-Nodes (28): @tanstack/react-query@^5.101.1, @tanstack/react-query, ArticleView(), api(), ArticleDoc, ArticleRecord, ArticleRevision, ArticleSnapshot (+20 more)
+Nodes (30): @tanstack/react-query@^5.101.1, @tanstack/react-query, ArticleView(), api(), ArticleDoc, ArticleRecord, ArticleRevision, ArticleSnapshot (+22 more)
 
-### Community 5 - "dependencies"
-Cohesion: 0.05
-Nodes (39): dependencies, clsx@^2.1.1, date-fns@^4.1.0, lucide-react@^0.575.0, @radix-ui/react-accordion@^1.2.12, @radix-ui/react-dialog@^1.1.15, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-hover-card@^1.1.15 (+31 more)
+### Community 5 - "package.json"
+Cohesion: 0.04
+Nodes (77): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, cmdk@^1.1.1, date-fns@^4.1.0, embla-carousel-react@^8.6.0, @hookform/resolvers@^5.2.2, input-otp@^1.4.2 (+69 more)
 
 ### Community 6 - "Linting and Test Setup"
 Cohesion: 0.06
@@ -141,17 +135,13 @@ Nodes (37): devDependencies, eslint@^9.32.0, eslint-config-prettier@^10.1.1, @es
 Cohesion: 0.07
 Nodes (26): Lovable Native Connectors, Lovable Project Integration, Shell.tsx Header/Footer wrapping <Outlet /> in __root, Site Content in src/lib/site.ts, Google Fonts (Fraunces, Inter, JetBrains Mono), index.html App Entry (#root, /src/main.tsx), Admin Username/Password Auth (PBKDF2-SHA-256), Cloudflare Worker API with R2 BUCKET binding (+18 more)
 
-### Community 8 - "package.json"
-Cohesion: 0.07
-Nodes (26): @radix-ui/react-avatar@^1.1.11, @radix-ui/react-checkbox@^1.3.3, @radix-ui/react-navigation-menu@^1.2.14, @radix-ui/react-progress@^1.1.8, @radix-ui/react-select@^2.2.6, @radix-ui/react-separator@^1.1.8, @radix-ui/react-switch@^1.2.6, react-dom@^19.2.0 (+18 more)
-
 ### Community 9 - "Data Intelligence Hero"
-Cohesion: 0.11
-Nodes (17): DataIntelligenceHero(), EarthSection, SceneBoundary, StaticEarth(), EarthProps, EarthSection(), Strata(), boundary() (+9 more)
+Cohesion: 0.13
+Nodes (13): DataIntelligenceHero(), EarthSection, SceneBoundary, StaticEarth(), EarthProps, EarthSection(), Strata(), boundary() (+5 more)
 
 ### Community 10 - "React Overlay Primitives"
 Cohesion: 0.08
-Nodes (20): react, AccordionContent, AccordionItem, AccordionTrigger, Avatar, AvatarFallback, AvatarImage, HoverCardContent (+12 more)
+Nodes (22): lucide-react, react, AccordionContent, AccordionItem, AccordionTrigger, Checkbox, HoverCardContent, InputOTP (+14 more)
 
 ### Community 11 - "Dialogs, Buttons and Calendar"
 Cohesion: 0.13
@@ -182,20 +172,24 @@ Cohesion: 0.14
 Nodes (15): Command, CommandDialog(), CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator (+7 more)
 
 ### Community 18 - "Form and Label UI"
-Cohesion: 0.18
-Nodes (14): @radix-ui/react-label@^2.1.8, @radix-ui/react-label, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext (+6 more)
+Cohesion: 0.15
+Nodes (16): @radix-ui/react-label@^2.1.8, react-hook-form@^7.71.2, @radix-ui/react-label, react-hook-form, FormControl, FormDescription, FormFieldContext, FormFieldContextValue (+8 more)
 
 ### Community 19 - "Alerts, Badges and Toggles"
-Cohesion: 0.15
-Nodes (14): class-variance-authority@^0.7.1, class-variance-authority, Alert, AlertDescription, AlertTitle, alertVariants, Badge(), BadgeProps (+6 more)
+Cohesion: 0.16
+Nodes (13): class-variance-authority, Alert, AlertDescription, AlertTitle, alertVariants, Badge(), BadgeProps, badgeVariants (+5 more)
+
+### Community 20 - "menubar.tsx"
+Cohesion: 0.12
+Nodes (11): Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel, MenubarRadioItem, MenubarSeparator, MenubarShortcut() (+3 more)
 
 ### Community 21 - "fields.ts"
 Cohesion: 0.09
 Nodes (45): three, beamPump(), update(), building(), column(), drillingRig(), update(), fence() (+37 more)
 
-### Community 22 - "lucide-react"
-Cohesion: 0.11
-Nodes (15): lucide-react, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator() (+7 more)
+### Community 22 - "breadcrumb.tsx"
+Cohesion: 0.22
+Nodes (8): @radix-ui/react-slot, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator()
 
 ### Community 23 - "Vite Build Toolchain"
 Cohesion: 0.13
@@ -238,20 +232,24 @@ Cohesion: 0.32
 Nodes (7): SelectContent, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger
 
 ### Community 36 - "t"
-Cohesion: 0.18
-Nodes (15): CredibilityStrip(), homeSectors, HomeSections(), HowWeWork(), PhotoSlot(), Lifecycle(), SectorsSection(), ServiceDiagram() (+7 more)
+Cohesion: 0.20
+Nodes (14): CredibilityStrip(), HomeSections(), HowWeWork(), PhotoSlot(), Lifecycle(), SectorsSection(), ServiceDiagram(), ServicesSection() (+6 more)
 
 ### Community 37 - "engine.ts"
-Cohesion: 0.14
-Nodes (14): EngineOptions, HAZE, Pin, tmp, tmp2, createGroundedSky(), ENVIRONMENT_ROTATION, ENVIRONMENT_URL (+6 more)
+Cohesion: 0.12
+Nodes (19): disposeObject(), EngineOptions, HAZE, Pin, smooth(), tmp, tmp2, createGroundedSky() (+11 more)
 
 ### Community 38 - "EngineeringEngine"
-Cohesion: 0.16
-Nodes (4): clamp01(), EngineeringEngine, loop(), smooth()
+Cohesion: 0.14
+Nodes (3): clamp01(), EngineeringEngine, loop()
+
+### Community 39 - "contact.tsx"
+Cohesion: 0.40
+Nodes (5): contact, Contact(), Locator(), PREPARE, Route
 
 ### Community 41 - "@tanstack/react-router"
-Cohesion: 0.14
-Nodes (19): Breadcrumbs(), ClientSeo(), LanguageSwitcher(), MotionGuard(), NavigationEffects(), Footer(), Header(), links (+11 more)
+Cohesion: 0.13
+Nodes (20): Breadcrumbs(), ClientSeo(), LanguageSwitcher(), MotionGuard(), NavigationEffects(), Footer(), Header(), links (+12 more)
 
 ### Community 42 - "carousel.tsx"
 Cohesion: 0.17
@@ -262,40 +260,40 @@ Cohesion: 0.23
 Nodes (11): STAGES, ServiceSketch(), SKETCHES, Project, projects, clean(), Projects(), serviceFor() (+3 more)
 
 ### Community 44 - "materials.ts"
-Cohesion: 0.22
-Nodes (13): addSurfaceDetail(), baseName(), BUMP, effectUniforms, isGroundMaterial(), isRock(), Kind, KIND_CODE (+5 more)
+Cohesion: 0.20
+Nodes (14): addSurfaceDetail(), baseName(), BUMP, effectUniforms, isGroundMaterial(), isRock(), isSeeThrough(), Kind (+6 more)
 
 ### Community 45 - "site.ts"
-Cohesion: 0.18
-Nodes (12): labels, homeServices, workSteps, HomeServiceDetail(), about, Insight, insights, Sector (+4 more)
+Cohesion: 0.16
+Nodes (12): labels, homeSectors, homeServices, workSteps, HomeServiceDetail(), Insight, insights, Sector (+4 more)
+
+### Community 46 - "routes/index.tsx"
+Cohesion: 0.60
+Nodes (4): EngineeringExplorer, HomeSections, Index(), Route
 
 ### Community 47 - "EngineeringExplorer.tsx"
-Cohesion: 0.12
-Nodes (15): EngineeringExplorer(), reset(), selectScene(), toggleExplore(), EngineeringExplorerProps, headerOffset(), media(), scrollProgress() (+7 more)
-
-### Community 49 - "DustPlume"
-Cohesion: 0.21
-Nodes (5): disposeObject(), createShadowCatcher(), DustPlume, isSeeThrough(), EngineeringSceneDef
+Cohesion: 0.13
+Nodes (12): EngineeringExplorer(), reset(), toggleExplore(), EngineeringExplorerProps, media(), Status, conceptualNotice, engineeringScenes (+4 more)
 
 ## Knowledge Gaps
 - **10 isolated node(s):** `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts`, `Google Fonts (Fraunces, Inter, JetBrains Mono)`, `Eight-hour Server-side Sessions (hashed token, HttpOnly SameSite=Strict cookies)` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 254 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 255 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `React Overlay Primitives` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `dependencies`, `package.json`, `Data Intelligence Hero`, `Dialogs, Buttons and Calendar`, `Pumpjack Animation`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `lucide-react`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `t`, `@tanstack/react-router`, `carousel.tsx`, `projects.tsx`, `site.ts`, `EngineeringExplorer.tsx`?**
-  _High betweenness centrality (0.312) - this node is a cross-community bridge._
+- **Why does `react` connect `React Overlay Primitives` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `package.json`, `Data Intelligence Hero`, `Dialogs, Buttons and Calendar`, `Pumpjack Animation`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `menubar.tsx`, `breadcrumb.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `t`, `@tanstack/react-router`, `carousel.tsx`, `projects.tsx`, `routes/index.tsx`, `EngineeringExplorer.tsx`?**
+  _High betweenness centrality (0.305) - this node is a cross-community bridge._
 - **What connects `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `meta` be split into smaller, more focused modules?**
-  _Cohesion score 0.10668563300142248 - nodes in this community are weakly interconnected._
-- **Why does `three` connect `fields.ts` to `dependencies`, `package.json`, `Data Intelligence Hero`, `Build and Content Scripts`, `engine.ts`, `materials.ts`?**
-  _High betweenness centrality (0.138) - this node is a cross-community bridge._
+  _Cohesion score 0.12873563218390804 - nodes in this community are weakly interconnected._
+- **Why does `three` connect `fields.ts` to `package.json`, `Data Intelligence Hero`, `Build and Content Scripts`, `engine.ts`, `materials.ts`?**
+  _High betweenness centrality (0.125) - this node is a cross-community bridge._
 - **Should `Worker CMS, Auth and SEO` be split into smaller, more focused modules?**
   _Cohesion score 0.05462962962962963 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `Menus, Cards and Tables UI` to `Sidebar and Sheet UI`, `React Overlay Primitives`, `Dialogs, Buttons and Calendar`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `lucide-react`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `carousel.tsx`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+- **Why does `cn()` connect `Menus, Cards and Tables UI` to `Sidebar and Sheet UI`, `React Overlay Primitives`, `Dialogs, Buttons and Calendar`, `Command Palette UI`, `Form and Label UI`, `Alerts, Badges and Toggles`, `menubar.tsx`, `breadcrumb.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `carousel.tsx`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
 - **Should `Sidebar and Sheet UI` be split into smaller, more focused modules?**
   _Cohesion score 0.060408163265306125 - nodes in this community are weakly interconnected._

@@ -100,6 +100,11 @@ export class EngineeringEngine {
   private time = 0;
   private fieldUpdate: ((time: number, delta: number) => void) | undefined;
   private shadowFollow = false;
+  /** Rendering level chosen from measured frame times: 0 light, 1 standard, 2 full effects. */
+  private level = 1;
+  private maxLevel = 1;
+  private frameTimes: number[] = [];
+  private shadowDirty = true;
   private shadowLimit = 100;
   private positionCurve: THREE.CatmullRomCurve3 | undefined;
   private targetCurve: THREE.CatmullRomCurve3 | undefined;
@@ -114,14 +119,17 @@ export class EngineeringEngine {
       antialias: false,
       powerPreference: "high-performance",
     });
-    this.renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, high ? 1.75 : 1.25),
-    );
+    // Start at the standard level; frame-time measurement raises or lowers it (see adapt()).
+    this.maxLevel = high ? 2 : 1;
+    this.level = high ? 1 : 0;
+    this.renderer.setPixelRatio(this.pixelRatioFor(this.level));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.95;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.VSMShadowMap;
+    // Shadows are redrawn only every few frames or when the light moves (see renderFrame).
+    this.renderer.shadowMap.autoUpdate = false;
     const canvas = this.renderer.domElement;
     canvas.className = "eng-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -141,11 +149,11 @@ export class EngineeringEngine {
     const hemi = new THREE.HemisphereLight("#d8d3c6", "#5b4a37", 0.35);
     this.key = new THREE.DirectionalLight("#ffd7a6", 2.3);
     this.key.castShadow = true;
-    this.key.shadow.mapSize.set(high ? 2048 : 1024, high ? 2048 : 1024);
+    this.key.shadow.mapSize.set(1024, 1024);
     this.key.shadow.bias = -0.0004;
     this.key.shadow.normalBias = 0.05;
-    this.key.shadow.radius = high ? 7 : 4;
-    this.key.shadow.blurSamples = high ? 16 : 8;
+    this.key.shadow.radius = 4;
+    this.key.shadow.blurSamples = 8;
     // Weak bounce from the sunlit ground onto the cutaway faces.
     const bounce = new THREE.DirectionalLight("#d8c3a2", 0.35);
     bounce.position.set(20, -10, 160);
@@ -170,7 +178,7 @@ export class EngineeringEngine {
 
     const target = new THREE.WebGLRenderTarget(1, 1, {
       type: THREE.HalfFloatType,
-      samples: high ? 4 : 2,
+      samples: 2,
     });
     this.composer = new EffectComposer(this.renderer, target);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
@@ -184,6 +192,7 @@ export class EngineeringEngine {
         scale: 1,
         samples: 12,
       });
+      this.ao.enabled = false;
       this.composer.addPass(this.ao);
     }
     if (high) {
@@ -193,6 +202,7 @@ export class EngineeringEngine {
         0.55,
         0.9,
       );
+      this.bloom.enabled = false;
       this.composer.addPass(this.bloom);
     }
     this.composer.addPass(new OutputPass());
@@ -333,7 +343,12 @@ export class EngineeringEngine {
     // Scene-specific illustrations.
     const seismic = def.id === "exploration";
     effectUniforms.uSeismic.value = seismic ? 1 : 0;
-    effectUniforms.uWells.value.set(-999, 25.6, 13, 25.6);
+    effectUniforms.uWells.value.set(
+      def.id === "petroleum" ? -3 : -999,
+      25.6,
+      13,
+      25.6,
+    );
     if (seismic) {
       const plate = root.getObjectByName("Animated_conceptual_source_plate");
       if (plate)
@@ -397,6 +412,7 @@ export class EngineeringEngine {
     this.camera.position.copy(this.goalPos);
     this.controls.target.copy(this.goalTarget);
     this.controls.update();
+    this.shadowDirty = true;
     this.renderFrame(0);
     this.start();
   }
@@ -662,7 +678,9 @@ export class EngineeringEngine {
       this.raf = 0;
       if (this.disposed || !this.visible || document.hidden) return;
       this.clock.update();
-      this.renderFrame(this.clock.getDelta());
+      const delta = this.clock.getDelta();
+      this.renderFrame(delta);
+      this.adapt(delta);
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -708,6 +726,11 @@ export class EngineeringEngine {
     }
     this.controls.update(delta);
     if (this.shadowFollow) this.fitShadow();
+    // Moving machinery needs fresh shadows, but not on every frame.
+    if (this.shadowDirty || this.frame % 4 === 0) {
+      this.renderer.shadowMap.needsUpdate = true;
+      this.shadowDirty = false;
+    }
     this.composer.render(delta);
     this.updatePins();
   }
@@ -735,7 +758,14 @@ export class EngineeringEngine {
     // Snap to whole shadow texels so the shadows do not shimmer as the camera moves.
     const texel = (half * 2) / this.key.shadow.mapSize.x;
     const snap = (v: number) => Math.round(v / texel) * texel;
+    const before =
+      this.key.target.position.x + this.key.target.position.z * 1e3;
     this.key.target.position.set(snap(target.x), 0, snap(target.z));
+    if (
+      before !==
+      this.key.target.position.x + this.key.target.position.z * 1e3
+    )
+      this.shadowDirty = true;
     this.key.position
       .copy(this.key.target.position)
       .add(tmp.copy(sunDirection()).multiplyScalar(half * 3));
@@ -745,6 +775,47 @@ export class EngineeringEngine {
       cam.near = half * 0.5;
       cam.far = half * 6;
       cam.updateProjectionMatrix();
+      this.shadowDirty = true;
+    }
+  }
+
+  private pixelRatioFor(level: number) {
+    const dpr = window.devicePixelRatio || 1;
+    // Very large canvases (wide desktop windows) get a lower ratio so the pixel count stays reasonable.
+    const area = Math.max(
+      1,
+      this.container.clientWidth * this.container.clientHeight,
+    );
+    const budget = Math.sqrt(2_400_000 / area);
+    const cap = [0.85, 1.25, 1.75][level]!;
+    return Math.max(0.6, Math.min(dpr, cap, Math.max(1, budget)));
+  }
+
+  private setLevel(level: number) {
+    this.level = level;
+    if (this.ao) this.ao.enabled = level >= 2;
+    if (this.bloom) this.bloom.enabled = level >= 2;
+    this.key.shadow.radius = level >= 2 ? 6 : 4;
+    this.renderer.setPixelRatio(this.pixelRatioFor(level));
+    this.composer.setPixelRatio(this.renderer.getPixelRatio());
+    this.resize();
+    this.shadowDirty = true;
+  }
+
+  /** Lower the rendering level when frames are slow, and raise it once when there is headroom. */
+  private adapt(delta: number) {
+    if (delta <= 0 || delta > 0.5) return;
+    this.frameTimes.push(delta * 1000);
+    if (this.frameTimes.length < 90) return;
+    const sorted = [...this.frameTimes].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)]!;
+    this.frameTimes.length = 0;
+    if (median > 26 && this.level > 0) {
+      this.setLevel(this.level - 1);
+      // Do not try the level that was too slow again.
+      this.maxLevel = this.level;
+    } else if (median < 18 && this.level < this.maxLevel) {
+      this.setLevel(this.level + 1);
     }
   }
 
@@ -771,6 +842,11 @@ export class EngineeringEngine {
       height,
     );
     this.camera.updateProjectionMatrix();
+    const ratio = this.pixelRatioFor(this.level);
+    if (Math.abs(ratio - this.renderer.getPixelRatio()) > 0.01) {
+      this.renderer.setPixelRatio(ratio);
+      this.composer.setPixelRatio(ratio);
+    }
     this.renderer.setSize(width, height, false);
     this.composer.setSize(width, height);
     this.ao?.setSize(width, height);

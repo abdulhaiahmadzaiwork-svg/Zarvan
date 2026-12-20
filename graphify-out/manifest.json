@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "src/routes/index.tsx": {
-    "mtime": 1797682306.2525237,
-    "seen": 1797682929.2807438,
-    "ast_hash": "971ad2f5bd9ed1c875080aa8d97321fb",
+    "mtime": 1797754145.080532,
+    "seen": 1797754455.401934,
+    "ast_hash": "1f98cfd3e7ac215e1fa6e256d3f0176b",
     "semantic_hash": ""
   },
   "src/routes/insights/$slug.tsx": {
@@ -672,9 +672,9 @@
     "semantic_hash": ""
   },
   "src/routes/sectors/oil-gas.tsx": {
-    "mtime": 1797682306.252852,
-    "seen": 1797682929.2807515,
-    "ast_hash": "f926b670aa56c3178bad60362c009168",
+    "mtime": 1797754145.0809722,
+    "seen": 1797754455.4019394,
+    "ast_hash": "a611366d7d6582e31e85ae9f26fe1499",
     "semantic_hash": ""
   },
   "src/routes/services/$slug.tsx": {
@@ -858,21 +858,21 @@
     "semantic_hash": ""
   },
   "src/components/engineering/EngineeringExplorer.tsx": {
-    "mtime": 1797682642.2122297,
-    "seen": 1797682929.2806334,
-    "ast_hash": "574b710926f4b9e2a6c9ba4aa5ab0b1a",
+    "mtime": 1797754129.791357,
+    "seen": 1797754455.4018464,
+    "ast_hash": "9931e7735da23bde4d354fa7b628706e",
     "semantic_hash": ""
   },
   "src/components/engineering/engine.ts": {
-    "mtime": 1797682888.1726532,
-    "seen": 1797682929.2806356,
-    "ast_hash": "e89d830ce350e2883fbc62b33241efd9",
+    "mtime": 1797754447.4406948,
+    "seen": 1797754455.401848,
+    "ast_hash": "d16fa236199e39d60aa3afee1e65a243",
     "semantic_hash": ""
   },
   "src/components/engineering/engineering.css": {
-    "mtime": 1797682642.2119365,
-    "seen": 1797682929.280637,
-    "ast_hash": "ba2478bb3f7237da756a5a54cbd60144",
+    "mtime": 1797754433.724776,
+    "seen": 1797754455.401849,
+    "ast_hash": "3e9af8b5123e87805aa836f405dad5a5",
     "semantic_hash": ""
   },
   "src/components/engineering/materials.ts": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "src/components/engineering/scenes.ts": {
-    "mtime": 1797682992.1621742,
-    "seen": 1797703031.2830682,
-    "ast_hash": "806ac31c64415cce01f116ce7f91bcb9",
+    "mtime": 1797754447.4862487,
+    "seen": 1797754455.4018552,
+    "ast_hash": "7541f88f83581ad2d09a3e59ad17caad",
     "semantic_hash": ""
   },
   "src/routes/sectors/mining-minerals.tsx": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "src/test/engineering-explorer.test.tsx": {
-    "mtime": 1797682339.2907424,
-    "seen": 1797682929.280762,
-    "ast_hash": "784aedeb38a78ea44c40cd359e5571e3",
+    "mtime": 1797754170.963982,
+    "seen": 1797754455.4019501,
+    "ast_hash": "1694a007fd6508579369eb2fe4278424",
     "semantic_hash": ""
   },
   "src/components/engineering/environment.ts": {

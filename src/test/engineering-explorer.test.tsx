@@ -19,6 +19,9 @@ describe('Engineering explorer', () => {
     const tabs = screen.getAllByRole('tab');
     expect(tabs.map(tab => tab.textContent)).toEqual(['Oil field', 'Copper']);
     expect(screen.getByRole('heading', { name: 'The field from the air', level: 3 })).toBeInTheDocument();
+    // Nothing heavy starts until the visitor asks for the 3D view.
+    expect(screen.queryByText(/does not support interactive 3D/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Explore in 3D/ }));
     expect(await screen.findByText(/does not support interactive 3D/)).toBeInTheDocument();
 
     expect(screen.getByText(/names and coordinates removed/)).toBeInTheDocument();

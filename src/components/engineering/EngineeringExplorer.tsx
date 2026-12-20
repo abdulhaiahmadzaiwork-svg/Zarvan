@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { EngineeringEngine } from "./engine";
 import { conceptualNotice, engineeringScenes, type SceneId } from "./scenes";
 import "./engineering.css";
@@ -19,6 +12,8 @@ export interface EngineeringExplorerProps {
   intro: string;
   /** id of the element that follows the explorer, for the skip link. */
   skipTo?: string;
+  /** Label of the button that starts the 3D view. */
+  startLabel?: string;
 }
 
 const media = (query: string) =>
@@ -32,6 +27,7 @@ export function EngineeringExplorer({
   title,
   intro,
   skipTo,
+  startLabel = "Explore in 3D",
 }: EngineeringExplorerProps) {
   const uid = useId().replace(/:/g, "");
   const [activeId, setActiveId] = useState<SceneId>(scenes[0] ?? "oilfield");
@@ -45,10 +41,11 @@ export function EngineeringExplorer({
   const [reduced] = useState(() => media("(prefers-reduced-motion: reduce)"));
   const [coarse] = useState(() => media("(pointer: coarse)"));
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<EngineeringEngine | null>(null);
   const [near, setNear] = useState(false);
+  // The 3D engine starts only when the visitor asks for it; until then the still image is shown.
+  const [activated, setActivated] = useState(false);
   const [engineReady, setEngineReady] = useState(false);
   const def = engineeringScenes[activeId];
   const views = def.views;
@@ -75,9 +72,14 @@ export function EngineeringExplorer({
     return () => io.disconnect();
   }, []);
 
-  // Create the engine once, lazily, when WebGL2 is available.
+  // Fetch the engine code in the background once the explorer is near, so starting is quick.
   useEffect(() => {
-    if (!near || engineRef.current || !stageRef.current) return;
+    if (near) void import("./engine");
+  }, [near]);
+
+  // Create the engine once, when the visitor starts the 3D view and WebGL2 is available.
+  useEffect(() => {
+    if (!activated || engineRef.current || !stageRef.current) return;
     let cancelled = false;
     (async () => {
       const module = await import("./engine");
@@ -111,7 +113,7 @@ export function EngineeringExplorer({
     return () => {
       cancelled = true;
     };
-  }, [near, coarse, reduced]);
+  }, [activated, coarse, reduced]);
 
   useEffect(
     () => () => {
@@ -135,7 +137,6 @@ export function EngineeringExplorer({
       )
       .then(() => {
         if (cancelled) return;
-        engine.setProgress(scrollProgress(trackRef.current));
         setStatus("ready");
       })
       .catch(() => !cancelled && setStatus("error"));
@@ -157,45 +158,6 @@ export function EngineeringExplorer({
     return () => io.disconnect();
   }, [status]);
 
-  // Scroll drives the guided camera. The page keeps its normal scroll; nothing is captured.
-  useLayoutEffect(() => {
-    if (reduced) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const progress = scrollProgress(trackRef.current);
-      const index = Math.round(progress * (views.length - 1));
-      setView((previous) => (previous === index ? previous : index));
-      engineRef.current?.setProgress(progress);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [reduced, views.length, activeId]);
-
-  // Any manual scroll or touch hands the camera back to the reader.
-  useEffect(() => {
-    if (!touring) return;
-    const stop = () => {
-      engineRef.current?.setTour(false);
-      setTouring(false);
-    };
-    window.addEventListener("wheel", stop, { passive: true });
-    window.addEventListener("touchmove", stop, { passive: true });
-    return () => {
-      window.removeEventListener("wheel", stop);
-      window.removeEventListener("touchmove", stop);
-    };
-  }, [touring]);
-
   const toggleTour = () => {
     const next = !touring;
     setTouring(next);
@@ -212,34 +174,17 @@ export function EngineeringExplorer({
     setTouring(false);
     setActiveId(id);
     setView(0);
-    // Return to the start of the story so the new scene opens on its overview.
-    const track = trackRef.current;
-    if (track && !reduced) {
-      const top =
-        track.getBoundingClientRect().top + window.scrollY - headerOffset();
-      if (window.scrollY > top + 4)
-        window.scrollTo({ top, behavior: "smooth" });
-    }
   };
 
-  const goTo = useCallback(
-    (index: number) => {
-      setView(index);
-      if (reduced) {
-        engineRef.current?.goToView(index);
-        return;
-      }
-      // Scroll the story to this view; the camera follows the scroll.
-      const track = trackRef.current;
-      if (!track) return;
-      const span = track.offsetHeight - window.innerHeight;
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const progress = views.length > 1 ? index / (views.length - 1) : 0;
-      engineRef.current?.goToView(index);
-      window.scrollTo({ top: top + span * progress, behavior: "smooth" });
-    },
-    [reduced, views.length],
-  );
+  // View buttons move the camera; the page itself never scrolls or pins.
+  const goTo = useCallback((index: number) => {
+    setView(index);
+    if (engineRef.current?.isTouring) {
+      engineRef.current.setTour(false);
+      setTouring(false);
+    }
+    engineRef.current?.goToView(index);
+  }, []);
 
   const togglePause = () => {
     const next = !paused;
@@ -279,7 +224,6 @@ export function EngineeringExplorer({
   };
 
   const live = status === "ready";
-  const trackHeight = reduced ? undefined : `${views.length * 85 + 40}vh`;
 
   return (
     <section
@@ -299,11 +243,7 @@ export function EngineeringExplorer({
         )}
       </div>
 
-      <div
-        ref={trackRef}
-        className={`eng-track${reduced ? " is-reduced" : ""}`}
-        style={{ height: trackHeight }}
-      >
+      <div className="eng-track">
         <div className="eng-sticky">
           <div className="eng-frame">
             {scenes.length > 1 && (
@@ -355,6 +295,19 @@ export function EngineeringExplorer({
                   decoding="async"
                   loading="lazy"
                 />
+                {!activated && (
+                  <button
+                    type="button"
+                    className="eng-start"
+                    onClick={() => setActivated(true)}
+                  >
+                    <span className="eng-start-icon" aria-hidden="true" />
+                    {startLabel}
+                    <span className="eng-start-note">
+                      {def.tab}: interactive model
+                    </span>
+                  </button>
+                )}
                 {status === "loading" && (
                   <div className="eng-loading" role="status">
                     <span>Loading model</span>
@@ -475,22 +428,6 @@ export function EngineeringExplorer({
       </div>
     </section>
   );
-}
-
-function headerOffset() {
-  const header = document.querySelector("header");
-  const rect = header?.getBoundingClientRect();
-  return rect && getComputedStyle(header!).position !== "static"
-    ? rect.height
-    : 0;
-}
-
-function scrollProgress(track: HTMLElement | null) {
-  if (!track) return 0;
-  const rect = track.getBoundingClientRect();
-  const span = rect.height - window.innerHeight;
-  if (span <= 0) return 0;
-  return Math.min(1, Math.max(0, -rect.top / span));
 }
 
 export default EngineeringExplorer;

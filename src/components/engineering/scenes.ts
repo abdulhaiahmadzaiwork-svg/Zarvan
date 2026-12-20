@@ -1,6 +1,6 @@
 // Scene definitions for the engineering explorer.
 // Camera views come from each model's scene-config.json in the Zarvan 3D Visual Pack (model units).
-// The oil field and processing scenes are built in code (fields.ts); the others load the supplied GLBs.
+// The oil field site visit and processing scenes are built in code (fields.ts); the others load the supplied GLBs.
 // Overview cameras for antimony, zinc and exploration are lowered so the horizon and sky are in frame.
 // Every scene is a conceptual illustration: no reserves, grades, depths, rates or capacities are implied.
 
@@ -44,7 +44,13 @@ export interface EngineeringSceneDef {
 }
 
 export type SceneId =
-  "oilfield" | "processing" | "copper" | "antimony" | "zinc" | "exploration";
+  | "petroleum"
+  | "oilfield"
+  | "processing"
+  | "copper"
+  | "antimony"
+  | "zinc"
+  | "exploration";
 
 // Paths follow the build base, so the same scenes work from the site root or a self-contained preview.
 const base = import.meta.env.BASE_URL;
@@ -54,6 +60,103 @@ const asset = (id: SceneId) => ({
 });
 
 export const engineeringScenes: Record<SceneId, EngineeringSceneDef> = {
+  petroleum: {
+    id: "petroleum",
+    ...asset("petroleum"),
+    sector: "Oil & Gas",
+    tab: "Oil & Gas",
+    title: "Petroleum field operations",
+    summary:
+      "A conceptual onshore field followed from the drilling rig to crude dispatch, with the block cut away to show the stratigraphy beneath the surface facilities.",
+    ground: -44,
+    views: [
+      {
+        name: "Overview",
+        position: [150, 52, 192],
+        target: [0, -6, 0],
+        title: "From rig to loading bay",
+        caption:
+          "An exploration rig, two completed producers, a gathering line, separation, crude storage and road loading, shown on one cutaway block.",
+        labels: [
+          { node: "Crown_block", text: "Drilling rig" },
+          { node: "Horizontal_separation_vessel", text: "Separation" },
+          { node: "Crude_storage_tank_0_roof", text: "Crude storage" },
+        ],
+      },
+      {
+        name: "Drilling",
+        position: [-70, 28, 90],
+        target: [-36, -5, 24],
+        title: "Drilling the well",
+        caption:
+          "The top drive turns the drill string while the bit cuts through successive formations. Mud pumps circulate drilling fluid down the string and return cuttings to surface.",
+        labels: [
+          { node: "Crown_block", text: "Crown block" },
+          { node: "Animated_top_drive", text: "Top drive" },
+          { node: "Mud_pump_and_drive", text: "Mud pump" },
+          { node: "Generator_skid", text: "Power generation" },
+          {
+            node: "Drill_well_surface_casing",
+            text: "Surface casing",
+            anchor: "centre",
+          },
+          { node: "Animated_rotating_drill_bit", text: "Drill bit" },
+        ],
+      },
+      {
+        name: "Well cutaway",
+        position: [-10, 9, 83],
+        target: [-12, -17, 25],
+        title: "Inside the completed well",
+        caption:
+          "Production tubing carries fluid from the reservoir interval to the wellhead. The porous sandstone represents a conceptual reservoir, not a mapped horizon, and the tracers show direction of flow only.",
+        labels: [
+          { node: "Production_wellhead_stem", text: "Wellhead" },
+          {
+            node: "Visible_production_tubing_0",
+            text: "Production tubing",
+            anchor: "centre",
+          },
+          {
+            node: "Visible_completed_casing",
+            text: "Casing",
+            anchor: "centre",
+          },
+          {
+            node: "Stratigraphic_unit_02",
+            text: "Reservoir sandstone (conceptual)",
+          },
+        ],
+      },
+      {
+        name: "Production",
+        position: [44, 23, 80],
+        target: [7, -5, 20],
+        title: "Gathering the production",
+        caption:
+          "Each producing well is fitted with a wellhead and valve assembly. Flowlines carry the wellstream to a gathering manifold ahead of the processing facility.",
+        labels: [
+          { node: "Tree_outlet_and_valves001", text: "Wellhead valves" },
+          { node: "Gathering_line_0_2", text: "Gathering line" },
+          { node: "Gathering_manifold_0", text: "Gathering manifold" },
+        ],
+      },
+      {
+        name: "Surface facility",
+        position: [81, 44, 63],
+        target: [34, 3, -7],
+        title: "Separation, storage and dispatch",
+        caption:
+          "Separators divide the wellstream into oil, gas and water. Treated crude is pumped to storage tanks and transferred to road tankers at the loading bay.",
+        labels: [
+          { node: "Separator_overhead_nozzle", text: "Separators" },
+          { node: "Transfer_pump_motor001", text: "Transfer pumps" },
+          { node: "Crude_storage_tank_0_roof", text: "Crude storage tanks" },
+          { node: "Tanker_loading_platform_canopy", text: "Tanker loading" },
+        ],
+      },
+    ],
+  },
   oilfield: {
     id: "oilfield",
     ...asset("oilfield"),
