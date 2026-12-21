@@ -49,6 +49,13 @@ export class ProcessScene {
   private onStage: ((index: number) => void) | undefined;
   private current = 0;
   private pending = 0;
+  // Moving parts that share a shape and material are drawn together, one call per group.
+  private batches: { mesh: THREE.InstancedMesh; parts: THREE.Mesh[] }[] = [];
+  // Resolution adapts to the device: lowered while frames arrive late, raised again when they are on time.
+  private quality = 1;
+  private frameGap = 1 / 30;
+  private calm = 0;
+  private ceiling = 1;
   private interacting = false;
 
   constructor(
@@ -177,6 +184,27 @@ export class ProcessScene {
     }
     this.scene.add(root);
 
+    const sets = new Map<string, THREE.Mesh[]>();
+    root.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const key = `${mesh.geometry.uuid}:${(mesh.material as THREE.Material).uuid}`;
+      sets.set(key, [...(sets.get(key) ?? []), mesh]);
+    });
+    for (const parts of sets.values()) {
+      if (parts.length < 2) continue;
+      const first = parts[0]!;
+      const mesh = new THREE.InstancedMesh(
+        first.geometry,
+        first.material,
+        parts.length,
+      );
+      mesh.frustumCulled = false;
+      for (const part of parts) part.visible = false;
+      this.scene.add(mesh);
+      this.batches.push({ mesh, parts });
+    }
+
     if (gltf.animations.length) {
       this.mixer = new THREE.AnimationMixer(root);
       for (const clip of gltf.animations) this.mixer.clipAction(clip).play();
@@ -279,6 +307,7 @@ export class ProcessScene {
     document.removeEventListener("visibilitychange", this.onVisibility);
     this.renderer.domElement.removeEventListener("wheel", this.onWheel);
     this.mixer?.stopAllAction();
+    for (const { mesh } of this.batches) mesh.dispose();
     this.controls.dispose();
     this.scene.traverse((object) => {
       const mesh = object as THREE.Mesh;
@@ -301,6 +330,7 @@ export class ProcessScene {
       this.pending += this.clock.getDelta();
       // Machinery alone draws about 30 times a second; dragging the view draws every frame.
       if (this.interacting || this.pending >= 1 / 31) {
+        this.adapt(this.pending);
         this.renderFrame(this.pending);
         this.pending = 0;
       }
@@ -326,6 +356,13 @@ export class ProcessScene {
       this.controls.target.lerp(this.goalTarget, k);
     }
     this.controls.update(delta);
+    if (this.batches.length) {
+      this.scene.updateMatrixWorld();
+      for (const { mesh, parts } of this.batches) {
+        parts.forEach((part, i) => mesh.setMatrixAt(i, part.matrixWorld));
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -340,16 +377,45 @@ export class ProcessScene {
     this.camera.aspect = aspect;
     this.camera.setViewOffset(width, height, 0, height * 0.06, width, height);
     this.camera.updateProjectionMatrix();
-    // Sharp at normal sizes; very large windows get fewer pixels so the frame rate holds.
-    const budget = Math.sqrt(3_000_000 / (width * height));
-    this.renderer.setPixelRatio(
-      Math.max(0.75, Math.min(window.devicePixelRatio || 1, 1.5, budget)),
-    );
-    this.renderer.setSize(width, height, false);
+    this.applySize(width, height);
     if (this.stages.length) {
       this.goToStage(this.current, !this.visible);
       this.renderFrame(0);
     }
+  }
+
+  private applySize(
+    width = Math.max(1, this.container.clientWidth),
+    height = Math.max(1, this.container.clientHeight),
+  ) {
+    // Sharp at normal sizes; very large windows get fewer pixels so the frame rate holds.
+    const budget = Math.sqrt(3_000_000 / (width * height));
+    this.renderer.setPixelRatio(
+      Math.max(
+        0.45,
+        Math.min(window.devicePixelRatio || 1, 1.5, budget) * this.quality,
+      ),
+    );
+    this.renderer.setSize(width, height, false);
+  }
+
+  /** Lower the resolution while the machinery cannot hold about 30 frames a second, and raise it again when it can. */
+  private adapt(gap: number) {
+    if (this.interacting || gap > 0.5) return;
+    this.frameGap += (gap - this.frameGap) * 0.15;
+    this.calm = this.frameGap < 0.038 ? this.calm + 1 : 0;
+    let next = this.quality;
+    if (this.frameGap > 0.045 && this.quality > 0.5) {
+      // A level that could not keep up is not tried again, so the picture does not keep changing.
+      this.ceiling = Math.min(this.ceiling, this.quality * 0.99);
+      next = this.quality * 0.85;
+    } else if (this.calm > 90 && this.quality < this.ceiling)
+      next = Math.min(this.ceiling, this.quality * 1.1);
+    if (next === this.quality) return;
+    this.quality = next;
+    this.calm = 0;
+    this.frameGap = 1 / 30;
+    this.applySize();
   }
 
   private onWheel = (event: WheelEvent) => {
