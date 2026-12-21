@@ -672,9 +672,9 @@
     "semantic_hash": ""
   },
   "src/routes/sectors/oil-gas.tsx": {
-    "mtime": 1797754145.0809722,
-    "seen": 1797754455.4019394,
-    "ast_hash": "a611366d7d6582e31e85ae9f26fe1499",
+    "mtime": 1797849049.8461483,
+    "seen": 1797849202.7296853,
+    "ast_hash": "81a84f86847e6a8f6fd884e00149f2eb",
     "semantic_hash": ""
   },
   "src/routes/services/$slug.tsx": {
@@ -1023,6 +1023,18 @@
     "mtime": 1797847821.1255405,
     "seen": 1797848719.4558375,
     "ast_hash": "c70b00a90a6c307aed43ebf5c5ef56c9",
+    "semantic_hash": ""
+  },
+  "src/components/oilgas/OilGasAnimation.tsx": {
+    "mtime": 1797849143.5735419,
+    "seen": 1797849202.72951,
+    "ast_hash": "79b0c0dce72bc3c8f0949dbd9471a583",
+    "semantic_hash": ""
+  },
+  "src/test/oil-gas-animation.test.tsx": {
+    "mtime": 1797849143.577005,
+    "seen": 1797849202.7297118,
+    "ast_hash": "5a2d903a18d872ab0bc888e465dbadf9",
     "semantic_hash": ""
   }
 }
