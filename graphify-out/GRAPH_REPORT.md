@@ -1,17 +1,17 @@
 # Graph Report - Zarvan  (2026-12-21)
 
 ## Corpus Check
-- 172 files · ~68,630 words
+- 172 files · ~68,942 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .toml 1)
 
 ## Summary
-- 1226 nodes · 2682 edges · 64 communities (47 shown, 17 thin omitted)
+- 1228 nodes · 2687 edges · 66 communities (48 shown, 18 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 97 edges (avg confidence: 0.85)
 - Token cost: 57,826 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7da59192`
+- Built from commit: `d6f63aad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,7 +36,7 @@
 - Command Palette UI
 - Form and Label UI
 - investmentScene.js
-- lucide-react
+- menubar.tsx
 - fields.ts
 - OilGasAnimation.tsx
 - Vite Build Toolchain
@@ -50,7 +50,7 @@
 - Dependency Overrides
 - select.tsx
 - SidebarContextProps
-- @radix-ui/react-checkbox
+- liteEngine.ts
 - @radix-ui/react-hover-card
 - t
 - engine.ts
@@ -65,19 +65,21 @@
 - LiteEngine
 - @radix-ui/react-collapsible
 - Graphify Tooling Note
-- @radix-ui/react-navigation-menu
+- cmdk
 - EngineeringExplorer.tsx
 - date-fns@^4.1.0
 - services/$slug.tsx
-- @radix-ui/react-slider
+- @hookform/resolvers@^5.2.2
 - @radix-ui/react-switch
 - InvestmentWorkflow.tsx
 - react-resizable-panels
 - zod@^4.6.7
+- @radix-ui/react-progress
+- @radix-ui/react-toggle
+- recharts
 - @radix-ui/react-aspect-ratio
-- embla-carousel-react
+- tailwindcss@^4.3.5
 - @radix-ui/react-tabs
-- react-dom
 - react-hook-form
 
 ## God Nodes (most connected - your core abstractions)
@@ -112,23 +114,23 @@
 - **Lovable-managed Resources** — agents_lovable_managed_database, agents_lovable_ai_gateway, agents_lovable_connectors, agents_secrets_policy, agents_generated_files_rule [EXTRACTED 1.00]
 - **Article Content Pipeline (seed JSON -> Worker -> R2 store)** — readme_json_content_data, readme_cloudflare_worker_api, readme_cms_articles_store, readme_local_file_backed_bucket [INFERRED 0.85]
 
-## Communities (64 total, 17 thin omitted)
+## Communities (66 total, 18 thin omitted)
 
 ### Community 0 - "meta"
-Cohesion: 0.12
-Nodes (25): ProjectLifecycle(), PageHero(), about, company, contact, meta(), About(), Route (+17 more)
+Cohesion: 0.14
+Nodes (21): PageHero(), company, contact, meta(), Contact(), Locator(), PREPARE, Route (+13 more)
 
 ### Community 1 - "cms.ts"
 Cohesion: 0.05
-Nodes (54): Graphify knowledge graph, Keeping the graph current, One-time setup on a new machine, Removing Graphify, Using the graph in future Claude Code sessions, What is in the repository, files, localCms() (+46 more)
+Nodes (56): Graphify knowledge graph, Keeping the graph current, One-time setup on a new machine, Removing Graphify, Using the graph in future Claude Code sessions, What is in the repository, vitest@^4.1.12, vitest (+48 more)
 
 ### Community 2 - "Sidebar and Sheet UI"
 Cohesion: 0.06
 Nodes (39): Input, Separator, SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader(), SheetOverlay (+31 more)
 
 ### Community 3 - "Menus, Cards and Tables UI"
-Cohesion: 0.07
-Nodes (44): Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, ContextMenuCheckboxItem, ContextMenuContent (+36 more)
+Cohesion: 0.08
+Nodes (43): Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator(), Card (+35 more)
 
 ### Community 4 - "Publishing Studio and Articles"
 Cohesion: 0.08
@@ -136,7 +138,7 @@ Nodes (30): @tanstack/react-query@^5.101.1, @tanstack/react-query, ArticleView()
 
 ### Community 5 - "dependencies"
 Cohesion: 0.05
-Nodes (39): dependencies, cmdk@^1.1.1, input-otp@^1.4.2, lucide-react@^0.575.0, @radix-ui/react-alert-dialog@^1.1.15, @radix-ui/react-context-menu@^2.2.16, @radix-ui/react-dropdown-menu@^2.1.16, @radix-ui/react-menubar@^1.1.16 (+31 more)
+Nodes (39): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, embla-carousel-react@^8.6.0, input-otp@^1.4.2, lucide-react@^0.575.0, @radix-ui/react-alert-dialog@^1.1.15, @radix-ui/react-avatar@^1.1.11 (+31 more)
 
 ### Community 6 - "Linting and Test Setup"
 Cohesion: 0.06
@@ -155,8 +157,8 @@ Cohesion: 0.13
 Nodes (13): DataIntelligenceHero(), EarthSection, SceneBoundary, StaticEarth(), EarthProps, EarthSection(), Strata(), boundary() (+5 more)
 
 ### Community 10 - "class-variance-authority"
-Cohesion: 0.15
-Nodes (14): class-variance-authority@^0.7.1, class-variance-authority, Alert, AlertDescription, AlertTitle, alertVariants, Badge(), BadgeProps (+6 more)
+Cohesion: 0.16
+Nodes (13): class-variance-authority, Alert, AlertDescription, AlertTitle, alertVariants, Badge(), BadgeProps, badgeVariants (+5 more)
 
 ### Community 11 - "Dialogs, Buttons and Calendar"
 Cohesion: 0.13
@@ -188,15 +190,15 @@ Nodes (15): Command, CommandDialog(), CommandEmpty, CommandGroup, CommandInput, 
 
 ### Community 18 - "Form and Label UI"
 Cohesion: 0.18
-Nodes (14): @radix-ui/react-label@^2.1.8, @radix-ui/react-label, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext (+6 more)
+Nodes (13): @radix-ui/react-slot, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext, FormItemContextValue (+5 more)
 
 ### Community 19 - "investmentScene.js"
 Cohesion: 0.18
 Nodes (34): arrow(), base(), box(), buildInvestmentScene(), C, circle(), cleanLabel(), cyl() (+26 more)
 
-### Community 20 - "lucide-react"
-Cohesion: 0.11
-Nodes (15): lucide-react, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator() (+7 more)
+### Community 20 - "menubar.tsx"
+Cohesion: 0.12
+Nodes (11): Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarLabel, MenubarRadioItem, MenubarSeparator, MenubarShortcut() (+3 more)
 
 ### Community 21 - "fields.ts"
 Cohesion: 0.09
@@ -207,7 +209,7 @@ Cohesion: 0.14
 Nodes (10): clock(), loadArtwork(), media(), OilGasAnimation(), Stage, stageAt(), STAGES, mount() (+2 more)
 
 ### Community 23 - "Vite Build Toolchain"
-Cohesion: 0.15
+Cohesion: 0.18
 Nodes (10): @tailwindcss/vite@^4.3.5, @tanstack/router-plugin@1.168.43, vite-tsconfig-paths@^6.0.2, vite@8.1.7, @vitejs/plugin-react@^5.2.0, @tailwindcss/vite, @tanstack/router-plugin, vite (+2 more)
 
 ### Community 24 - "Chart UI"
@@ -246,28 +248,32 @@ Nodes (4): overrides, cross-spawn, rolldown, shell-quote
 Cohesion: 0.32
 Nodes (7): SelectContent, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger
 
+### Community 34 - "liteEngine.ts"
+Cohesion: 0.18
+Nodes (10): EngineOptions, BEDS, clamp01(), Pin, smooth(), SOIL, SUN, tmp (+2 more)
+
 ### Community 36 - "t"
-Cohesion: 0.25
-Nodes (13): CredibilityStrip(), HomeSections(), HowWeWork(), PhotoSlot(), Lifecycle(), SectorsSection(), ServiceDiagram(), ServicesSection() (+5 more)
+Cohesion: 0.19
+Nodes (14): CredibilityStrip(), homeSectors, HomeSections(), HowWeWork(), PhotoSlot(), Lifecycle(), SectorsSection(), ServiceDiagram() (+6 more)
 
 ### Community 37 - "engine.ts"
-Cohesion: 0.10
-Nodes (20): three, disposeObject(), HAZE, Pin, smooth(), tmp, tmp2, createGroundedSky() (+12 more)
+Cohesion: 0.11
+Nodes (19): three, disposeObject(), HAZE, Pin, tmp, tmp2, createGroundedSky(), createShadowCatcher() (+11 more)
 
 ### Community 38 - "EngineeringEngine"
-Cohesion: 0.15
-Nodes (3): clamp01(), EngineeringEngine, loop()
+Cohesion: 0.14
+Nodes (4): clamp01(), EngineeringEngine, loop(), smooth()
 
 ### Community 39 - "react"
-Cohesion: 0.08
-Nodes (20): react, AccordionContent, AccordionItem, AccordionTrigger, Avatar, AvatarFallback, AvatarImage, HoverCardContent (+12 more)
+Cohesion: 0.07
+Nodes (25): lucide-react, react, AccordionContent, AccordionItem, AccordionTrigger, Avatar, AvatarFallback, AvatarImage (+17 more)
 
 ### Community 40 - "package.json"
 Cohesion: 0.07
-Nodes (26): clsx@^2.1.1, @hookform/resolvers@^5.2.2, @radix-ui/react-accordion@^1.2.12, @radix-ui/react-avatar@^1.1.11, @radix-ui/react-dialog@^1.1.15, @radix-ui/react-scroll-area@^1.2.10, @radix-ui/react-slot@^1.2.4, @radix-ui/react-toggle-group@^1.1.11 (+18 more)
+Nodes (26): @radix-ui/react-accordion@^1.2.12, @radix-ui/react-checkbox@^1.3.3, @radix-ui/react-context-menu@^2.2.16, @radix-ui/react-menubar@^1.1.16, @radix-ui/react-popover@^1.1.15, @radix-ui/react-radio-group@^1.3.8, @radix-ui/react-select@^2.2.6, @radix-ui/react-slider@^1.3.6 (+18 more)
 
 ### Community 41 - "Shell.tsx"
-Cohesion: 0.14
+Cohesion: 0.18
 Nodes (18): Breadcrumbs(), ClientSeo(), LanguageSwitcher(), MotionGuard(), Footer(), Header(), links, Logo() (+10 more)
 
 ### Community 42 - "carousel.tsx"
@@ -275,52 +281,52 @@ Cohesion: 0.17
 Nodes (13): Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext, CarouselOptions (+5 more)
 
 ### Community 43 - "projects.tsx"
-Cohesion: 0.15
-Nodes (14): labels, STAGES, SectorExplorer(), Insight, insights, Project, projects, Sector (+6 more)
+Cohesion: 0.14
+Nodes (16): ProjectLifecycle(), STAGES, SectorExplorer(), about, Insight, Project, projects, Sector (+8 more)
 
 ### Community 44 - "materials.ts"
-Cohesion: 0.11
-Nodes (24): EngineOptions, addBeds(), BEDS, clamp01(), simple(), Pin, smooth(), SOIL (+16 more)
+Cohesion: 0.18
+Nodes (16): addBeds(), simple(), addSurfaceDetail(), baseName(), BUMP, effectUniforms, isGroundMaterial(), isRock() (+8 more)
 
 ### Community 45 - "home-content.ts"
-Cohesion: 0.31
-Nodes (4): homeSectors, homeServices, workSteps, Service
+Cohesion: 0.26
+Nodes (5): labels, homeServices, workSteps, insights, Service
 
 ### Community 46 - "LiteEngine"
-Cohesion: 0.15
-Nodes (5): disposeObject(), LiteEngine, loop(), toFloat(), EngineeringSceneDef
+Cohesion: 0.17
+Nodes (3): disposeObject(), LiteEngine, loop()
 
 ### Community 50 - "EngineeringExplorer.tsx"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (12): EngineeringExplorer(), reset(), toggleExplore(), EngineeringExplorerProps, media(), Status, conceptualNotice, engineeringScenes (+4 more)
 
 ### Community 52 - "services/$slug.tsx"
-Cohesion: 0.20
-Nodes (12): ConceptIllustration(), Illustration, HomeServiceDetail(), serviceDetails, EngineeringExplorer, MiningMinerals(), OPEN_PIT, Route (+4 more)
+Cohesion: 0.18
+Nodes (13): ConceptIllustration(), Illustration, HomeServiceDetail(), serviceDetails, EngineeringExplorer, MiningMinerals(), OPEN_PIT, Route (+5 more)
 
 ### Community 55 - "InvestmentWorkflow.tsx"
-Cohesion: 0.12
-Nodes (16): @testing-library/react@^16.0.0, vitest@^4.1.12, @tanstack/react-router, @testing-library/react, vitest, FULL, InvestmentWorkflow(), Stage (+8 more)
+Cohesion: 0.14
+Nodes (13): @testing-library/react@^16.0.0, @tanstack/react-router, @testing-library/react, FULL, InvestmentWorkflow(), Stage, STAGES, NavigationEffects() (+5 more)
 
 ## Knowledge Gaps
 - **10 isolated node(s):** `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts`, `Google Fonts (Fraunces, Inter, JetBrains Mono)`, `Eight-hour Server-side Sessions (hashed token, HttpOnly SameSite=Strict cookies)` (+5 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 298 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `dependencies`, `ProcessScene`, `Data Intelligence Hero`, `class-variance-authority`, `Dialogs, Buttons and Calendar`, `Pumpjack Animation`, `Command Palette UI`, `Form and Label UI`, `lucide-react`, `OilGasAnimation.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `t`, `package.json`, `Shell.tsx`, `carousel.tsx`, `projects.tsx`, `home-content.ts`, `EngineeringExplorer.tsx`, `services/$slug.tsx`, `InvestmentWorkflow.tsx`?**
-  _High betweenness centrality (0.322) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `dependencies`, `ProcessScene`, `Data Intelligence Hero`, `class-variance-authority`, `Dialogs, Buttons and Calendar`, `Pumpjack Animation`, `Command Palette UI`, `Form and Label UI`, `menubar.tsx`, `OilGasAnimation.tsx`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `select.tsx`, `t`, `package.json`, `Shell.tsx`, `carousel.tsx`, `projects.tsx`, `home-content.ts`, `EngineeringExplorer.tsx`, `services/$slug.tsx`, `InvestmentWorkflow.tsx`?**
+  _High betweenness centrality (0.371) - this node is a cross-community bridge._
 - **What connects `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `meta` be split into smaller, more focused modules?**
-  _Cohesion score 0.12043010752688173 - nodes in this community are weakly interconnected._
-- **Why does `three` connect `engine.ts` to `dependencies`, `ProcessScene`, `Data Intelligence Hero`, `Build and Content Scripts`, `fields.ts`, `package.json`, `materials.ts`?**
-  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+  _Cohesion score 0.14153846153846153 - nodes in this community are weakly interconnected._
+- **Why does `three` connect `engine.ts` to `dependencies`, `ProcessScene`, `Data Intelligence Hero`, `Build and Content Scripts`, `fields.ts`, `liteEngine.ts`, `package.json`, `materials.ts`?**
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **Should `cms.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.053776079929473995 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `InvestmentWorkflow.tsx` to `cms.ts`, `Publishing Studio and Articles`, `Data Intelligence Hero`, `Pumpjack Animation`, `OilGasAnimation.tsx`, `Vite Build Toolchain`, `package.json`, `home-content.ts`, `EngineeringExplorer.tsx`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+  _Cohesion score 0.05078855920876771 - nodes in this community are weakly interconnected._
+- **Why does `LiteEngine` connect `LiteEngine` to `liteEngine.ts`, `engine.ts`, `EngineeringExplorer.tsx`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `Sidebar and Sheet UI` be split into smaller, more focused modules?**
   _Cohesion score 0.060408163265306125 - nodes in this community are weakly interconnected._
