@@ -13,6 +13,13 @@ const OPEN_PIT = {
   width: 1600,
   height: 680,
 };
+const UNDERGROUND = {
+  src: "/visuals/underground/underground.svg",
+  still: "/visuals/underground/underground-static.svg",
+  alt: "Underground copper mine with drilling, ore loading, shaft hoisting, a winding access ramp and surface conveyors",
+  width: 1940,
+  height: 810,
+};
 const sector = sectors.find((item) => item.slug === "mining-minerals")!;
 export const Route = createFileRoute("/sectors/mining-minerals")({
   head: () => ({
@@ -41,6 +48,7 @@ function MiningMinerals() {
           skipTo="mining-areas"
         />
       </Suspense>
+      <ConceptIllustration visual={UNDERGROUND} deferUntilVisible />
       <section id="mining-areas" className="mx-auto max-w-7xl px-6 py-16">
         <ul className="grid gap-4 md:grid-cols-2">
           {sector.areas.map((area) => (
