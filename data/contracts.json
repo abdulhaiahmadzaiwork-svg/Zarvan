@@ -1,0 +1,579 @@
+{
+ "compiled": "2026-12-21",
+ "scope": "Contracts signed by the Ministry of Mines and Petroleum, May to November 2026, from Ministry notices and reputable press. Ten latest from the research dataset; four earlier from single Ministry notices.",
+ "records": [
+  {
+   "id": "2026-11-04-azizi-jangal-kalan-gas",
+   "signed": "2026-11-04",
+   "date_basis": "Signed Wednesday 4 Nov 2026 (Xinhua, Pajhwok)",
+   "title": "Jangal Kalan natural gas extraction and power generation",
+   "counterparty": "Azizi companies (Azizi Energy, part of Azizi Group); General Directorate of State-Owned (Emirate) Companies also party",
+   "counterparty_origin": "Afghan (Xinhua: domestic; Amu TV: owned by Dubai-based Azizi Group)",
+   "sector": "Petroleum",
+   "category": "Natural gas",
+   "commodity": "Natural gas; gas-fired power",
+   "province": "Jawzjan",
+   "district_or_area": "Jangal Kalan gas field, Amu Darya basin",
+   "contract_type": "Exploration, extraction and power generation agreement",
+   "value_usd": 275000000,
+   "value_original": "USD 275 million",
+   "value_note": "Xinhua attributes USD 275m to the gas contract alone. Amu TV gives USD 275m as planned investment for the gas and coal agreements together. Pajhwok gives no figure. Treat allocation as unconfirmed.",
+   "term_years": 30,
+   "area_km2": 3000,
+   "area_note": "Xinhua: over 3,000 km2",
+   "royalty": "[MISSING: not disclosed in available sources]",
+   "jobs": "About 5,000 direct and indirect across both Azizi agreements (Pajhwok); over 2,000 for the gas project (Xinhua)",
+   "capacity": "About 1,000 MW planned power generation (Pajhwok, Xinhua)",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "reported",
+   "sources": [
+    {
+     "key": "xinhua_azizi",
+     "url": "https://english.news.cn/20261104/61a6a0afee104e2c8472c764567c5121/c.html"
+    },
+    {
+     "key": "pajhwok_azizi_fa",
+     "url": "https://pajhwok.com/fa/2026/11/04/agreements-for-the-extraction-of-gas-in-jawzjan-and-coal-in-baghlan-as-well-as-for-energy-production-have-been-signed-2/"
+    },
+    {
+     "key": "pajhwok_azizi_ps",
+     "url": "https://pajhwok.com/ps/2026/11/04/agreements-for-the-extraction1-of-gas-in-jawzjan-and-coal-in-baghlan-as-well-as-for-energy-production-have-been-signed/"
+    },
+    {
+     "key": "amu_azizi",
+     "url": "https://amu.tv/255931/"
+    }
+   ],
+   "mineral": "gas",
+   "province_codes": [
+    "AF-JOW"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-11-04-azizi-pul-e-khumri-coal",
+   "signed": "2026-11-04",
+   "date_basis": "Signed Wednesday 4 Nov 2026 (Pajhwok)",
+   "title": "Pul-e Khumri coal extraction and power generation",
+   "counterparty": "Azizi companies (Azizi Energy, part of Azizi Group); General Directorate of State-Owned (Emirate) Companies also party",
+   "counterparty_origin": "Afghan",
+   "sector": "Mining",
+   "category": "Energy minerals",
+   "commodity": "Coal; coal-fired power",
+   "province": "Baghlan",
+   "district_or_area": "Pul-e Khumri",
+   "contract_type": "Extraction and power generation agreement",
+   "value_usd": null,
+   "value_original": "[MISSING: not disclosed in available sources]",
+   "value_note": "Amu TV reports USD 275m for the coal and gas agreements combined without a split. Atlas Press (7 Nov) describes a 30-year contract for five Pul-e Khumri coal mines over 111 km2 with about 69.4 Mt estimated reserves and about USD 60m annual state revenue, but does not name the counterparty, so it is not confirmed to be this agreement.",
+   "term_years": 30,
+   "area_km2": null,
+   "area_note": "[MISSING: area not confirmed for this agreement; see value_note]",
+   "royalty": "[MISSING: not disclosed in available sources]",
+   "jobs": "About 5,000 direct and indirect across both Azizi agreements (Pajhwok)",
+   "capacity": "About 1,000 MW planned power generation (Pajhwok)",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "reported",
+   "sources": [
+    {
+     "key": "pajhwok_azizi_fa",
+     "url": "https://pajhwok.com/fa/2026/11/04/agreements-for-the-extraction-of-gas-in-jawzjan-and-coal-in-baghlan-as-well-as-for-energy-production-have-been-signed-2/"
+    },
+    {
+     "key": "pajhwok_azizi_ps",
+     "url": "https://pajhwok.com/ps/2026/11/04/agreements-for-the-extraction1-of-gas-in-jawzjan-and-coal-in-baghlan-as-well-as-for-energy-production-have-been-signed/"
+    },
+    {
+     "key": "amu_azizi",
+     "url": "https://amu.tv/255931/"
+    },
+    {
+     "key": "atlas_coal",
+     "url": "https://atlaspress.news/en/2026/11/07/taliban-signs-30-year-coal-mining-contract-pul-e-khumri/"
+    }
+   ],
+   "mineral": "coal",
+   "province_codes": [
+    "AF-BGL"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-10-24-achin-woch-bandar-talc",
+   "signed": "2026-10-24",
+   "date_basis": "Announced 24 Oct 2026 (Al Emarah Dari); exact signing day not stated",
+   "title": "Woch Bandar talc extraction and processing, Achin",
+   "counterparty": "Enayat Esmat Mining Extraction and Processing Company",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "category": "Non-metallic / industrial minerals",
+   "commodity": "Talc",
+   "province": "Nangarhar",
+   "district_or_area": "Woch Bandar, Achin district",
+   "contract_type": "Extraction and processing contract",
+   "value_usd": 38748772,
+   "value_original": "USD 38,748,772",
+   "value_note": "Investment commitment, not contract revenue.",
+   "term_years": 15,
+   "area_km2": 3.93,
+   "area_note": "",
+   "royalty": "AFN 1,395 per tonne",
+   "jobs": "About 408 direct and indirect",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "USD 218,750",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "alemarah_achin",
+     "url": "https://www.alemarahdari.af/outside-inside/%D8%A7%D9%85%D8%B6%D8%A7%DB%8C-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%88-%D9%BE%D8%B1%D9%88%D8%B3%D8%B3-%D9%85%D8%B9%D8%AF%D9%86-%D8%AA%D8%A7%D9%84/"
+    },
+    {
+     "key": "xinhua_achin",
+     "url": "https://english.news.cn/asiapacific/20261025/cb92f5eb9fd048aeba159e56d88448bd/c.html"
+    },
+    {
+     "key": "didpress_talc",
+     "url": "https://en.didpress.com/39433/"
+    }
+   ],
+   "mineral": "talc",
+   "province_codes": [
+    "AF-NAN"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-10-24-spin-ghar-talc-block-2",
+   "signed": "2026-10-24",
+   "date_basis": "Announced 24 Oct 2026 (Al Emarah Dari); exact signing day not stated",
+   "title": "Talc mine Block 2, Shinwari area, Spin Ghar",
+   "counterparty": "Ikram Khalid Mining Extraction and Processing Company",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "category": "Non-metallic / industrial minerals",
+   "commodity": "Talc",
+   "province": "Nangarhar",
+   "district_or_area": "Shinwari area, Spin Ghar district",
+   "contract_type": "Extraction and processing contract",
+   "value_usd": 57574653,
+   "value_original": "USD 57,574,653",
+   "value_note": "Investment commitment.",
+   "term_years": 15,
+   "area_km2": 9.4,
+   "area_note": "About 9.4 km2",
+   "royalty": "AFN 1,375 per tonne",
+   "jobs": "About 216 direct and indirect",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: figure in source is garbled]",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "alemarah_spinghar",
+     "url": "https://www.alemarahdari.af/outside-inside/%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D9%88%D9%85-%D9%85%D8%B9%D8%AF%D9%86-%D8%AA%D8%A7%D9%84%DA%A9-%D9%86%D9%86%DA%AF/"
+    },
+    {
+     "key": "didpress_talc",
+     "url": "https://en.didpress.com/39433/"
+    }
+   ],
+   "mineral": "talc",
+   "province_codes": [
+    "AF-NAN"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-09-08-shirzad-kudi-khel-talc-block-2",
+   "signed": "2026-09-08",
+   "date_basis": "MoMP notice dated 8 Sep 2026; Xinhua reports Tuesday evening announcement",
+   "title": "Talc mine Block 2, Kudi Khel, Shirzad",
+   "counterparty": "Nangarhar Afghan Talc Mining and Processing Company",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "category": "Non-metallic / industrial minerals",
+   "commodity": "Talc",
+   "province": "Nangarhar",
+   "district_or_area": "Kudi Khel, Shirzad district",
+   "contract_type": "Extraction and processing contract",
+   "value_usd": 65865000,
+   "value_original": "USD 65,865,000",
+   "value_note": "Investment commitment.",
+   "term_years": null,
+   "area_km2": 3.826,
+   "area_note": "3.826394 km2 (MoMP)",
+   "royalty": "AFN 2,265 per tonne (MoMP)",
+   "jobs": "[MISSING: not disclosed in available sources]",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "momp_shirzad",
+     "url": "https://momp.gov.af/shirzad-district-talc-mine-contract-signed"
+    },
+    {
+     "key": "xinhua_shirzad",
+     "url": "https://english.news.cn/20260909/00c8d2bf7c03458588cd6965e5be9f05/c.html"
+    }
+   ],
+   "mineral": "talc",
+   "province_codes": [
+    "AF-NAN"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-09-07-delta-kushk-tirpul",
+   "signed": "2026-09-07",
+   "date_basis": "Signed in Kabul Monday 7 Sep 2026 (Arab News, Amu TV)",
+   "title": "Kushk-Tirpul oil and gas exploration and production",
+   "counterparty": "Delta International Energy / Delta Energy Group (Delta International Holding Group)",
+   "counterparty_origin": "Saudi Arabia",
+   "sector": "Petroleum",
+   "category": "Oil and gas",
+   "commodity": "Oil and natural gas",
+   "province": "Herat; Badghis",
+   "district_or_area": "Kushk-Tirpul basin, western Afghanistan",
+   "contract_type": "Exploration and production sharing contract (per Amu TV), plus Herat gas-use study and pipeline framework agreement",
+   "value_usd": 200000000,
+   "value_original": "USD 200 million initial investment",
+   "value_note": "USD 200m is the initial investment reported by Xinhua and Arab News. Delta's own release cites far larger conditional figures (about USD 50bn over 25 years and about USD 60bn over 10 years, unreconciled) and about USD 10bn for the proposed CentGas pipeline; none of these is a firm commitment.",
+   "term_years": 25,
+   "area_km2": 23317,
+   "area_note": "Sources differ: 22,000 km2 and seven blocks (Xinhua, Arab News) vs 23,317 km2 and 11 blocks (Amu TV, The Media Line)",
+   "royalty": "[MISSING: not disclosed in available sources]",
+   "jobs": "[MISSING: not disclosed in available sources]",
+   "capacity": "Exploration period eight years (Arab News); work starts with geology, seismic and drilling",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "reported",
+   "sources": [
+    {
+     "key": "arabnews_delta",
+     "url": "https://www.arabnews.pk/business/afghanistan-saudi-group-sign-oil-gas-deal-for-kushk-tirpul-basin-exploration-3000658"
+    },
+    {
+     "key": "xinhua_delta",
+     "url": "https://english.news.cn/20260908/6083eab07cdb4ac0a5d45628feedba6f/c.html"
+    },
+    {
+     "key": "amu_delta",
+     "url": "https://amu.tv/251838/"
+    },
+    {
+     "key": "medialine_delta",
+     "url": "https://themedialine.org/headlines/saudi-energy-group-signs-landmark-oil-gas-agreements-with-afghanistan/"
+    }
+   ],
+   "mineral": "oil",
+   "province_codes": [
+    "AF-HER",
+    "AF-BDG"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-09-07-tng-amu-darya-supervision",
+   "signed": "2026-09-07",
+   "date_basis": "Announced Monday 7 Sep 2026 (Xinhua)",
+   "title": "Amu Darya basin supervision and consultancy services",
+   "counterparty": "TNG (TNG Tatarstan)",
+   "counterparty_origin": "Russia",
+   "sector": "Petroleum",
+   "category": "Oilfield services",
+   "commodity": "Crude oil (services)",
+   "province": "Sar-e Pul; Jawzjan; Faryab",
+   "district_or_area": "Amu Darya oil basin",
+   "contract_type": "Service contract (supervision and consultancy)",
+   "value_usd": 2800000,
+   "value_original": "About USD 2.8 million",
+   "value_note": "Contract price paid by or through the Ministry, not inward investment.",
+   "term_years": 1,
+   "area_km2": null,
+   "area_note": "",
+   "royalty": "Not applicable (service contract)",
+   "jobs": "[MISSING: not disclosed in available sources]",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "xinhua_tng",
+     "url": "https://english.news.cn/20260907/86295aa0c7334afbbe1c878e5c05a6b9/c.html"
+    },
+    {
+     "key": "didpress_tng",
+     "url": "https://en.didpress.com/37245/"
+    }
+   ],
+   "mineral": "svc",
+   "province_codes": [
+    "AF-SAR",
+    "AF-JOW",
+    "AF-FYB"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-09-07-tng-zamarudsai-fpf",
+   "signed": "2026-09-07",
+   "date_basis": "Announced Monday 7 Sep 2026 (Xinhua)",
+   "title": "Zamarudsai block flexible production facility, phase 1",
+   "counterparty": "TNG (TNG Tatarstan)",
+   "counterparty_origin": "Russia",
+   "sector": "Petroleum",
+   "category": "Oil production facilities",
+   "commodity": "Crude oil",
+   "province": "Amu Darya basin (province not stated)",
+   "district_or_area": "Zamarudsai (Zamrud Sai) block",
+   "contract_type": "Design and installation contract (EPC-type)",
+   "value_usd": 11000000,
+   "value_original": "USD 11 million",
+   "value_note": "Contract price, not inward investment.",
+   "term_years": null,
+   "area_km2": null,
+   "area_note": "",
+   "royalty": "Not applicable (service contract)",
+   "jobs": "[MISSING: not disclosed in available sources]",
+   "capacity": "Up to 2,000 tonnes of oil per day; construction about eight months",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "xinhua_tng",
+     "url": "https://english.news.cn/20260907/86295aa0c7334afbbe1c878e5c05a6b9/c.html"
+    },
+    {
+     "key": "didpress_tng",
+     "url": "https://en.didpress.com/37245/"
+    }
+   ],
+   "mineral": "svc",
+   "province_codes": [],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-08-24-faryab-shor-taq-coal",
+   "signed": "2026-08-24",
+   "date_basis": "Signed Monday, reported 24 Aug 2026 (Pajhwok)",
+   "title": "Shor Taq coal mine, Khaibar (Khiyar) district",
+   "counterparty": "Faryab Khatam-ul-Anbiya Mining Extraction and Processing Company",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "category": "Energy minerals",
+   "commodity": "Coal",
+   "province": "Faryab",
+   "district_or_area": "Shor Taq, Khaibar (Khiyar) district",
+   "contract_type": "Extraction contract",
+   "value_usd": 776500,
+   "value_original": "USD 776,500",
+   "value_note": "Investment commitment.",
+   "term_years": null,
+   "area_km2": 1.0,
+   "area_note": "About 1 km2",
+   "royalty": "AFN 1,000 (unit not stated; presumably per tonne)",
+   "jobs": "[MISSING: not disclosed in available sources]",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "verified",
+   "sources": [
+    {
+     "key": "pajhwok_faryab",
+     "url": "https://pajhwok.com/2026/08/24/contract-signed-for-extraction-of-faryab-coal-mine/"
+    },
+    {
+     "key": "hindukush_faryab",
+     "url": "https://hindukushpa.com/%D8%AF-%D9%81%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8-%D8%AF-%D8%B4%D9%88%D8%B1-%D8%AA%D8%A7%D9%82-%D8%AF-%DA%89%D8%A8%D8%B1%D9%88-%D8%B3%DA%A9%D8%B1%D9%88-%DA%A9%D8%A7%D9%86-%D8%AF-%D8%A7%D8%B3%D8%AA%D8%AE/"
+    }
+   ],
+   "mineral": "coal",
+   "province_codes": [
+    "AF-FYB"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "id": "2026-08-03-parwan-farinjal-barite",
+   "signed": "2026-08-03",
+   "date_basis": "Signed Monday, reported 4 Aug 2026 (Pajhwok); 3 Aug inferred",
+   "title": "Barite mine, Farinjal area",
+   "counterparty": "Nabi Afghan Mining Extraction and Processing Company",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "category": "Non-metallic / industrial minerals",
+   "commodity": "Barite",
+   "province": "Parwan",
+   "district_or_area": "Farinjal area (from Dari/Pashto URLs)",
+   "contract_type": "Extraction and processing contract",
+   "value_usd": null,
+   "value_original": "AFN 106 million",
+   "value_note": "Reported in afghanis only; no USD figure published.",
+   "term_years": 5,
+   "area_km2": 0.1127,
+   "area_note": "11.27 hectares as reported",
+   "royalty": "AFN 850 per tonne",
+   "jobs": "About 300",
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "status": "reported",
+   "sources": [
+    {
+     "key": "pajhwok_barite",
+     "url": "https://pajhwok.com/2026/08/04/momp-sign-106m-afs-barite-mining-contract-in-parwan/"
+    },
+    {
+     "key": "aip_barite",
+     "url": "https://www.afghanislamicpress.com/en/news/107268"
+    }
+   ],
+   "mineral": "ba",
+   "province_codes": [
+    "AF-PAR"
+   ],
+   "source_set": "zarvan-research-2026-12-21"
+  },
+  {
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "USD 2,000,000 across both areas",
+   "area_note": "",
+   "value_note": "The same Ministry notice also gives a contract value of 44,532,000 for each mine, which does not agree with the total. Not resolved.",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "status": "reported",
+   "id": "2026-07-05-takhar-chah-ab-gold",
+   "signed": "2026-07-05",
+   "date_basis": "Signed Sunday 5 Jul 2026 (Ministry notice)",
+   "title": "Shul Dara and Warchi alluvial gold mines, Chah Ab",
+   "counterparty": "Afghan Mining Extraction and Processing Company",
+   "category": "Precious metals",
+   "commodity": "Gold (alluvial)",
+   "province": "Takhar",
+   "district_or_area": "Shul Dara and Warchi, Chah Ab district",
+   "contract_type": "Extraction contract",
+   "value_usd": 8906400,
+   "value_original": "USD 8,906,400 for both mines",
+   "term_years": 10,
+   "area_km2": null,
+   "royalty": "40%",
+   "jobs": "About 3,000 direct and 4,000 indirect",
+   "sources": [
+    {
+     "key": "momp_takhar",
+     "url": "https://momp.gov.af/takhar-gold-mine-contract-signed"
+    }
+   ],
+   "mineral": "au",
+   "province_codes": [
+    "AF-TAK"
+   ],
+   "source_set": "ministry-notice-single-source"
+  },
+  {
+   "capacity": "All processing to be carried out inside Afghanistan (Ministry notice)",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "area_note": "",
+   "value_note": "Investment commitment.",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "status": "reported",
+   "id": "2026-06-20-bamyan-yakawlang-iron",
+   "signed": "2026-06-20",
+   "date_basis": "Date of the Ministry notice; signing day not stated",
+   "title": "Iron ore mine, Yakawlang",
+   "counterparty": "Nazari Rahimi and Khan Waziri companies",
+   "category": "Ferrous metals",
+   "commodity": "Iron ore",
+   "province": "Bamyan",
+   "district_or_area": "Yakawlang district",
+   "contract_type": "Extraction and processing contract",
+   "value_usd": 438961626,
+   "value_original": "USD 438,961,626",
+   "term_years": 30,
+   "area_km2": 85,
+   "royalty": "20%",
+   "jobs": "[MISSING: number not stated]",
+   "sources": [
+    {
+     "key": "momp_bamyan",
+     "url": "https://momp.gov.af/bamyan-iron-mine-contract-signed"
+    }
+   ],
+   "mineral": "fe",
+   "province_codes": [
+    "AF-BAM"
+   ],
+   "source_set": "ministry-notice-single-source"
+  },
+  {
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "USD 200,000",
+   "area_note": "",
+   "value_note": "Investment commitment.",
+   "counterparty_origin": "Afghan; Azerbaijan",
+   "sector": "Mining",
+   "status": "reported",
+   "id": "2026-05-10-kunduz-qala-zal-gold",
+   "signed": "2026-05-10",
+   "date_basis": "Signed Sunday 10 May 2026 (Ministry notice)",
+   "title": "Gold mine, Qala Zal",
+   "counterparty": "Subhan Momand Company and Reef Group LLC",
+   "category": "Precious metals",
+   "commodity": "Gold",
+   "province": "Kunduz",
+   "district_or_area": "Qala Zal district",
+   "contract_type": "Extraction contract",
+   "value_usd": 20240000,
+   "value_original": "USD 20,240,000",
+   "term_years": 5,
+   "area_km2": 5.97,
+   "royalty": "30%",
+   "jobs": "About 100 direct and indirect",
+   "sources": [
+    {
+     "key": "momp_kunduz",
+     "url": "https://momp.gov.af/gold-extraction-contract-kunduz-province-signed"
+    }
+   ],
+   "mineral": "au",
+   "province_codes": [
+    "AF-KDZ"
+   ],
+   "source_set": "ministry-notice-single-source"
+  },
+  {
+   "capacity": "[MISSING: not disclosed in available sources]",
+   "social_commitment": "[MISSING: not disclosed in available sources]",
+   "area_note": "",
+   "value_note": "Investment commitment.",
+   "counterparty_origin": "Afghan (domestic)",
+   "sector": "Mining",
+   "status": "reported",
+   "id": "2026-05-03-faryab-seh-ko-polymetallic",
+   "signed": "2026-05-03",
+   "date_basis": "Signed Sunday 3 May 2026 (Ministry notice)",
+   "title": "Polymetallic mine, Seh Ko",
+   "counterparty": "Abu Saeed Mining Extraction Company",
+   "category": "Polymetallic",
+   "commodity": "Polymetallic ore (royalty set on gold)",
+   "province": "Faryab",
+   "district_or_area": "Seh Ko area, Kohistan district",
+   "contract_type": "Extraction contract",
+   "value_usd": 24332000,
+   "value_original": "USD 24.332 million",
+   "term_years": 30,
+   "area_km2": 1.12,
+   "royalty": "16% of pure gold",
+   "jobs": "About 130",
+   "sources": [
+    {
+     "key": "momp_faryab",
+     "url": "https://www.momp.gov.af/ps/node/4336"
+    }
+   ],
+   "mineral": "pm",
+   "province_codes": [
+    "AF-FYB"
+   ],
+   "source_set": "ministry-notice-single-source"
+  }
+ ]
+}

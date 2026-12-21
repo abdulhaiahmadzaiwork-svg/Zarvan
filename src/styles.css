@@ -12,6 +12,7 @@
 @import "./styles/audit.css";
 @import "./styles/type-motion.css";
 @import "./styles/pages.css";
+@import "./styles/contracts.css";
 
 @custom-variant dark (&:is(.dark *));
 

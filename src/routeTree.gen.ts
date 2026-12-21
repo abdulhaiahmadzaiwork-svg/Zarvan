@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ContractsIndexRouteImport } from './routes/contracts/index'
+import { Route as ContractsSlugRouteImport } from './routes/contracts/$slug'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as SectorsIndexRouteImport } from './routes/sectors/index'
@@ -45,6 +47,16 @@ const ContactRoute = ContactRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContractsIndexRoute = ContractsIndexRouteImport.update({
+  id: '/contracts/',
+  path: '/contracts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContractsSlugRoute = ContractsSlugRouteImport.update({
+  id: '/contracts/$slug',
+  path: '/contracts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
@@ -89,10 +101,12 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/contracts/$slug': typeof ContractsSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/contracts/': typeof ContractsIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -103,10 +117,12 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/contracts/$slug': typeof ContractsSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/contracts': typeof ContractsIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -118,10 +134,12 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/contracts/$slug': typeof ContractsSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/contracts/': typeof ContractsIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -134,10 +152,12 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/contracts/$slug'
     | '/insights/$slug'
     | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/contracts/'
     | '/insights/'
     | '/sectors/'
     | '/services/'
@@ -148,10 +168,12 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/contracts/$slug'
     | '/insights/$slug'
     | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/contracts'
     | '/insights'
     | '/sectors'
     | '/services'
@@ -162,10 +184,12 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/contracts/$slug'
     | '/insights/$slug'
     | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/contracts/'
     | '/insights/'
     | '/sectors/'
     | '/services/'
@@ -177,10 +201,12 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
+  ContractsSlugRoute: typeof ContractsSlugRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   SectorsMiningMineralsRoute: typeof SectorsMiningMineralsRoute
   SectorsOilGasRoute: typeof SectorsOilGasRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  ContractsIndexRoute: typeof ContractsIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   SectorsIndexRoute: typeof SectorsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -221,6 +247,20 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contracts/': {
+      id: '/contracts/'
+      path: '/contracts'
+      fullPath: '/contracts/'
+      preLoaderRoute: typeof ContractsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contracts/$slug': {
+      id: '/contracts/$slug'
+      path: '/contracts/$slug'
+      fullPath: '/contracts/$slug'
+      preLoaderRoute: typeof ContractsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/': {
@@ -281,10 +321,12 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
+  ContractsSlugRoute: ContractsSlugRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   SectorsMiningMineralsRoute: SectorsMiningMineralsRoute,
   SectorsOilGasRoute: SectorsOilGasRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  ContractsIndexRoute: ContractsIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   SectorsIndexRoute: SectorsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

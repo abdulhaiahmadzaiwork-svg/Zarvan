@@ -10,6 +10,7 @@ const links = [
     { to: "/sectors", label: "Sectors" },
     { to: "/services", label: "Services" },
     { to: "/projects", label: "Projects" },
+    { to: "/contracts", label: "Contracts" },
     { to: "/insights", label: "Insights" },
 ] as const;
 export function Logo() {

@@ -2,6 +2,7 @@ import site from '../data/site.json';
 import {homeServices} from '../src/components/home/home-content';
 import services from '../data/services.json';
 import insights from '../data/insights.json';
+import contracts from '../data/contracts.json';
 export const siteOrigin='https://zarvan-project-intelligence-khan.nicelyric128.chatgpt.site';
 const pages:Record<string,[string,string]>={
  '/':['Mining and petroleum advisory',site.company.description],
@@ -11,10 +12,12 @@ const pages:Record<string,[string,string]>={
  '/sectors/oil-gas':['Oil & Gas','Petroleum exploration, development planning, production studies and project economics.'],
  '/sectors/mining-minerals':['Mining & Minerals','Geological, mine planning, processing and economic advice for mineral projects.'],
  '/projects':['Selected work','Illustrative service scopes. Verified project records are pending.'],
+ '/contracts':['Contracts register','Mining and petroleum contracts signed by the Ministry of Mines and Petroleum in 2026, with terms and sources.'],
  '/insights':['Insights','Draft articles on mining and petroleum project decisions.'],
  '/contact':['Contact Zarvan','Discuss your mining or petroleum project with Zarvan Consultancy Services.'],
 };
 for(const item of [...services,...homeServices])pages[`/services/${item.slug}`]=[item.title,item.summary];
+for(const item of contracts.records)pages[`/contracts/${item.id}`]=[item.title,`${item.commodity} contract, ${item.province}. Terms and sources.`];
 for(const item of insights)pages[`/insights/${item.slug}`]=[item.title,item.summary];
 export const seoPaths=Object.keys(pages);
 const escape=(text:string)=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
