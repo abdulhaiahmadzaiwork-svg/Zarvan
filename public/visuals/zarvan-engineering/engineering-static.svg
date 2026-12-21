@@ -4,6 +4,16 @@
 <style>
 *{stroke-linejoin:round;stroke-linecap:round}
 .s{fill:none;stroke:#35444a;stroke-width:6}.i{fill:none;stroke:#eee4d0;stroke-width:4}.g{fill:none;stroke:#edb34d;stroke-width:3}.f{fill:none;stroke:#445459;stroke-width:2}.b{fill:none;stroke:#889797;stroke-width:10}
+
+.rise{animation:up .65s cubic-bezier(.15,.72,.24,1) var(--d,0s) both}
+.draw{stroke-dasharray:1;animation:draw 1.65s .25s both}
+.fit{animation:fit .83s .62s both}.belt{animation:carry .74s 1.16s both}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fit{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes carry{from{transform:translate(-57px,28px)}to{transform:translate(0,0)}}
+/* Still copy for reduced motion: every sequence shown at its end. */
+*{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 </style>
 <defs>
 <radialGradient id="bg"><stop stop-color="#394e52"/><stop offset="1" stop-color="#15252c"/></radialGradient>

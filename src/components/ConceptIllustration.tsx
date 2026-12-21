@@ -15,10 +15,14 @@ export interface Illustration {
 export function ConceptIllustration({
   visual,
   deferUntilVisible = false,
+  replay = false,
 }: {
   visual: Illustration;
   deferUntilVisible?: boolean;
+  replay?: boolean;
 }) {
+  // Each replay loads the drawing under a new address, which restarts its own animation.
+  const [run, setRun] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(!deferUntilVisible);
 
@@ -57,7 +61,7 @@ export function ConceptIllustration({
               srcSet={visual.still}
             />
             <img
-              src={visual.src}
+              src={run ? `${visual.src}?replay=${run}` : visual.src}
               width={visual.width}
               height={visual.height}
               alt={visual.alt}
@@ -67,8 +71,19 @@ export function ConceptIllustration({
           </picture>
         )}
       </div>
-      <figcaption className="mt-3 px-6 text-xs text-muted-foreground sm:px-0">
-        Conceptual illustration. It does not show a specific site or design.
+      <figcaption className="mt-3 flex items-start justify-between gap-4 px-6 text-xs text-muted-foreground sm:px-0">
+        <span>
+          Conceptual illustration. It does not show a specific site or design.
+        </span>
+        {replay && show && (
+          <button
+            type="button"
+            onClick={() => setRun((n) => n + 1)}
+            className="shrink-0 text-primary underline underline-offset-4 motion-reduce:hidden"
+          >
+            Replay the animation
+          </button>
+        )}
       </figcaption>
     </figure>
   );

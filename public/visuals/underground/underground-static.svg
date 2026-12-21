@@ -3,6 +3,22 @@
 <style>
 *{stroke-linejoin:round;stroke-linecap:round}
 .g{fill:none;stroke:#e6ab45;stroke-width:3}.s{fill:none;stroke:#253139;stroke-width:6}.l{fill:none;stroke:#b3b0a3;stroke-width:3}.h{fill:none;stroke:#f8dfaf;stroke-width:2}
+
+.skip{animation:lift 1.49s .32s ease-in-out both}.cage{animation:lower 1.49s .32s ease-in-out both}
+.spin{animation:turn 1.9s ease-out both;transform-box:fill-box;transform-origin:center}
+.drill{animation:drill .29s ease-in-out 3}.scoop{animation:scoop .65s .18s ease-in-out both;transform-origin:522px 562px}
+.chute{animation:flow .75s .21s linear both}.belt{animation:flow 1.25s .65s linear both}.drop{animation:flow .65s 1.25s linear both}
+.van{animation:drive 1.6s ease-in-out both}
+@keyframes lift{from{transform:translateY(175px)}to{transform:translateY(-108px)}}
+@keyframes lower{from{transform:translateY(-135px)}to{transform:translateY(99px)}}
+@keyframes turn{from{transform:rotate(-540deg)}to{transform:rotate(0)}}
+@keyframes drill{50%{transform:translateX(-10px)}}
+@keyframes scoop{from{transform:rotate(-10deg)}to{transform:rotate(4deg)}}
+@keyframes flow{from{stroke-dashoffset:128}to{stroke-dashoffset:0}}
+@keyframes drive{from{transform:translate(-49px,8px)}to{transform:translate(59px,-8px)}}
+
+/* Still copy for reduced motion: every sequence shown at its end. */
+*{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 </style><defs><clipPath id="below-ground"><rect x="0" y="251" width="1940" height="560"/></clipPath>
 <radialGradient id="sky"><stop stop-color="#364850"/><stop offset="1" stop-color="#101c23"/></radialGradient>
 <radialGradient id="light" cy=".35" r=".49"><stop stop-color="#ffbe58" stop-opacity=".5"/><stop offset="1" stop-color="#ffb246" stop-opacity="0"/></radialGradient>

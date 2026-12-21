@@ -58,10 +58,16 @@
   color: var(--eng-bg);
   font-size: 0.875rem;
   transform: translateY(-200%);
-  transition: transform 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
 }
 .eng-skip:focus {
   transform: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .eng-track {

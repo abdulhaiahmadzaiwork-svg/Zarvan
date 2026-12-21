@@ -9,7 +9,7 @@ const EngineeringExplorer = lazy(
 const OPEN_PIT = {
   src: "/visuals/open-pit/open-pit.svg",
   still: "/visuals/open-pit/open-pit-static.svg",
-  alt: "Terraced copper mine with drilling, excavation, haulage, crushing and stockpiling",
+  alt: "Open-pit copper mine showing excavation, haulage, crushing and stockpiling",
   width: 1600,
   height: 680,
 };
@@ -31,7 +31,7 @@ function MiningMinerals() {
   return (
     <>
       <PageHero eyebrow={sector.name} title={sector.intro} text={sector.text} />
-      <ConceptIllustration visual={OPEN_PIT} />
+      <ConceptIllustration visual={OPEN_PIT} deferUntilVisible replay />
       <Suspense
         fallback={
           <div

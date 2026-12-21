@@ -4,19 +4,23 @@
 *{stroke-linejoin:round;stroke-linecap:round}
 .a{fill:none;stroke:#e9a932;stroke-width:3}.k{fill:none;stroke:#29353c;stroke-width:5}.w{fill:none;stroke:#fae3b5;stroke-width:2}
 @media (prefers-reduced-motion:no-preference){
-.bit{animation:drill .63s ease-in-out}
-.bucket{animation:scoop .65s .14s both;transform-origin:546px 365px}
+.arm,.tipper{animation:reach .72s ease-in-out both;transform-origin:105px 441px}.arm{transform-origin:105px -33px}.tipper{transform-origin:390px 441px}
+@keyframes reach{from{transform:rotate(-15deg)}to{transform:rotate(0)}}
+.load{animation:load .54s .67s both}
+@keyframes load{from{opacity:0;stroke-dashoffset:76}20%,80%{opacity:1}to{opacity:0;stroke-dashoffset:0}}
+.bit{animation:drill .54s ease-in-out 3}
+.bucket{animation:scoop .55s .45s both;transform-origin:546px 365px}
 .traveller{animation:haul 1.15s .2s both}
-.bed{animation:tip .6s .45s both;transform-origin:4px -54px}
-.pour{animation:appear .12s .89s both}@keyframes appear{from{opacity:0}to{opacity:1}}.ore{animation:flow .86s .87s both;stroke-dasharray:6 9}
-.belt{animation:feed .81s 1.08s both;stroke-dasharray:8 8}
+.piston{animation:extend .84s .2s both;transform-origin:34px -37px}@keyframes extend{from{transform:scaleY(.28)}to{transform:scaleY(1)}}.bed{animation:tip .84s .2s both;transform-origin:4px -54px}
+.pour{animation:appear .12s .89s both}@keyframes appear{from{opacity:0}to{opacity:1}}.ore{animation:flow .86s .87s both;stroke-dasharray:5 13}
+.belt{animation:feed 1.23s .66s both;stroke-dasharray:9 13}
 .fall{animation:flow .49s 1.41s both;stroke-dasharray:4 8}
 @keyframes drill{50%{transform:translateY(12px)}}
 @keyframes scoop{from{transform:rotate(-32deg)}to{transform:rotate(0)}}
-@keyframes haul{from{transform:translate(-62px,29px)}to{transform:translate(0,0)}}
-@keyframes tip{from{transform:rotate(-12deg)}to{transform:rotate(-33deg)}}
+@keyframes haul{from{transform:translate(-92px,41px)}to{transform:translate(0,0)}}
+@keyframes tip{from{transform:rotate(0deg)}to{transform:rotate(-41deg)}}
 @keyframes flow{from{opacity:0;stroke-dashoffset:76}15%{opacity:1}to{stroke-dashoffset:0}}
-@keyframes feed{from{stroke-dashoffset:116}to{stroke-dashoffset:0}}
+@keyframes feed{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
 }
 </style>
 <defs>
@@ -80,12 +84,12 @@
 <g transform="translate(285 474)"><use xlink:href="#tracks"/><path d="M20 0v-16H99V0" fill="#303941"/><path fill="url(#yellow)" d="M-9-16V-63H69V-91H104L117-58V-16Z"/>
 <path fill="#233e49" d="M74-86H99L109-60H74Z"/><path class="a" d="M-8-62V-81H59V-62M12-81v19M37-81v19"/>
 <path class="k" d="M2-51h34M2-42h34M2-33h34M91-85v25"/>
-<path d="M105-33L155-144 216-163 261-105" stroke="#71411a" stroke-width="21" fill="none"/><path d="M105-33L155-144 216-163 261-105" stroke="#eba828" stroke-width="16" fill="none"/>
+<g class="arm"><path d="M105-33L155-144 216-163 261-105" stroke="#71411a" stroke-width="21" fill="none"/><path d="M105-33L155-144 216-163 261-105" stroke="#eba828" stroke-width="16" fill="none"/>
 <path class="k" d="M104-36L175-140M136-129l14-25 64-20 41 48"/><path class="w" d="M104-36L175-140M217-156l34 49"/>
-<circle cx="216" cy="-163" r="6" fill="#4a5354"/></g>
-<path class="bucket" d="M532 374L544 357 571 375 558 413 534 405 551 396Z" fill="#545151" stroke="#f1b33e" stroke-width="4"/>
-<use xlink:href="#truck" transform="translate(469 516)"/>
-<g class="traveller"><use xlink:href="#truck" transform="translate(827 325) rotate(-23) scale(.8)"/></g>
+<circle cx="216" cy="-163" r="6" fill="#4a5354"/></g></g>
+<g class="tipper"><path class="bucket" d="M532 374L544 357 571 375 558 413 534 405 551 396Z" fill="#545151" stroke="#f1b33e" stroke-width="4"/>
+</g><path class="load" d="M546 402L538 440" stroke="#965327" stroke-width="9" stroke-dasharray="3 11"/><use xlink:href="#truck" transform="translate(469 516)"/>
+<g class="traveller"><use xlink:href="#truck" transform="translate(861 328) rotate(-23) scale(.8)"/></g>
 <!-- Elevated tip and crusher -->
 <path fill="#48555b" d="M1080 172L1421 157V185L1371 216H1080Z"/>
 <path d="M1119 202V386M1171 200V381M1327 188V373M1380 174V358" fill="none" stroke="#424c51" stroke-width="23"/>
@@ -96,7 +100,7 @@
 <path fill="#24323a" stroke="#e8d9bf" stroke-width="4" d="M1172 189L1289 180 1349 202 1231 221Z"/>
 <path fill="url(#metal)" stroke="#343f45" stroke-width="3" d="M1172 189L1231 221 1349 202 1297 273H1222Z"/>
 <path d="M1195 218L1226 239 1330 225M1210 247L1232 257 1311 248" fill="none" stroke="#ddd3c1" stroke-width="5"/>
-<g transform="translate(1262 188) scale(-.91 .91)"><use xlink:href="#cab"/><path class="k" d="M34-37L65-88"/><path class="w" d="M34-37L65-88"/><g class="bed" transform="rotate(-33 4 -54)"><use xlink:href="#tray"/></g></g>
+<g transform="translate(1262 188) scale(-.91 .91)"><use xlink:href="#cab"/><path class="k piston" d="M34-37L53-82"/><path class="w piston" d="M34-37L53-82"/><g class="bed" transform="rotate(-33 4 -54)"><use xlink:href="#tray"/></g></g>
 <g class="pour"><path d="M1256 137L1255 200" stroke="#884831" stroke-width="17"/><path d="M1254 139L1254 198" stroke="#e69f66" stroke-width="9" class="ore"/></g>
 <path d="M1224 274H1294L1309 312V343H1211V312Z" fill="url(#metal)" stroke="#33414a" stroke-width="5"/>
 <path class="k" d="M1221 292h78M1209 313h100M1221 320v19m14-19v19m50-19v19m13-19v19"/>
