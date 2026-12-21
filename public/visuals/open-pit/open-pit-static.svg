@@ -4,22 +4,25 @@
 *{stroke-linejoin:round;stroke-linecap:round}
 .a{fill:none;stroke:#e9a932;stroke-width:3}.k{fill:none;stroke:#29353c;stroke-width:5}.w{fill:none;stroke:#fae3b5;stroke-width:2}
 
-.arm,.tipper{animation:reach .72s ease-in-out both;transform-origin:105px 441px}.arm{transform-origin:105px -33px}.tipper{transform-origin:390px 441px}
+/* One working cycle over about 20 seconds: drilling, loading, haulage, tipping, crushing and stockpiling. */
+.arm,.tipper{animation:reach 7.6s ease-in-out both;transform-origin:105px 441px}.arm{transform-origin:105px -33px}.tipper{transform-origin:390px 441px}
 @keyframes reach{from{transform:rotate(-15deg)}to{transform:rotate(0)}}
-.load{animation:load .54s .67s both}
-@keyframes load{from{opacity:0;stroke-dashoffset:76}20%,80%{opacity:1}to{opacity:0;stroke-dashoffset:0}}
-.bit{animation:drill .54s ease-in-out 3}
-.bucket{animation:scoop .55s .45s both;transform-origin:546px 365px}
-.traveller{animation:haul 1.15s .2s both}
-.piston{animation:extend .84s .2s both;transform-origin:34px -37px}@keyframes extend{from{transform:scaleY(.28)}to{transform:scaleY(1)}}.bed{animation:tip .84s .2s both;transform-origin:4px -54px}
-.pour{animation:appear .12s .89s both}@keyframes appear{from{opacity:0}to{opacity:1}}.ore{animation:flow .86s .87s both;stroke-dasharray:5 13}
-.belt{animation:feed 1.23s .66s both;stroke-dasharray:9 13}
-.fall{animation:flow .49s 1.41s both;stroke-dasharray:4 8}
+.load{animation:load 5.7s 7s both,s14 .54s 7s 10 linear}
+@keyframes load{from{opacity:0}20%,80%{opacity:1}to{opacity:0}}
+.bit{animation:drill .54s ease-in-out 36}
+.bucket{animation:scoop 5.8s 4.7s both;transform-origin:546px 365px}
+.traveller{animation:haul 12.1s 2.1s both}
+.piston{animation:extend 8.8s 2.1s both;transform-origin:34px -37px}@keyframes extend{from{transform:scaleY(.28)}to{transform:scaleY(1)}}.bed{animation:tip 8.8s 2.1s both;transform-origin:4px -54px}
+.pour{animation:appear .3s 9.3s both}@keyframes appear{from{opacity:0}to{opacity:1}}.ore{animation:appear .3s 9.1s both,s18 .86s 9.1s 12 linear;stroke-dasharray:5 13}
+.belt{animation:feed 1.23s 6.9s 10 linear both;stroke-dasharray:9 13}
+.fall{animation:appear .3s 14.8s both,s12 .49s 14.8s 10 linear;stroke-dasharray:4 8}
 @keyframes drill{50%{transform:translateY(12px)}}
 @keyframes scoop{from{transform:rotate(-32deg)}to{transform:rotate(0)}}
 @keyframes haul{from{transform:translate(-92px,41px)}to{transform:translate(0,0)}}
 @keyframes tip{from{transform:rotate(0deg)}to{transform:rotate(-41deg)}}
-@keyframes flow{from{opacity:0;stroke-dashoffset:76}15%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes s12{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
+@keyframes s14{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+@keyframes s18{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
 @keyframes feed{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
 
 /* Still copy for reduced motion: every sequence shown at its end. */
