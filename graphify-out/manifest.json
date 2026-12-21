@@ -858,21 +858,21 @@
     "semantic_hash": ""
   },
   "src/components/engineering/EngineeringExplorer.tsx": {
-    "mtime": 1797754129.791357,
-    "seen": 1797754455.4018464,
-    "ast_hash": "9931e7735da23bde4d354fa7b628706e",
+    "mtime": 1797847821.1259286,
+    "seen": 1797848719.4558187,
+    "ast_hash": "79cba29ff57a6f21f1ea57830df02bcf",
     "semantic_hash": ""
   },
   "src/components/engineering/engine.ts": {
-    "mtime": 1797755456.9994886,
-    "seen": 1797755594.3237462,
-    "ast_hash": "0076c35987a9af231a8b896727890a39",
+    "mtime": 1797847906.4250944,
+    "seen": 1797848719.455823,
+    "ast_hash": "9111e498a74299e56120e88461f67868",
     "semantic_hash": ""
   },
   "src/components/engineering/engineering.css": {
-    "mtime": 1797846268.9037766,
-    "seen": 1797846323.546619,
-    "ast_hash": "81dc80fc19d38b70a192f8db55302eb8",
+    "mtime": 1797848023.1565788,
+    "seen": 1797848719.4558241,
+    "ast_hash": "0465c2e52114597d9a1288f3e319c2ea",
     "semantic_hash": ""
   },
   "src/components/engineering/materials.ts": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "src/components/engineering/processScene.ts": {
-    "mtime": 1797757752.2140362,
-    "seen": 1797757795.9698558,
-    "ast_hash": "df92c633ae27169e8dd80d6ae55dfb8f",
+    "mtime": 1797848663.8146741,
+    "seen": 1797848719.4558346,
+    "ast_hash": "1a82298ec6a5a5eb9b168672ad7faa5b",
     "semantic_hash": ""
   },
   "src/test/process-showcase.test.tsx": {
@@ -1011,6 +1011,18 @@
     "mtime": 1797846224.7316031,
     "seen": 1797846323.5468822,
     "ast_hash": "1547256d2c47b8a7d74c48f7a5d17c12",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/liteEngine.ts": {
+    "mtime": 1797848631.723292,
+    "seen": 1797848719.4558313,
+    "ast_hash": "1c0e8bc56bde6fd44146231a98b628ea",
+    "semantic_hash": ""
+  },
+  "src/components/engineering/webgl.ts": {
+    "mtime": 1797847821.1255405,
+    "seen": 1797848719.4558375,
+    "ast_hash": "c70b00a90a6c307aed43ebf5c5ef56c9",
     "semantic_hash": ""
   }
 }
