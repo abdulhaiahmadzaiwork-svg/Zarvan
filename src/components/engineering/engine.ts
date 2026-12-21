@@ -1,6 +1,7 @@
 // Imperative three.js engine for the engineering explorer.
 // One renderer is shared by every scene in an explorer; models are swapped in and out.
 import * as THREE from "three";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -232,6 +233,7 @@ export class EngineeringEngine {
             return { field: module.buildField(fieldId), gltf: undefined };
           })
         : new GLTFLoader()
+            .setMeshoptDecoder(MeshoptDecoder)
             .loadAsync(def.model, (event) => {
               if (event.total) onProgress?.(event.loaded / event.total);
             })
@@ -917,15 +919,4 @@ function disposeObject(root: THREE.Object3D) {
   });
 }
 
-/** WebGL2 availability check, used to choose between the live model and the still fallback. */
-export function supportsWebGL2() {
-  try {
-    const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2");
-    const ok = !!gl;
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return ok;
-  } catch {
-    return false;
-  }
-}
+export { supportsWebGL2 } from "./webgl";

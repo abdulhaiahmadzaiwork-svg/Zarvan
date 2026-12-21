@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { EngineeringEngine } from "./engine";
+import type { LiteEngine } from "./liteEngine";
 import { conceptualNotice, engineeringScenes, type SceneId } from "./scenes";
 import "./engineering.css";
 
@@ -42,7 +43,9 @@ export function EngineeringExplorer({
   const [coarse] = useState(() => media("(pointer: coarse)"));
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const engineRef = useRef<EngineeringEngine | null>(null);
+  const engineRef = useRef<EngineeringEngine | LiteEngine | null>(null);
+  // Supplied models use the light renderer; only the procedural site visit needs the full engine.
+  const lite = scenes.every((id) => !engineeringScenes[id].field);
   const [near, setNear] = useState(false);
   // The 3D engine starts only when the visitor asks for it; until then the still image is shown.
   const [activated, setActivated] = useState(false);
@@ -74,17 +77,20 @@ export function EngineeringExplorer({
 
   // Fetch the engine code in the background once the explorer is near, so starting is quick.
   useEffect(() => {
-    if (near) void import("./engine");
-  }, [near]);
+    if (near) void (lite ? import("./liteEngine") : import("./engine"));
+  }, [near, lite]);
 
   // Create the engine once, when the visitor starts the 3D view and WebGL2 is available.
   useEffect(() => {
     if (!activated || engineRef.current || !stageRef.current) return;
     let cancelled = false;
     (async () => {
-      const module = await import("./engine");
+      const { supportsWebGL2 } = await import("./webgl");
+      const Engine = lite
+        ? (await import("./liteEngine")).LiteEngine
+        : (await import("./engine")).EngineeringEngine;
       if (cancelled || !stageRef.current) return;
-      if (!module.supportsWebGL2()) {
+      if (!supportsWebGL2()) {
         setStatus("fallback");
         return;
       }
@@ -93,7 +99,7 @@ export function EngineeringExplorer({
           coarse ||
           (navigator.hardwareConcurrency ?? 8) <= 4 ||
           window.innerWidth < 768;
-        engineRef.current = new module.EngineeringEngine(stageRef.current, {
+        engineRef.current = new Engine(stageRef.current, {
           quality: lowPower ? "low" : "high",
           reducedMotion: reduced,
           coarsePointer: coarse,
@@ -113,7 +119,7 @@ export function EngineeringExplorer({
     return () => {
       cancelled = true;
     };
-  }, [activated, coarse, reduced]);
+  }, [activated, coarse, reduced, lite]);
 
   useEffect(
     () => () => {

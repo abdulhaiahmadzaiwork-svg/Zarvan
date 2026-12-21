@@ -93,8 +93,7 @@
   padding: 1.1rem 2rem 0.95rem;
   border: 1px solid rgba(197, 164, 108, 0.7);
   border-radius: 999px;
-  background: rgba(23, 26, 24, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(23, 26, 24, 0.9);
   color: #f6f3ec;
   font: 500 1rem/1.2 var(--zarvan-body);
   cursor: pointer;
@@ -276,9 +275,8 @@
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
   color: var(--eng-ink);
-  background: rgba(18, 21, 19, 0.78);
+  background: rgba(18, 21, 19, 0.9);
   border: 1px solid var(--eng-rule);
-  backdrop-filter: blur(4px);
 }
 .eng-pin span:after {
   content: "";
@@ -299,8 +297,7 @@
   display: flex;
   gap: 0;
   border: 1px solid var(--eng-rule);
-  background: rgba(18, 21, 19, 0.7);
-  backdrop-filter: blur(8px);
+  background: rgba(18, 21, 19, 0.88);
 }
 .eng-tab {
   appearance: none;
@@ -356,10 +353,9 @@
 .eng-caption {
   max-width: 430px;
   padding: 1.4rem 1.5rem 1.5rem;
-  background: rgba(18, 21, 19, 0.74);
+  background: rgba(18, 21, 19, 0.9);
   border: 1px solid var(--eng-rule);
   border-left: 2px solid var(--eng-gold);
-  backdrop-filter: blur(10px);
 }
 .eng-step {
   display: flex;

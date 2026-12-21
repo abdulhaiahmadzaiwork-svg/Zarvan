@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 export interface ProcessStage {
   name: string;
@@ -47,6 +48,8 @@ export class ProcessScene {
   private stages: ProcessStage[] = [];
   private onStage: ((index: number) => void) | undefined;
   private current = 0;
+  private pending = 0;
+  private interacting = false;
 
   constructor(
     private container: HTMLElement,
@@ -73,7 +76,11 @@ export class ProcessScene {
     this.controls.minDistance = 6;
     this.controls.maxDistance = 120;
     this.controls.maxPolarAngle = Math.PI * 0.47;
+    this.controls.addEventListener("end", () => {
+      this.interacting = false;
+    });
     this.controls.addEventListener("start", () => {
+      this.interacting = true;
       this.guided = false;
       this.touring = false;
       this.options.onFree?.();
@@ -95,9 +102,11 @@ export class ProcessScene {
   ) {
     this.stages = stages;
     this.onStage = onStage;
-    const gltf = await new GLTFLoader().loadAsync(url, (event) => {
-      if (event.total) onProgress?.(event.loaded / event.total);
-    });
+    const gltf = await new GLTFLoader()
+      .setMeshoptDecoder(MeshoptDecoder)
+      .loadAsync(url, (event) => {
+        if (event.total) onProgress?.(event.loaded / event.total);
+      });
     if (this.disposed) return;
     const root = gltf.scene;
     root.updateMatrixWorld(true);
@@ -149,6 +158,7 @@ export class ProcessScene {
       for (const key of Object.keys(geometry.attributes))
         if (key !== "position" && key !== "normal")
           geometry.deleteAttribute(key);
+      toFloat(geometry);
       if (!geometry.index) {
         const count = geometry.attributes["position"]!.count;
         geometry.setIndex([...Array(count).keys()]);
@@ -288,7 +298,12 @@ export class ProcessScene {
       this.raf = 0;
       if (this.disposed || !this.visible || document.hidden) return;
       this.clock.update();
-      this.renderFrame(this.clock.getDelta());
+      this.pending += this.clock.getDelta();
+      // Machinery alone draws about 30 times a second; dragging the view draws every frame.
+      if (this.interacting || this.pending >= 1 / 31) {
+        this.renderFrame(this.pending);
+        this.pending = 0;
+      }
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -347,4 +362,26 @@ export class ProcessScene {
   private onVisibility = () => {
     if (!document.hidden && this.visible) this.start();
   };
+}
+
+/** Compressed models store positions and normals as small integers; transforms need floats. */
+function toFloat(geometry: THREE.BufferGeometry) {
+  for (const key of ["position", "normal"]) {
+    const attribute = geometry.getAttribute(key) as
+      THREE.BufferAttribute | THREE.InterleavedBufferAttribute | undefined;
+    if (
+      !attribute ||
+      (attribute.array instanceof Float32Array &&
+        !(attribute as THREE.InterleavedBufferAttribute)
+          .isInterleavedBufferAttribute)
+    )
+      continue;
+    const array = new Float32Array(attribute.count * 3);
+    for (let i = 0; i < attribute.count; i++) {
+      array[i * 3] = attribute.getX(i);
+      array[i * 3 + 1] = attribute.getY(i);
+      array[i * 3 + 2] = attribute.getZ(i);
+    }
+    geometry.setAttribute(key, new THREE.BufferAttribute(array, 3));
+  }
 }
