@@ -1,10 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { PageHero } from "../../components/Shell";
+import { ConceptIllustration } from "../../components/ConceptIllustration";
 import { company, meta, sectors } from "../../lib/site";
 const EngineeringExplorer = lazy(
   () => import("../../components/engineering/EngineeringExplorer"),
 );
+const OPEN_PIT = {
+  src: "/visuals/open-pit/open-pit.svg",
+  still: "/visuals/open-pit/open-pit-static.svg",
+  alt: "Terraced copper mine with drilling, excavation, haulage, crushing and stockpiling",
+  width: 1600,
+  height: 680,
+};
 const sector = sectors.find((item) => item.slug === "mining-minerals")!;
 export const Route = createFileRoute("/sectors/mining-minerals")({
   head: () => ({
@@ -16,6 +24,7 @@ function MiningMinerals() {
   return (
     <>
       <PageHero eyebrow={sector.name} title={sector.intro} text={sector.text} />
+      <ConceptIllustration visual={OPEN_PIT} />
       <Suspense
         fallback={
           <div
