@@ -684,9 +684,9 @@
     "semantic_hash": "87928ebac66ad93e639ed4b35862af24"
   },
   "src/routes/services/index.tsx": {
-    "mtime": 1797702911.4168165,
-    "seen": 1797703031.2831573,
-    "ast_hash": "0d362594a65096e6a3b3c2d0fbf864cf",
+    "mtime": 1797829901.7220871,
+    "seen": 1797830139.262524,
+    "ast_hash": "8cecccd91c4445de89a3d17ed7022c4d",
     "semantic_hash": ""
   },
   "src/server.ts": {
@@ -969,6 +969,36 @@
     "mtime": 1797757776.759763,
     "seen": 1797757795.9699605,
     "ast_hash": "d0f1808ea622b5c72a9cb82ffbf0b673",
+    "semantic_hash": ""
+  },
+  "src/components/investment/InvestmentWorkflow.tsx": {
+    "mtime": 1797830099.108048,
+    "seen": 1797830139.2623417,
+    "ast_hash": "65fa4bad96ecc6169d055cd6d4c7cdbf",
+    "semantic_hash": ""
+  },
+  "src/components/investment/investment.css": {
+    "mtime": 1797830099.679069,
+    "seen": 1797830139.2623444,
+    "ast_hash": "d438e6cd12065dd6193eed32d5fb8468",
+    "semantic_hash": ""
+  },
+  "src/components/investment/investmentScene.d.ts": {
+    "mtime": 1797829774.685276,
+    "seen": 1797830139.262347,
+    "ast_hash": "154a309be781178eddb1aa7d1e0278e7",
+    "semantic_hash": ""
+  },
+  "src/components/investment/investmentScene.js": {
+    "mtime": 1797829774.6852162,
+    "seen": 1797830139.2623491,
+    "ast_hash": "c515adbe86146412b3de45a042ea3662",
+    "semantic_hash": ""
+  },
+  "src/test/investment-workflow.test.tsx": {
+    "mtime": 1797830122.6630702,
+    "seen": 1797830139.262552,
+    "ast_hash": "e15b2d9b1d3ebe151690e6be1b5a3c78",
     "semantic_hash": ""
   }
 }

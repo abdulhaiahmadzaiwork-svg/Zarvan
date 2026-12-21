@@ -1,12 +1,10 @@
 {
-  "1": "Worker CMS, Auth and SEO",
   "2": "Sidebar and Sheet UI",
   "3": "Menus, Cards and Tables UI",
   "4": "Publishing Studio and Articles",
   "6": "Linting and Test Setup",
   "7": "Platform and Project Docs",
   "9": "Data Intelligence Hero",
-  "10": "React Overlay Primitives",
   "11": "Dialogs, Buttons and Calendar",
   "12": "TypeScript Compiler Config",
   "13": "Server Entry and Error Capture",
@@ -15,7 +13,6 @@
   "16": "shadcn Component Config",
   "17": "Command Palette UI",
   "18": "Form and Label UI",
-  "19": "Alerts, Badges and Toggles",
   "23": "Vite Build Toolchain",
   "24": "Chart UI",
   "25": "npm Scripts",
@@ -24,6 +21,5 @@
   "29": "Lovable Error Reporting",
   "30": "Toast Notifications",
   "31": "Dependency Overrides",
-  "34": "Collapsible UI",
   "48": "Graphify Tooling Note"
 }
