@@ -4,6 +4,19 @@ import { homeServices } from "../../components/home/home-content";
 import { HomeServiceDetail } from "../../components/home/HomeServiceDetail";
 import { PageHero } from "../../components/Shell";
 
+// Service illustrations shown under the page heading, at full content width.
+const SERVICE_VISUALS: Record<string, { src: string; still: string; alt: string; width: number; height: number }> = {
+  "exploration-engineering": {
+    src: "/visuals/zarvan-engineering/engineering.svg",
+    // Same drawing without the reveal, for visitors who ask for reduced motion. Chosen by the
+    // browser, because an SVG shown as an image does not reliably see that preference itself.
+    still: "/visuals/zarvan-engineering/engineering-static.svg",
+    alt: "Field surveys, design review, pump assembly and industrial site supervision",
+    width: 1920,
+    height: 820,
+  },
+};
+
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
     const s = services.find((x) => x.slug === params.slug) ?? homeServices.find((x) => x.slug === params.slug);
@@ -25,10 +38,27 @@ function ServicePage() {
   if (homeServices.some(item => item.slug === s.slug)) return <HomeServiceDetail service={s} />;
   const idx = services.findIndex((x) => x.slug === s.slug);
   const d = serviceDetails[s.slug];
+  const visual = SERVICE_VISUALS[s.slug];
   const next = services[(idx + 1) % services.length] ?? services[0]!;
   return (
     <>
       <PageHero eyebrow={`Service ${s.n}`} title={s.title} text={s.summary} />
+      {visual && (
+        <figure className="mx-auto max-w-7xl pt-10 sm:px-6 sm:pt-12">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet={visual.still} />
+            <img
+              src={visual.src}
+              width={visual.width}
+              height={visual.height}
+              alt={visual.alt}
+              decoding="async"
+              className="block h-auto w-full sm:rounded-md"
+            />
+          </picture>
+          <figcaption className="mt-3 px-6 text-xs text-muted-foreground sm:px-0">Conceptual illustration. It does not show a specific site or design.</figcaption>
+        </figure>
+      )}
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-3xl">What's included</h2>
