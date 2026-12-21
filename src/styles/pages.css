@@ -271,6 +271,108 @@
   transform: translateX(6px);
 }
 
+/* Contract report cover: the register's specimen colour with faint drill-core banding. */
+.ins-specimen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.4rem 1.5rem;
+  color: var(--zarvan-ivory, #f6f3ec);
+  background:
+    repeating-linear-gradient(
+      172deg,
+      rgb(0 0 0 / 0) 0 22px,
+      rgb(0 0 0 / 0.07) 22px 23px,
+      rgb(255 255 255 / 0) 23px 41px,
+      rgb(255 255 255 / 0.06) 41px 42px
+    ),
+    linear-gradient(160deg, color-mix(in srgb, var(--mineral) 88%, white), var(--mineral) 55%, color-mix(in srgb, var(--mineral) 78%, black));
+  transition: background-position 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ins-specimen.is-light {
+  color: var(--zarvan-charcoal);
+}
+.ins-card:hover .ins-specimen {
+  background-position: 0 -14px, 0 0;
+}
+.ins-specimen-family {
+  font-family: var(--zarvan-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.ins-specimen-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1.05;
+}
+.ins-specimen-meta {
+  font-family: var(--zarvan-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+/* Article key-terms panel and links. */
+.art-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--zarvan-gold);
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+.art-link:hover {
+  color: var(--zarvan-gold);
+}
+.art-terms {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border, #d9d4c7);
+  border-left: 6px solid var(--mineral);
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem;
+}
+.art-terms-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.art-terms-chip {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mineral);
+  box-shadow: inset 0 -6px 10px rgb(0 0 0 / 0.25);
+}
+.art-terms dl {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.9rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.art-terms dt {
+  font-family: var(--zarvan-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #6b6f69);
+}
+.art-terms dd {
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.art-terms-more {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--zarvan-gold);
+  padding-bottom: 0.2rem;
+}
+
 /* Contact. */
 .ct-panel {
   background: var(--zarvan-charcoal);

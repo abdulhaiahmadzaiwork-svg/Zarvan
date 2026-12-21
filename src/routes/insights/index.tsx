@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useArticles, type ArticleDoc } from "../../lib/articles";
 import { PageHero } from "../../components/Shell";
 import { company, meta } from "../../lib/site";
+import type { CSSProperties } from "react";
+import { MINERALS, findContract, money, placeOf, type MineralKey } from "../../lib/contracts";
 
 export const Route = createFileRoute("/insights/")({
   head: () => ({
@@ -23,6 +25,24 @@ function Cover({
   className: string;
 }) {
   const [failed, setFailed] = useState(false);
+  const contract = findContract(article.slug);
+  if (contract && !article.image) {
+    // Contract reports take the register's specimen colour, so a report and its register entry read as one item.
+    const m = MINERALS[contract.mineral as MineralKey] ?? MINERALS.svc;
+    return (
+      <div
+        className={`ins-specimen ${m.light ? "is-light" : ""} ${className}`}
+        style={{ "--mineral": m.hex } as CSSProperties}
+        aria-hidden="true"
+      >
+        <span className="ins-specimen-family">{m.family}</span>
+        <span className="ins-specimen-name">{m.name}</span>
+        <span className="ins-specimen-meta">
+          {[placeOf(contract), contract.value_usd || contract.value_original.startsWith("AFN") ? money(contract) : ""].filter(Boolean).join(" · ")}
+        </span>
+      </div>
+    );
+  }
   if (!article.image || failed)
     return (
       <div className={`ins-cover-fallback ${className}`} aria-hidden="true">
