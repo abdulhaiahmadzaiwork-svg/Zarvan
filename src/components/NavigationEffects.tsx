@@ -10,6 +10,7 @@ export function NavigationEffects(){
    if(location.hash){if(!jump()){observer=new MutationObserver(()=>{if(jump())observer?.disconnect();});observer.observe(document.getElementById('main-content')!,{childList:true,subtree:true});}}
    else window.scrollTo({top:0,left:0,behavior:'instant'});
   });return()=>{cancelAnimationFrame(frame);observer?.disconnect();};
- },[location.pathname,location.hash,location.searchStr]);
+ // A change of query string alone (register filters, pages, an open contract) keeps the reader where they are.
+ },[location.pathname,location.hash]);
  return null;
 }

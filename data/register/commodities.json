@@ -1,0 +1,152 @@
+{
+ "groups": [
+  {
+   "id": "metallic",
+   "name": "Metallic minerals"
+  },
+  {
+   "id": "non-metallic",
+   "name": "Non-metallic minerals"
+  },
+  {
+   "id": "stones",
+   "name": "Precious and semi-precious stones"
+  },
+  {
+   "id": "coal",
+   "name": "Coal"
+  },
+  {
+   "id": "petroleum",
+   "name": "Petroleum"
+  }
+ ],
+ "commodities": [
+  {
+   "id": "gold",
+   "name": "Gold",
+   "group": "metallic",
+   "colour": "#B8902A"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "group": "metallic",
+   "colour": "#2F7D6B"
+  },
+  {
+   "id": "iron-ore",
+   "name": "Iron ore",
+   "group": "metallic",
+   "colour": "#8E3B2E"
+  },
+  {
+   "id": "lead-zinc",
+   "name": "Lead-zinc",
+   "group": "metallic",
+   "colour": "#5B6672"
+  },
+  {
+   "id": "chromite",
+   "name": "Chromite",
+   "group": "metallic",
+   "colour": "#3E4A3F"
+  },
+  {
+   "id": "polymetallic",
+   "name": "Polymetallic",
+   "group": "metallic",
+   "colour": "#6A5A7C"
+  },
+  {
+   "id": "lithium",
+   "name": "Lithium",
+   "group": "metallic",
+   "colour": "#8C7FA8"
+  },
+  {
+   "id": "antimony",
+   "name": "Antimony",
+   "group": "metallic",
+   "colour": "#7D8288"
+  },
+  {
+   "id": "talc",
+   "name": "Talc",
+   "group": "non-metallic",
+   "colour": "#8FA992"
+  },
+  {
+   "id": "barite",
+   "name": "Barite",
+   "group": "non-metallic",
+   "colour": "#B9A288"
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "group": "non-metallic",
+   "colour": "#A9A397"
+  },
+  {
+   "id": "limestone",
+   "name": "Limestone",
+   "group": "non-metallic",
+   "colour": "#A89E80"
+  },
+  {
+   "id": "gypsum",
+   "name": "Gypsum",
+   "group": "non-metallic",
+   "colour": "#C4B79C"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "group": "non-metallic",
+   "colour": "#C29A8E"
+  },
+  {
+   "id": "lapis-lazuli",
+   "name": "Lapis lazuli",
+   "group": "stones",
+   "colour": "#24418F"
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "group": "stones",
+   "colour": "#2E8B57"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "group": "stones",
+   "colour": "#9B2335"
+  },
+  {
+   "id": "tourmaline",
+   "name": "Tourmaline",
+   "group": "stones",
+   "colour": "#4F7A6A"
+  },
+  {
+   "id": "coal",
+   "name": "Coal",
+   "group": "coal",
+   "colour": "#2A2C30"
+  },
+  {
+   "id": "crude-oil",
+   "name": "Crude oil",
+   "group": "petroleum",
+   "colour": "#4A3426"
+  },
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "group": "petroleum",
+   "colour": "#4F7896"
+  }
+ ]
+}

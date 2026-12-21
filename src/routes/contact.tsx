@@ -4,6 +4,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "../components/Shell";
 import { company, contact, meta, services } from "../lib/site";
 export const Route = createFileRoute("/contact")({
+  // ?about= prefills the message, e.g. a contract reference from the contract register.
+  validateSearch: (raw: Record<string, unknown>): { about?: string } => (typeof raw["about"] === "string" && raw["about"] ? { about: raw["about"].slice(0, 300) } : {}),
   head: () => ({
     meta: meta(
       `Contact — ${company.name}`,
@@ -67,6 +69,7 @@ function Locator() {
   );
 }
 function Contact() {
+  const { about } = Route.useSearch();
   return (
     <>
       <PageHero
@@ -148,7 +151,7 @@ function Contact() {
             </label>
             <label className="grid gap-1 text-sm text-muted-foreground">
               {t("ui_c876b83e2117")}
-              <textarea rows={5} className={`${field} resize-y`} />
+              <textarea rows={5} className={`${field} resize-y`} defaultValue={about} />
             </label>
           </fieldset>
           <div className="grid gap-4 border-t border-border pt-6">

@@ -9,7 +9,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  let response=await env.ASSETS.fetch(request);
  // Sites can serve the asset binding without applying Wrangler's SPA fallback.
  // Resolve application routes explicitly; missing files and API routes stay 404.
- const appRoute=/^\/(?:admin|about|sectors(?:\/(?:oil-gas|mining-minerals))?|services(?:\/[a-z0-9-]+)?|projects|contracts(?:\/[a-z0-9-]+)?|insights(?:\/[a-z0-9-]+)?|contact)\/?$/.test(url.pathname);
+ const appRoute=/^\/(?:admin|about|sectors(?:\/(?:oil-gas|mining-minerals))?|services(?:\/[a-z0-9-]+)?|projects|contracts(?:\/[a-z0-9-]+)?|industry-intelligence(?:\/mining-petroleum-contracts)?|insights(?:\/[a-z0-9-]+)?|contact)\/?$/.test(url.pathname);
  if(response.status===404&&appRoute)response=await env.ASSETS.fetch(new Request(new URL('/',url),request));
  const headers=new Headers(response.headers);
  headers.set('X-Content-Type-Options','nosniff');headers.set('Referrer-Policy','strict-origin-when-cross-origin');headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');

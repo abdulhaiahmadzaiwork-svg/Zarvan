@@ -102,9 +102,9 @@
     "semantic_hash": "4ae7dd5c19fe559b3fbdb1bcfcaddadb"
   },
   "src/components/Breadcrumbs.tsx": {
-    "mtime": 1797875850.7344856,
-    "seen": 1797875888.9867024,
-    "ast_hash": "9d250f73914ed7fbc0b243bd9669c632",
+    "mtime": 1797880646.9312458,
+    "seen": 1797881544.6224585,
+    "ast_hash": "eb7d0a31954ecd14b18e2359fc2ee9ae",
     "semantic_hash": ""
   },
   "src/components/ClientSeo.tsx": {
@@ -132,10 +132,10 @@
     "semantic_hash": "dfdd0fbe8e7b4382607b2e11f0465aeb"
   },
   "src/components/NavigationEffects.tsx": {
-    "mtime": 1797874888.016987,
-    "seen": 1797875888.9867103,
-    "ast_hash": "47b5a6db1092de26bf417e15fe336086",
-    "semantic_hash": "47b5a6db1092de26bf417e15fe336086"
+    "mtime": 1797881242.348748,
+    "seen": 1797881544.622472,
+    "ast_hash": "622bde7d7646737131fc790ba2b4b9a7",
+    "semantic_hash": ""
   },
   "src/components/SectorExplorer.tsx": {
     "mtime": 1797874888.016987,
@@ -144,9 +144,9 @@
     "semantic_hash": "791c6b5302977d10e3a37924bbf82136"
   },
   "src/components/Shell.tsx": {
-    "mtime": 1797875713.3342803,
-    "seen": 1797875888.9867153,
-    "ast_hash": "43e08821c5ee435f24341f47c6f7186c",
+    "mtime": 1797880672.8390257,
+    "seen": 1797881544.6224806,
+    "ast_hash": "41a3a4815519af3cadac9a68cd3196de",
     "semantic_hash": ""
   },
   "src/components/hero/EarthSection.tsx": {
@@ -636,9 +636,9 @@
     "semantic_hash": "690200025ef123fb3ef2f16a008a69f2"
   },
   "src/routes/contact.tsx": {
-    "mtime": 1797874913.7872186,
-    "seen": 1797875888.98684,
-    "ast_hash": "113ff03c05bfe53c4729e59af44eb6b2",
+    "mtime": 1797880809.4629664,
+    "seen": 1797881544.6227088,
+    "ast_hash": "66fe4ec38e7760ef4bacca9a66d36930",
     "semantic_hash": ""
   },
   "src/routes/index.tsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": "07574279ee057f27c89f5cedf2640d75"
   },
   "src/styles.css": {
-    "mtime": 1797875713.3316379,
-    "seen": 1797875888.9868565,
-    "ast_hash": "7500066be0fa1b77db7999f6f93e5aad",
+    "mtime": 1797880779.6508884,
+    "seen": 1797881544.622742,
+    "ast_hash": "7a086a619d64ad71ec10cdcc739d9e60",
     "semantic_hash": ""
   },
   "src/styles/audit.css": {
@@ -804,15 +804,15 @@
     "semantic_hash": "3de8a6eb85f058f785d56e5089fc3e05"
   },
   "worker/index.ts": {
-    "mtime": 1797875713.3359435,
-    "seen": 1797875888.9868863,
-    "ast_hash": "1ea4261a4e291541bbddc0cb80fcf150",
+    "mtime": 1797880646.9314327,
+    "seen": 1797881544.6228356,
+    "ast_hash": "78454bd041b76a73dc2351c659809ca2",
     "semantic_hash": ""
   },
   "worker/seo.ts": {
-    "mtime": 1797875716.8591964,
-    "seen": 1797875888.9868872,
-    "ast_hash": "b257d3eb0101ace1d8638314cb8c63d4",
+    "mtime": 1797880658.4546225,
+    "seen": 1797881544.6228385,
+    "ast_hash": "f57b24e1391b95d716c5ab7260f1524b",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -1037,70 +1037,154 @@
     "ast_hash": "5a2d903a18d872ab0bc888e465dbadf9",
     "semantic_hash": ""
   },
-  "data/contracts.json": {
-    "mtime": 1797875599.5702372,
-    "seen": 1797875888.986679,
-    "ast_hash": "0f7ad8b07839e700a249fa6b2a3d0227",
-    "semantic_hash": ""
-  },
-  "src/components/contracts/CoreTray.tsx": {
-    "mtime": 1797875678.3767982,
-    "seen": 1797875888.986718,
-    "ast_hash": "ae744757d159355ceb40579e6f1b4d50",
-    "semantic_hash": ""
-  },
-  "src/components/contracts/MineralGlyph.tsx": {
-    "mtime": 1797875678.3745513,
-    "seen": 1797875888.9867191,
-    "ast_hash": "ce115fae30c8d493fc264dbd32d453d2",
-    "semantic_hash": ""
-  },
-  "src/components/contracts/ProvinceMap.tsx": {
-    "mtime": 1797875850.7377174,
-    "seen": 1797875888.9867206,
-    "ast_hash": "6618862b60438cd84045a5ed10dbdb67",
-    "semantic_hash": ""
-  },
-  "src/components/contracts/afghanistan-provinces.json": {
-    "mtime": 1797875599.5709236,
-    "seen": 1797875888.9867218,
-    "ast_hash": "949479c7b8418dd8a6fbcd807c29e4fa",
-    "semantic_hash": ""
-  },
-  "src/lib/contracts.ts": {
-    "mtime": 1797875837.961683,
-    "seen": 1797875888.9868274,
-    "ast_hash": "da40d9d97d3d4a9b47ae2384e192bec2",
-    "semantic_hash": ""
-  },
   "src/routes/contracts/$slug.tsx": {
-    "mtime": 1797875850.735193,
-    "seen": 1797875888.9868412,
-    "ast_hash": "af136a4bed1db7f89e45f1196ef19e87",
+    "mtime": 1797880646.888019,
+    "seen": 1797881544.622711,
+    "ast_hash": "72ba22cde2be15da1637db68ec977bc3",
     "semantic_hash": ""
   },
   "src/routes/contracts/index.tsx": {
-    "mtime": 1797875837.9627955,
-    "seen": 1797875888.9868422,
-    "ast_hash": "d5e4ecad877417335b99b45478fcfe0e",
+    "mtime": 1797880646.8856978,
+    "seen": 1797881544.6227129,
+    "ast_hash": "3963a6d4253531485af425654a430326",
     "semantic_hash": ""
   },
-  "src/styles/contracts.css": {
-    "mtime": 1797875850.7379835,
-    "seen": 1797875888.9868588,
-    "ast_hash": "28a021057711e58dbeeee15a301a1783",
+  "data/register/commodities.json": {
+    "mtime": 1797880117.559916,
+    "seen": 1797881544.622421,
+    "ast_hash": "9a0016d494c6019ca30b9897ce1093c6",
     "semantic_hash": ""
   },
-  "src/test/contracts.test.ts": {
-    "mtime": 1797875800.2474864,
-    "seen": 1797875888.9868658,
-    "ast_hash": "2c88b39b33bc4f097019151b23ea69c9",
+  "data/register/companies.json": {
+    "mtime": 1797880117.5623164,
+    "seen": 1797881544.6224234,
+    "ast_hash": "7945cc564e09edbacf460772d71f9d4f",
     "semantic_hash": ""
   },
-  "src/components/contracts/GEOMETRY_SOURCE.md": {
-    "mtime": 1797875616.5493553,
-    "seen": 1797875888.9868941,
-    "ast_hash": "04cb02bae56bc6deb812a5944455fd16",
+  "data/register/contracts.json": {
+    "mtime": 1797880236.5113556,
+    "seen": 1797881544.622425,
+    "ast_hash": "7b6961853f46cfaa0ca9b8620b465107",
+    "semantic_hash": ""
+  },
+  "data/register/provinces-geometry.json": {
+    "mtime": 1797875599.5709236,
+    "seen": 1797881544.6224265,
+    "ast_hash": "949479c7b8418dd8a6fbcd807c29e4fa",
+    "semantic_hash": ""
+  },
+  "data/register/sample/companies.json": {
+    "mtime": 1797880236.5270376,
+    "seen": 1797881544.6224287,
+    "ast_hash": "bc19b418c5563d8a6d5692e0a7b61236",
+    "semantic_hash": ""
+  },
+  "data/register/sample/contracts.json": {
+    "mtime": 1797880236.5256734,
+    "seen": 1797881544.6224313,
+    "ast_hash": "4e5917524bbc6ea9e0e698faaa17d9e5",
+    "semantic_hash": ""
+  },
+  "scripts/register-import.mjs": {
+    "mtime": 1797881000.792757,
+    "seen": 1797881544.62245,
+    "ast_hash": "1d182075042e1e27a2654c92323b61e7",
+    "semantic_hash": ""
+  },
+  "src/components/register/CommodityTable.tsx": {
+    "mtime": 1797880334.7776792,
+    "seen": 1797881544.6225607,
+    "ast_hash": "887b4548bede3b6a9596b6ae2d4c0e3a",
+    "semantic_hash": ""
+  },
+  "src/components/register/ContractPanel.tsx": {
+    "mtime": 1797881497.1178968,
+    "seen": 1797881544.6225626,
+    "ast_hash": "fe499ad003a308d734bdd436112eeeba",
+    "semantic_hash": ""
+  },
+  "src/components/register/Matrix.tsx": {
+    "mtime": 1797880356.3991368,
+    "seen": 1797881544.6225643,
+    "ast_hash": "b90d515373c0202cf1457e17fb6744f8",
+    "semantic_hash": ""
+  },
+  "src/components/register/PetroleumTable.tsx": {
+    "mtime": 1797880553.9296923,
+    "seen": 1797881544.6225662,
+    "ast_hash": "840b32519b3cfa4b89a1f5c1bbb4c317",
+    "semantic_hash": ""
+  },
+  "src/components/register/RegisterMap.tsx": {
+    "mtime": 1797881489.5767086,
+    "seen": 1797881544.622568,
+    "ast_hash": "f544cd113a381a6c3c8ac6991bcf67de",
+    "semantic_hash": ""
+  },
+  "src/components/register/RegisterTable.tsx": {
+    "mtime": 1797880380.363387,
+    "seen": 1797881544.6225698,
+    "ast_hash": "14e58098a3c950ed7a4285b5f88abcbd",
+    "semantic_hash": ""
+  },
+  "src/components/register/exports.ts": {
+    "mtime": 1797880809.4624832,
+    "seen": 1797881544.6225717,
+    "ast_hash": "877e1c7b7ee9012c9f663eb92af1cdd7",
+    "semantic_hash": ""
+  },
+  "src/lib/register.ts": {
+    "mtime": 1797881031.5811532,
+    "seen": 1797881544.6226878,
+    "ast_hash": "b83bbf286953174eaf88e32b2751a980",
+    "semantic_hash": ""
+  },
+  "src/lib/xlsx.ts": {
+    "mtime": 1797880856.7467167,
+    "seen": 1797881544.6226938,
+    "ast_hash": "05e8c1b7ad6b0667cc16e99f0b9f0718",
+    "semantic_hash": ""
+  },
+  "src/register-env.d.ts": {
+    "mtime": 1797881031.5777206,
+    "seen": 1797881544.6226985,
+    "ast_hash": "b7a9c85cf6954a4554ce46cd0b1d4bea",
+    "semantic_hash": ""
+  },
+  "src/routes/industry-intelligence/index.tsx": {
+    "mtime": 1797880646.8847897,
+    "seen": 1797881544.6227171,
+    "ast_hash": "c8b90d716b5bf6bae4289407f0dca6e3",
+    "semantic_hash": ""
+  },
+  "src/routes/industry-intelligence/mining-petroleum-contracts.tsx": {
+    "mtime": 1797881489.577245,
+    "seen": 1797881544.622719,
+    "ast_hash": "5c73101ebdeaf769f32c54d5c9efd5c6",
+    "semantic_hash": ""
+  },
+  "src/styles/register.css": {
+    "mtime": 1797881489.577641,
+    "seen": 1797881544.6227484,
+    "ast_hash": "8830605f71a34843acf73e4520cc8f5a",
+    "semantic_hash": ""
+  },
+  "src/test/register.test.ts": {
+    "mtime": 1797880889.1577122,
+    "seen": 1797881544.622778,
+    "ast_hash": "dbfeedd3649767af0aa71afe54bd0ed0",
+    "semantic_hash": ""
+  },
+  "data/register/GEOMETRY_SOURCE.md": {
+    "mtime": 1797880124.0896666,
+    "seen": 1797881544.6228485,
+    "ast_hash": "48cfd77e63ac005112e4f6b355e50ad3",
+    "semantic_hash": ""
+  },
+  "data/register/README.md": {
+    "mtime": 1797881012.2617195,
+    "seen": 1797881544.6228511,
+    "ast_hash": "660db897758475eb7fabaf90844ee5d9",
     "semantic_hash": ""
   }
 }

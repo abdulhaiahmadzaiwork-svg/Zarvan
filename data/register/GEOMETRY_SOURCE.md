@@ -1,6 +1,6 @@
 # Province geometry
 
-`afghanistan-provinces.json` holds projected SVG paths for Afghanistan's 34 provinces
+`provinces-geometry.json` holds projected SVG paths for Afghanistan's 34 provinces
 (viewBox 1000 x 780, conic conformal projection centred on 67.5°E).
 
 Boundary data: geoBoundaries gbOpen, Afghanistan ADM1 (boundary ID AFG-ADM1-12653393,
