@@ -1,0 +1,253 @@
+/* Typography in motion (src/components/TypeMotion.tsx). Static by default; animated only when the
+   script has marked the page ready (html.tm-ready), which it does not do for reduced motion. */
+
+/* Masked word reveal for page titles. */
+.tm-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.tm-word-in {
+  display: inline-block;
+}
+.tm-key {
+  color: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tm-word-in {
+    animation: tm-word-rise 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  }
+}
+@keyframes tm-word-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Section headings rise from behind a mask as they enter the screen. */
+.tm-ready .tm-rise {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.4em);
+  transition:
+    clip-path 1s cubic-bezier(0.2, 0.75, 0.15, 1),
+    transform 1s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+.tm-ready .tm-rise.tm-in {
+  clip-path: inset(0 0 -0.2em 0);
+  transform: none;
+}
+
+/* Gold underline that draws from left to right on hover, for links in running text and the footer. */
+#main-content p a:not([class]),
+.tm-link {
+  background-image: linear-gradient(var(--primary), var(--primary));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition:
+    background-size 0.45s cubic-bezier(0.2, 0.75, 0.15, 1),
+    color 0.3s;
+  padding-bottom: 2px;
+}
+#main-content p a:not([class]):hover,
+#main-content p a:not([class]):focus-visible,
+.tm-link:hover,
+.tm-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Self-drawing line diagrams. */
+.tm-draw path,
+.tm-draw line,
+.tm-draw circle,
+.tm-draw rect,
+.tm-draw ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.tm-ready .tm-draw path,
+.tm-ready .tm-draw line,
+.tm-ready .tm-draw circle,
+.tm-ready .tm-draw rect,
+.tm-ready .tm-draw ellipse {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.tm-ready .tm-draw.tm-in :is(path, line, circle, rect, ellipse) {
+  stroke-dashoffset: 0;
+}
+.tm-ready .tm-draw.tm-in :nth-child(2) {
+  transition-delay: 0.15s;
+}
+.tm-ready .tm-draw.tm-in :nth-child(3) {
+  transition-delay: 0.3s;
+}
+.tm-ready .tm-draw.tm-in :nth-child(4) {
+  transition-delay: 0.45s;
+}
+.tm-ready .tm-draw.tm-in :nth-child(n + 5) {
+  transition-delay: 0.6s;
+}
+
+/* Project-life timeline on the About page. */
+.tm-timeline {
+  position: relative;
+}
+.tm-timeline::before {
+  content: "";
+  position: absolute;
+  background: var(--primary);
+  transform-origin: 0 0;
+}
+.tm-timeline-stage {
+  position: relative;
+}
+.tm-timeline-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 2px solid var(--primary);
+}
+.tm-ready .tm-timeline::before {
+  transform: scaleX(0);
+  transition: transform 2.2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.tm-ready .tm-timeline .tm-timeline-stage {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.75, 0.15, 1);
+  transition-delay: calc(var(--i) * 0.38s + 0.2s);
+}
+.tm-ready .tm-timeline.tm-in::before {
+  transform: none;
+}
+.tm-ready .tm-timeline.tm-in .tm-timeline-stage {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 900px) {
+  .tm-timeline::before {
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 1px;
+  }
+  .tm-timeline-dot {
+    top: -40px;
+    left: 0;
+  }
+}
+@media (max-width: 899px) {
+  .tm-timeline::before {
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform-origin: 0 0;
+  }
+  .tm-ready .tm-timeline::before {
+    transform: scaleY(0);
+  }
+  .tm-timeline-dot {
+    left: -32px;
+    top: 6px;
+  }
+}
+
+/* Footer band: ticker and wordmark. */
+.tm-footer-band {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  user-select: none;
+}
+.tm-ticker {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.tm-ticker-track {
+  display: flex;
+  width: max-content;
+}
+.tm-ticker-item {
+  font-family: var(--zarvan-heading, "Fraunces", Georgia, serif);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  padding: 0 1.6rem;
+  position: relative;
+}
+.tm-ticker-item:after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--primary);
+  transform: translateY(-50%) rotate(45deg);
+}
+.tm-ticker-item[lang] {
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tm-ready .tm-ticker-track {
+    animation: tm-ticker 70s linear infinite;
+  }
+  .tm-ready .tm-ticker.is-paused .tm-ticker-track,
+  .tm-ticker:hover .tm-ticker-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes tm-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tm-wordmark {
+  position: relative;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0.6rem;
+  font-family: var(--zarvan-heading, "Fraunces", Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 21vw, 19rem);
+  line-height: 0.82;
+  letter-spacing: 0.04em;
+  text-align: center;
+  --fill: 1;
+}
+.tm-wordmark-outline,
+.tm-wordmark-fill {
+  display: block;
+}
+.tm-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.tm-wordmark-fill {
+  position: absolute;
+  inset: 1.5rem 1.5rem 0.6rem;
+  color: var(--primary);
+  opacity: 0.9;
+  clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0 0);
+}
+.tm-ready .tm-wordmark-fill {
+  transition: clip-path 0.25s linear;
+}

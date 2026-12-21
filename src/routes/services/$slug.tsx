@@ -3,6 +3,18 @@ import { services, serviceDetails, meta } from "../../lib/site";
 import { homeServices } from "../../components/home/home-content";
 import { HomeServiceDetail } from "../../components/home/HomeServiceDetail";
 import { PageHero } from "../../components/Shell";
+import { ConceptIllustration, type Illustration } from "../../components/ConceptIllustration";
+
+// Service illustrations shown under the page heading, at full content width.
+const SERVICE_VISUALS: Record<string, Illustration> = {
+  "exploration-engineering": {
+    src: "/visuals/zarvan-engineering/engineering.svg",
+    still: "/visuals/zarvan-engineering/engineering-static.svg",
+    alt: "Field surveys, design review, pump assembly and industrial site supervision",
+    width: 1920,
+    height: 820,
+  },
+};
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -25,10 +37,12 @@ function ServicePage() {
   if (homeServices.some(item => item.slug === s.slug)) return <HomeServiceDetail service={s} />;
   const idx = services.findIndex((x) => x.slug === s.slug);
   const d = serviceDetails[s.slug];
+  const visual = SERVICE_VISUALS[s.slug];
   const next = services[(idx + 1) % services.length] ?? services[0]!;
   return (
     <>
       <PageHero eyebrow={`Service ${s.n}`} title={s.title} text={s.summary} />
+      {visual && <ConceptIllustration visual={visual} />}
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-3xl">What's included</h2>

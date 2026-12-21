@@ -33,6 +33,6 @@ function Strata({selected,palette,lines,onReady}:EarthProps){
   <mesh position={[-.35,1.47,.15]} rotation={[0,.45,0]}><planeGeometry args={[.62,.62]}/><meshBasicMaterial map={logo} transparent alphaTest={.08} toneMapped={false}/></mesh>
  </group>;
 }
-export default function EarthSection(props:EarthProps){return <Canvas dpr={[1,2]} frameloop={props.active?'always':'never'} camera={{position:[5,3.8,7.8],fov:36,near:.1,far:40}} gl={{alpha:true,antialias:true,powerPreference:'low-power'}} fallback={null} style={{width:'100%',height:'100%'}}>
+export default function EarthSection(props:EarthProps){return <Canvas dpr={[1,1.5]} frameloop={props.active?'always':'never'} camera={{position:[5,3.8,7.8],fov:36,near:.1,far:40}} gl={{alpha:true,antialias:true,powerPreference:'low-power'}} fallback={null} style={{width:'100%',height:'100%'}}>
  <ambientLight intensity={1.4}/><directionalLight position={[2,6,5]} intensity={2} color={props.palette.ivory}/><directionalLight position={[-4,3,-4]} intensity={2.2} color={props.palette.gold}/><Strata {...props}/>
  </Canvas>;}

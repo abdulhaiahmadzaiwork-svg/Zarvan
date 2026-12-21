@@ -2,6 +2,7 @@ import {t} from '../i18n';
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "../components/Shell";
 import { about, company, meta } from "../lib/site";
+import { ProjectLifecycle } from "../components/ProjectLifecycle";
 export const Route = createFileRoute("/about")({
     head: () => ({ meta: meta(`About — ${company.name}`, "An independent advisory practice connecting technical, commercial and social insight.") }),
     component: About,
@@ -15,6 +16,7 @@ function About() {
             <p className="mt-4 text-muted-foreground">{p.description}</p>
           </div>))}
       </section>
+      <ProjectLifecycle />
       <section className="border-t border-border">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2">
           <div>

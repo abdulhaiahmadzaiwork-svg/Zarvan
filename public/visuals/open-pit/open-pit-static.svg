@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="680" viewBox="0 0 1600 680" role="img" aria-labelledby="t d">
+<title id="t">Open-pit copper mining</title><desc id="d">A terraced mine with a drill, sump, shovel, loaded haul trucks, elevated ore dump, crusher and stockpile conveyor.</desc>
+<style>
+*{stroke-linejoin:round;stroke-linecap:round}
+.a{fill:none;stroke:#e9a932;stroke-width:3}.k{fill:none;stroke:#29353c;stroke-width:5}.w{fill:none;stroke:#fae3b5;stroke-width:2}
+
+/* One working cycle over about 20 seconds: drilling, loading, haulage, tipping, crushing and stockpiling. */
+.arm,.tipper{animation:reach 7.6s ease-in-out both;transform-origin:105px 441px}.arm{transform-origin:105px -33px}.tipper{transform-origin:390px 441px}
+@keyframes reach{from{transform:rotate(-15deg)}to{transform:rotate(0)}}
+.load{animation:load 5.7s 7s both,s14 .54s 7s 10 linear}
+@keyframes load{from{opacity:0}20%,80%{opacity:1}to{opacity:0}}
+.bit{animation:drill .54s ease-in-out 36}
+.bucket{animation:scoop 5.8s 4.7s both;transform-origin:546px 365px}
+.traveller{animation:haul 12.1s 2.1s both}
+.piston{animation:extend 8.8s 2.1s both;transform-origin:34px -37px}@keyframes extend{from{transform:scaleY(.28)}to{transform:scaleY(1)}}.bed{animation:tip 8.8s 2.1s both;transform-origin:4px -54px}
+.pour{animation:appear .3s 9.3s both}@keyframes appear{from{opacity:0}to{opacity:1}}.ore{animation:appear .3s 9.1s both,s18 .86s 9.1s 12 linear;stroke-dasharray:5 13}
+.belt{animation:feed 1.23s 6.9s 10 linear both;stroke-dasharray:9 13}
+.fall{animation:appear .3s 14.8s both,s12 .49s 14.8s 10 linear;stroke-dasharray:4 8}
+@keyframes drill{50%{transform:translateY(12px)}}
+@keyframes scoop{from{transform:rotate(-32deg)}to{transform:rotate(0)}}
+@keyframes haul{from{transform:translate(-92px,41px)}to{transform:translate(0,0)}}
+@keyframes tip{from{transform:rotate(0deg)}to{transform:rotate(-41deg)}}
+@keyframes s12{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
+@keyframes s14{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+@keyframes s18{from{stroke-dashoffset:72}to{stroke-dashoffset:0}}
+@keyframes feed{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+
+/* Still copy for reduced motion: every sequence shown at its end. */
+*{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+</style>
+<defs>
+<radialGradient id="bg"><stop stop-color="#33515a"/><stop offset="1" stop-color="#10232c"/></radialGradient>
+<linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffce55"/><stop offset="1" stop-color="#be6b0d"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#42535b"/><stop offset=".4" stop-color="#bac1bc"/><stop offset="1" stop-color="#39484f"/></linearGradient>
+<pattern id="rock" width="83" height="58" patternUnits="userSpaceOnUse"><path fill="#252127" opacity=".14" d="M0 56L30 0 19 39 48 10 41 45 26 58Z"/><path fill="#ffdfae" opacity=".14" d="M46 51L66 8 81 0 74 32Z"/></pattern>
+<pattern id="rubble" width="25" height="18" patternUnits="userSpaceOnUse"><rect width="25" height="18" fill="#84452e"/><path d="M0 6L5 0 12 3 10 8 3 11ZM14 13L20 6 25 12 20 18Z" fill="#c67946" stroke="#573c32"/><path d="M13 1l8 1-4 4zM1 16l7-4 2 6z" fill="#e2a568"/></pattern>
+<g id="tyre"><circle r="20" fill="#202830" stroke="#101b20" stroke-width="3"/><circle r="18" fill="none" stroke="#475055" stroke-width="3" stroke-dasharray="2 4"/><circle r="11" fill="url(#yellow)" stroke="#070f11"/><circle r="6" fill="#ae6419" stroke="#ffda82"/></g>
+<g id="cab">
+<path fill="#253138" d="M14-15v-25l84-11 38 11v24z"/>
+<path fill="url(#yellow)" d="M6-44H92V-68H133V-49L146-43V-14H123L107-33H8Z"/>
+<path fill="#213843" d="M97-64h33v17H97zM125-38h20v19h-20z"/>
+<path class="w" d="M112-64v16m13 13h18m-18 6h18m-18 6h18"/>
+<path class="a" d="M89-69h47M94-44h50v-11h-7v11M81-37v31M90-37v31M81-12h9m-9-7h9m-9-7h9"/>
+<use xlink:href="#tyre" x="35" y="-20"/><use xlink:href="#tyre" x="112" y="-20"/>
+</g>
+<g id="tray"><path d="M1-56L8-74 97-74 119-80H137L132-72 105-68 86-42H25Z" fill="url(#yellow)" stroke="#623c19" stroke-width="2"/><path d="M10-70H99L84-47H27Z" fill="#b56610"/><path class="a" d="M23-69l11 22m5-22 8 22m10-22 4 22m14-22v22M5-74h96l20-6h15"/></g>
+<g id="truck"><use xlink:href="#cab"/><path fill="url(#rubble)" d="M8-73l16-10 14 2 20-13 18 5 25 17z"/><use xlink:href="#tray"/></g>
+<g id="tracks"><rect width="121" height="28" rx="14" fill="#17242a" stroke="#46535a" stroke-width="3"/><rect x="7" y="6" width="107" height="16" rx="8" fill="#657079"/><path d="M16 14H105" stroke="#303b40" stroke-width="12" stroke-dasharray="1 14"/></g>
+</defs>
+<rect width="1600" height="680" fill="url(#bg)"/>
+<path fill="#455259" d="M25 219V134L107 61 143 96 289 23 399 76 471 46 616 120 839 95Z"/>
+<path fill="#88928b" d="M25 134L107 61 69 132 143 96 289 23 239 91 318 58 399 76 471 46 439 101Z"/>
+<path fill="#d79c68" d="M25 191Q275 47 650 58Q982 53 1163 160L1578 359V557L1510 638H136L25 564Z"/>
+<path fill="#9d593c" d="M25 213Q263 70 682 78Q997 81 1114 175L1050 332 196 511 25 412Z"/>
+<path fill="#deac7c" d="M25 234L245 174 414 159Q766 40 1040 178L1059 340 177 496 25 390Z"/>
+<path fill="#af6748" d="M25 264L330 204Q738 70 1050 191L1008 345 218 505 25 384Z"/>
+<path fill="#d1ad8c" d="M25 315Q281 159 679 158Q958 152 1082 237L990 390 163 524Z"/>
+<path fill="#596169" d="M25 344Q256 183 672 178Q966 174 1076 252L978 394 154 543Z"/>
+<path fill="#bcb19b" d="M46 385Q260 228 662 223Q883 216 1012 286L863 433 139 526Z"/>
+<path fill="#737866" d="M53 397Q257 244 650 242Q865 236 997 304L831 468 116 534Z"/>
+<path fill="#b3a68e" d="M75 450Q250 291 655 290Q820 287 944 326L820 477 128 538Z"/>
+<path fill="#494f56" d="M82 466Q283 301 650 307Q861 304 929 347L806 488 130 546Z"/>
+<path fill="url(#rock)" d="M25 194Q230 67 686 65Q992 63 1110 182L996 382 123 539 25 410Z"/>
+<path fill="#928a80" d="M101 492Q204 361 570 367Q757 362 960 418L931 535 182 584Z"/>
+<path fill="#be875e" d="M668 487L730 385 1055 219 1130 308 1578 361 1510 466 1124 472 805 565Z"/>
+<path fill="#e0b789" d="M818 427L1021 357 1443 312 1578 360 1515 449 1128 446 913 490Z"/>
+<path fill="#a45b39" d="M755 364L883 375 1040 286 1064 235Z"/>
+<path id="road" fill="none" d="M523 536C683 537 922 476 826 435S690 379 844 318S1137 212 1021 144Q940 88 708 88L470 124"/>
+<use xlink:href="#road" stroke="#855338" stroke-width="69"/><use xlink:href="#road" stroke="#f1ca94" stroke-width="62"/><use xlink:href="#road" stroke="#dab184" stroke-width="48"/><use xlink:href="#road" stroke="#cda276" stroke-width="28"/>
+<path d="M25 226Q193 148 350 148L582 91 594 115 380 188 59 252Z" fill="#e5b982"/>
+<!-- Geological section -->
+<path d="M25 359L135 533Q404 567 811 510L1110 431 1505 439 1578 359V549L1510 638H136L25 564Z" fill="#41494c"/>
+<path fill="#807865" d="M25 359L135 533Q404 567 811 510L1110 431 1505 439 1578 359V468L1510 565 1101 551 777 621 135 616 25 511Z"/>
+<path fill="#aa6240" d="M25 359L135 533Q404 567 811 510L1110 431 1505 439 1578 359V410L1508 511 1110 495 732 576 135 592 25 459Z"/>
+<path fill="#dfad76" d="M25 359L135 533Q404 567 811 510L1110 431 1505 439 1578 359V381L1509 469 1110 457 781 536 135 554Z"/>
+<path fill="url(#rubble)" stroke="#e9a060" stroke-width="3" d="M576 636L845 548 1037 452 1110 432 883 577 735 636Z"/>
+<path fill="url(#rock)" d="M25 359L135 533Q404 567 811 510L1110 431 1505 439 1578 359V549L1510 638H136L25 564Z"/>
+<path class="a" d="M25 564L136 638H1510L1578 549"/>
+<!-- Drill -->
+<g transform="translate(144 189)"><use xlink:href="#tracks" transform="scale(.86 .8)"/>
+<path fill="url(#yellow)" d="M0 0V-40H55V-60H78V0Z"/><path fill="#213944" d="M58-56h17v24H58Z"/><path class="k" d="M8-30h24m-24 8h24m-24 8h24M52-60l42-51M90 0v-143h17V0"/>
+<path class="a" d="M90 0v-143h17V0L90-21l17-21-17-21 17-21-17-21 17-21-17-17M0-41v-13h46v13M90-140h17"/>
+<g class="bit"><path class="k" d="M116-120V14"/><rect x="107" y="-94" width="17" height="32" fill="#eaa72c"/></g></g>
+<path stroke="#473c30" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 22" d="M296 172l98-21M290 159l96-21"/>
+<ellipse cx="187" cy="500" rx="69" ry="23" fill="#504e46"/><ellipse cx="187" cy="503" rx="62" ry="16" fill="#439e9d"/>
+<path class="k" d="M178 500v-31H116Q79 452 124 418Q285 302 523 296Q650 292 712 324"/><path class="w" d="M132 417Q285 306 524 298Q648 294 708 322"/>
+<!-- Shovel -->
+<ellipse cx="463" cy="508" rx="205" ry="13" fill="#302b28" opacity=".4"/>
+<g transform="translate(285 474)"><use xlink:href="#tracks"/><path d="M20 0v-16H99V0" fill="#303941"/><path fill="url(#yellow)" d="M-9-16V-63H69V-91H104L117-58V-16Z"/>
+<path fill="#233e49" d="M74-86H99L109-60H74Z"/><path class="a" d="M-8-62V-81H59V-62M12-81v19M37-81v19"/>
+<path class="k" d="M2-51h34M2-42h34M2-33h34M91-85v25"/>
+<g class="arm"><path d="M105-33L155-144 216-163 261-105" stroke="#71411a" stroke-width="21" fill="none"/><path d="M105-33L155-144 216-163 261-105" stroke="#eba828" stroke-width="16" fill="none"/>
+<path class="k" d="M104-36L175-140M136-129l14-25 64-20 41 48"/><path class="w" d="M104-36L175-140M217-156l34 49"/>
+<circle cx="216" cy="-163" r="6" fill="#4a5354"/></g></g>
+<g class="tipper"><path class="bucket" d="M532 374L544 357 571 375 558 413 534 405 551 396Z" fill="#545151" stroke="#f1b33e" stroke-width="4"/>
+</g><path class="load" d="M546 402L538 440" stroke="#965327" stroke-width="9" stroke-dasharray="3 11"/><use xlink:href="#truck" transform="translate(469 516)"/>
+<g class="traveller"><use xlink:href="#truck" transform="translate(861 328) rotate(-23) scale(.8)"/></g>
+<!-- Elevated tip and crusher -->
+<path fill="#48555b" d="M1080 172L1421 157V185L1371 216H1080Z"/>
+<path d="M1119 202V386M1171 200V381M1327 188V373M1380 174V358" fill="none" stroke="#424c51" stroke-width="23"/>
+<path d="M1113 202V386M1165 200V381M1321 188V373M1374 174V358" fill="none" stroke="#a8a39b" stroke-width="10"/>
+<path class="a" d="M1092 245V224L1192 262V286L1114 330V308L1192 264M1092 245L1192 286M1328 268V247L1390 217V236L1328 268"/>
+<path fill="#c7b5a0" d="M1013 126L1318 116 1421 157 1370 195H1082Z"/>
+<path class="a" d="M1130 122v-17l188-6 103 41-53 37v18m-50-96v18m51 3v18m52 2v17"/>
+<path fill="#24323a" stroke="#e8d9bf" stroke-width="4" d="M1172 189L1289 180 1349 202 1231 221Z"/>
+<path fill="url(#metal)" stroke="#343f45" stroke-width="3" d="M1172 189L1231 221 1349 202 1297 273H1222Z"/>
+<path d="M1195 218L1226 239 1330 225M1210 247L1232 257 1311 248" fill="none" stroke="#ddd3c1" stroke-width="5"/>
+<g transform="translate(1262 188) scale(-.91 .91)"><use xlink:href="#cab"/><path class="k piston" d="M34-37L53-82"/><path class="w piston" d="M34-37L53-82"/><g class="bed" transform="rotate(-33 4 -54)"><use xlink:href="#tray"/></g></g>
+<g class="pour"><path d="M1256 137L1255 200" stroke="#884831" stroke-width="17"/><path d="M1254 139L1254 198" stroke="#e69f66" stroke-width="9" class="ore"/></g>
+<path d="M1224 274H1294L1309 312V343H1211V312Z" fill="url(#metal)" stroke="#33414a" stroke-width="5"/>
+<path class="k" d="M1221 292h78M1209 313h100M1221 320v19m14-19v19m50-19v19m13-19v19"/>
+<path fill="#303e44" d="M1194 341H1328V353H1194Z"/><path class="a" d="M1194 341V322H1328V341M1210 322v19m98-19v19"/>
+<path fill="#627078" d="M1227 353H1294L1274 381H1250Z"/>
+<path class="k" d="M1199 354v42m111-42v42M1370 336v60l61-86v73L1370 336M1431 309L1476 375V284"/>
+<path d="M1258 389L1516 252" stroke="#38454e" stroke-width="28"/>
+<path d="M1258 378L1516 241" stroke="#111f27" stroke-width="13"/>
+<path class="belt" d="M1258 375L1516 238" stroke="#cc8152" stroke-width="7"/>
+<path d="M1257 398L1515 261M1261 383L1518 246" class="w"/>
+<path class="a" d="M1262 382v-18l255-136v18m-206 111v-19m50-7v-20m48-5v-20m50-8v-19"/>
+<path d="M1517 248L1517 326" stroke="#c88454" class="fall" stroke-width="8"/>
+<path fill="url(#rubble)" d="M1434 384L1515 312 1577 369Q1550 405 1434 384Z"/>
+</svg>

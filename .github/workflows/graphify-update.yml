@@ -1,0 +1,68 @@
+# Refreshes the Graphify knowledge graph (graphify-out/) after code changes on main.
+# Code only: AST extraction is deterministic, needs no API key and sends nothing
+# outside the runner. Documentation changes still need `/graphify --update` in
+# Claude Code, because they use the model for the semantic pass.
+name: Graphify graph update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "worker/**"
+      - "scripts/**"
+      - "data/**"
+      - "package.json"
+      - "tsconfig.json"
+      - "vite.config.ts"
+      - "vitest.config.ts"
+      - ".graphifyignore"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphify-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Skip the bot's own commits so the workflow never loops.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Graphify (pinned)
+        run: pip install "graphifyy==0.9.131"
+
+      - name: Rebuild code graph
+        env:
+          GRAPHIFY_BACKEND: none
+        run: graphify update .
+
+      - name: Commit refreshed graph
+        run: |
+          git add graphify-out/graph.json graphify-out/graph.html graphify-out/GRAPH_REPORT.md \
+                  graphify-out/manifest.json graphify-out/.graphify_labels.json
+          if git diff --cached --quiet; then
+            echo "Graph unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(graphify): refresh knowledge graph [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "Could not push the refreshed graph after 3 attempts." >&2
+          exit 1

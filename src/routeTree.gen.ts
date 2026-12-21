@@ -17,6 +17,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as SectorsIndexRouteImport } from './routes/sectors/index'
+import { Route as SectorsMiningMineralsRouteImport } from './routes/sectors/mining-minerals'
 import { Route as SectorsOilGasRouteImport } from './routes/sectors/oil-gas'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
@@ -61,6 +62,11 @@ const SectorsIndexRoute = SectorsIndexRouteImport.update({
   path: '/sectors/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectorsMiningMineralsRoute = SectorsMiningMineralsRouteImport.update({
+  id: '/sectors/mining-minerals',
+  path: '/sectors/mining-minerals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SectorsOilGasRoute = SectorsOilGasRouteImport.update({
   id: '/sectors/oil-gas',
   path: '/sectors/oil-gas',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights/': typeof InsightsIndexRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights': typeof InsightsIndexRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/sectors/mining-minerals': typeof SectorsMiningMineralsRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/insights/': typeof InsightsIndexRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/insights/$slug'
+    | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
     | '/insights/'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/insights/$slug'
+    | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
     | '/insights'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/insights/$slug'
+    | '/sectors/mining-minerals'
     | '/sectors/oil-gas'
     | '/services/$slug'
     | '/insights/'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
+  SectorsMiningMineralsRoute: typeof SectorsMiningMineralsRoute
   SectorsOilGasRoute: typeof SectorsOilGasRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
@@ -231,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sectors/mining-minerals': {
+      id: '/sectors/mining-minerals'
+      path: '/sectors/mining-minerals'
+      fullPath: '/sectors/mining-minerals'
+      preLoaderRoute: typeof SectorsMiningMineralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sectors/oil-gas': {
       id: '/sectors/oil-gas'
       path: '/sectors/oil-gas'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
+  SectorsMiningMineralsRoute: SectorsMiningMineralsRoute,
   SectorsOilGasRoute: SectorsOilGasRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,

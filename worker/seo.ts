@@ -9,6 +9,7 @@ const pages:Record<string,[string,string]>={
  '/services':['Services','Exploration studies, petroleum contracts, procurement, project supervision and environmental advice.'],
  '/sectors':['Sectors','Mining and petroleum advisory from exploration planning through project delivery.'],
  '/sectors/oil-gas':['Oil & Gas','Petroleum exploration, development planning, production studies and project economics.'],
+ '/sectors/mining-minerals':['Mining & Minerals','Geological, mine planning, processing and economic advice for mineral projects.'],
  '/projects':['Selected work','Illustrative service scopes. Verified project records are pending.'],
  '/insights':['Insights','Draft articles on mining and petroleum project decisions.'],
  '/contact':['Contact Zarvan','Discuss your mining or petroleum project with Zarvan Consultancy Services.'],

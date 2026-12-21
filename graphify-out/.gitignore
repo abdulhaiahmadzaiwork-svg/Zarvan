@@ -1,0 +1,11 @@
+# Machine-specific or regenerable Graphify files
+.graphify_python
+.graphify_root
+cache/
+cost.json
+.graphify_build_state.json
+.graphify_partition_cache.json
+.graphify_labels.pending.json
+.graphify_labels.json.sig
+# Dated backups written by `graphify update`
+20*/

@@ -22,7 +22,7 @@ function Sectors() {
                     <span className="font-mono text-sm text-primary">{t("ui_b6589fc6ab0d")}{i + 1}</span>
                     <span className="text-xs uppercase tracking-widest text-muted-foreground">{s.tag}</span>
                   </div>
-                  <h2 className="mt-3 font-display text-3xl transition group-hover:text-primary md:text-4xl">{s.slug==="oil-gas"?<Link to="/sectors/oil-gas">{s.name}</Link>:s.name}</h2>
+                  <h2 className="mt-3 font-display text-3xl transition group-hover:text-primary md:text-4xl">{s.slug==="oil-gas"?<Link to="/sectors/oil-gas">{s.name}</Link>:s.slug==="mining-minerals"?<Link to="/sectors/mining-minerals">{s.name}</Link>:s.name}</h2>
                   <p className="mt-2 font-display text-lg text-foreground/90">{s.intro}</p>
                   <p className="mt-3 text-muted-foreground">{s.text}</p>
                 </div>

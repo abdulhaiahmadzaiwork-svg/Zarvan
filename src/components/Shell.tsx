@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { company } from "../lib/site";
+import { FooterWordmark, RevealText } from "./TypeMotion";
 const links = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
@@ -54,8 +55,8 @@ export function Footer() {
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">{company.footerTagline}</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">
-          {links.map((l) => <Link key={l.to} to={l.to} className="text-muted-foreground hover:text-foreground">{l.label}</Link>)}
-          <Link to="/contact" className="text-muted-foreground hover:text-foreground">{t("ui_b37456c4530b")}</Link>
+          {links.map((l) => <Link key={l.to} to={l.to} className="tm-link self-start text-muted-foreground hover:text-foreground">{l.label}</Link>)}
+          <Link to="/contact" className="tm-link self-start text-muted-foreground hover:text-foreground">{t("ui_b37456c4530b")}</Link>
         </div>
         <div className="text-sm text-muted-foreground">
           <LanguageSwitcher />
@@ -65,6 +66,7 @@ export function Footer() {
           <a href="/admin" className="mt-4 inline-block text-primary">{t("ui_1663a5b525cb")}</a>
         </div>
       </div>
+      <FooterWordmark name={company.shortName}/>
     </footer>);
 }
 export function PageHero({ eyebrow, title, text }: {
@@ -76,7 +78,7 @@ export function PageHero({ eyebrow, title, text }: {
       <div className="grid-bg absolute inset-0 opacity-60" aria-hidden/>
       <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-24">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight md:text-7xl">{title}</h1>
+        <RevealText text={title} emphasiseLast className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight md:text-7xl"/>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{text}</p>
       </div>
     </section>);

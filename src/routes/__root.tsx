@@ -4,6 +4,7 @@ import { Outlet, Link, createRootRouteWithContext, useRouter, useRouterState, He
 import { Header, Footer } from "../components/Shell";
 import {ClientSeo} from "../components/ClientSeo";
 import {MotionGuard} from "../components/MotionGuard";
+import { TypeMotion } from "../components/TypeMotion";
 import { NavigationEffects } from "../components/NavigationEffects";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { company } from "../lib/site";
@@ -57,7 +58,7 @@ function RootComponent() {
     const isStudio = useRouterState({ select: state => state.location.pathname.startsWith("/admin") });
     return (<QueryClientProvider client={queryClient}>
       <HeadContent />
-      <NavigationEffects /><MotionGuard />{!isStudio&&<ClientSeo/>}
+      <NavigationEffects /><MotionGuard />{!isStudio&&<TypeMotion />}{!isStudio&&<ClientSeo/>}
       <a className="skip-link" href="#main-content">{t("ui_0a4470d64e9d")}</a>
       {!isStudio && <Header />}
       <main id="main-content" tabIndex={-1}>
