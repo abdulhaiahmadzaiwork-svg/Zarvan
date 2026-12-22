@@ -48,7 +48,7 @@ function overview(){
   fig(Object.keys(byP).length+'<small> of 34</small>','provinces',`${L.reduce((n,r)=>n+r.prov.length,0)} province associations`,'#map-section'),
   fig(area.length?fmt(area.reduce((s,r)=>s+r.area,0))+' km²':'<span class="nd" style="font-size:16px">'+ND+'</span>','contract area',`${area.length} of ${L.length} records state an area`),
   fig(usd.length?money(usd.reduce((s,r)=>s+r.usd,0)):'<span class="nd" style="font-size:16px">'+ND+'</span>','committed investment',`US$ commitments only; ${usd.length} of ${L.length} records`),
-  fig(sc('Active')+sc('Production')+sc('Development')+sc('Exploration'),'current contracts',`active, exploration, development or production; ${stat.length} of ${L.length} state a status`)].join('');
+  fig(stat.length?sc('Active')+sc('Production')+sc('Development')+sc('Exploration'):'<span class="nd" style="font-size:16px">'+ND+'</span>','current contracts',`active, exploration, development or production; ${stat.length} of ${L.length} state a status`)].join('');
  $('mcount').textContent=String(R.length);
  $('navf').innerHTML=active()?`${L.length} of ${R.length} shown · <button type="button" class="linkbtn" data-clear="all">Clear filters</button>`:'';
  document.querySelectorAll('.seg button[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
@@ -185,7 +185,7 @@ function profile(){
  const e=r.epsc, pet=r.sec==='P';
  const inv=r.inv?(r.inv.basis==='commitment'?(r.inv.currency==='USD'?money(r.inv.amount):r.inv.currency+' '+fmt(r.inv.amount/1e6)+' m'):null):null;
  $('db').innerHTML=`<div class="dtop"><button type="button" class="x" data-close="1">← Back to the register</button><div class="btns"><button type="button" class="btn" data-dl="print-contract">Print or PDF</button><button type="button" class="btn" id="copy2">Copy link</button></div></div>
- <p class="ref" style="margin-top:12px">${esc(r.ref||'')} · ${pet?'Petroleum':'Mining'} · ${esc(SAMPLE?'Sample record':opts.verification[r.ver]||'')}</p><h2 id="dt">${esc(r.name)}</h2>
+ <p class="ref" style="margin-top:12px">${esc([r.ref,pet?'Petroleum':'Mining',SAMPLE?'Sample record':opts.verification[r.ver]].filter(Boolean).join(' · '))}</p><h2 id="dt">${esc(r.name)}</h2>
  <svg class="mini" viewBox="0 0 1000 780" aria-hidden="true">${codes.map(k=>`<path d="${P[k][1]}" fill-rule="evenodd" class="${r.prov.includes(k)?'on':''}"></path>`).join('')}</svg>
  ${section('A','General information',[['Contract type',r.type],['Commodity',r.com.map(c=>com[c].name)],['Commodity group',r.groups.map(g=>grp[g].name)],['Awarding authority',r.auth],['Award method',r.method],['Signature date',date(r.sig)],['Effective date',date(r.eff)],['Expiry date',date(r.exp)],['Term',r.term?r.term+' years':null],['Current status',r.status]])}
  ${section('B','Contractor',[['Contractor',r.cos],['Operator',r.op]])}
