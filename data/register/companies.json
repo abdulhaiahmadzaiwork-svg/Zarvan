@@ -1,0 +1,88 @@
+{
+ "companies": [
+  {
+   "id": "abu-saeed-mining-extraction-company",
+   "name": "Abu Saeed Mining Extraction Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "afghan-mining-extraction-and-processing-company",
+   "name": "Afghan Mining Extraction and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "azizi-energy",
+   "name": "Azizi Energy",
+   "country": "Afghanistan",
+   "parent": "Azizi Group"
+  },
+  {
+   "id": "delta-international-energy",
+   "name": "Delta International Energy",
+   "country": "Saudi Arabia",
+   "parent": "Delta International Holding Group"
+  },
+  {
+   "id": "enayat-esmat-mining-extraction-and-processing-company",
+   "name": "Enayat Esmat Mining Extraction and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "faryab-khatam-ul-anbiya-mining-extraction-and-processing-com",
+   "name": "Faryab Khatam-ul-Anbiya Mining Extraction and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "ikram-khalid-mining-extraction-and-processing-company",
+   "name": "Ikram Khalid Mining Extraction and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "khan-waziri-company",
+   "name": "Khan Waziri Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "nabi-afghan-mining-extraction-and-processing-company",
+   "name": "Nabi Afghan Mining Extraction and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "nangarhar-afghan-talc-mining-and-processing-company",
+   "name": "Nangarhar Afghan Talc Mining and Processing Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "nazari-rahimi-company",
+   "name": "Nazari Rahimi Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "reef-group-llc",
+   "name": "Reef Group LLC",
+   "country": "Azerbaijan",
+   "parent": null
+  },
+  {
+   "id": "subhan-momand-company",
+   "name": "Subhan Momand Company",
+   "country": "Afghanistan",
+   "parent": null
+  },
+  {
+   "id": "tng",
+   "name": "TNG",
+   "country": "Russia (Tatarstan)",
+   "parent": null
+  }
+ ]
+}

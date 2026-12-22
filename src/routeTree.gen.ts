@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as IndustryIntelligenceIndexRouteImport } from './routes/industry-intelligence/index'
+import { Route as IndustryIntelligenceMiningPetroleumContractsRouteImport } from './routes/industry-intelligence/mining-petroleum-contracts'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as SectorsIndexRouteImport } from './routes/sectors/index'
@@ -46,6 +48,18 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustryIntelligenceIndexRoute =
+  IndustryIntelligenceIndexRouteImport.update({
+    id: '/industry-intelligence/',
+    path: '/industry-intelligence/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustryIntelligenceMiningPetroleumContractsRoute =
+  IndustryIntelligenceMiningPetroleumContractsRouteImport.update({
+    id: '/industry-intelligence/mining-petroleum-contracts',
+    path: '/industry-intelligence/mining-petroleum-contracts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -83,9 +97,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/industry-intelligence/mining-petroleum-contracts': typeof IndustryIntelligenceMiningPetroleumContractsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/industry-intelligence/': typeof IndustryIntelligenceIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -96,9 +112,11 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/industry-intelligence/mining-petroleum-contracts': typeof IndustryIntelligenceMiningPetroleumContractsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/industry-intelligence': typeof IndustryIntelligenceIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -110,9 +128,11 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
+  '/industry-intelligence/mining-petroleum-contracts': typeof IndustryIntelligenceMiningPetroleumContractsRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/sectors/oil-gas': typeof SectorsOilGasRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/industry-intelligence/': typeof IndustryIntelligenceIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -125,9 +145,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/industry-intelligence/mining-petroleum-contracts'
     | '/insights/$slug'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/industry-intelligence/'
     | '/insights/'
     | '/sectors/'
     | '/services/'
@@ -138,9 +160,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/industry-intelligence/mining-petroleum-contracts'
     | '/insights/$slug'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/industry-intelligence'
     | '/insights'
     | '/sectors'
     | '/services'
@@ -151,9 +175,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/projects'
+    | '/industry-intelligence/mining-petroleum-contracts'
     | '/insights/$slug'
     | '/sectors/oil-gas'
     | '/services/$slug'
+    | '/industry-intelligence/'
     | '/insights/'
     | '/sectors/'
     | '/services/'
@@ -165,9 +191,11 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
+  IndustryIntelligenceMiningPetroleumContractsRoute: typeof IndustryIntelligenceMiningPetroleumContractsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   SectorsOilGasRoute: typeof SectorsOilGasRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  IndustryIntelligenceIndexRoute: typeof IndustryIntelligenceIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   SectorsIndexRoute: typeof SectorsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -208,6 +236,20 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industry-intelligence/': {
+      id: '/industry-intelligence/'
+      path: '/industry-intelligence'
+      fullPath: '/industry-intelligence/'
+      preLoaderRoute: typeof IndustryIntelligenceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industry-intelligence/mining-petroleum-contracts': {
+      id: '/industry-intelligence/mining-petroleum-contracts'
+      path: '/industry-intelligence/mining-petroleum-contracts'
+      fullPath: '/industry-intelligence/mining-petroleum-contracts'
+      preLoaderRoute: typeof IndustryIntelligenceMiningPetroleumContractsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights/': {
@@ -261,9 +303,12 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
+  IndustryIntelligenceMiningPetroleumContractsRoute:
+    IndustryIntelligenceMiningPetroleumContractsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   SectorsOilGasRoute: SectorsOilGasRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  IndustryIntelligenceIndexRoute: IndustryIntelligenceIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   SectorsIndexRoute: SectorsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
