@@ -10,6 +10,7 @@ const pages:Record<string,[string,string]>={
  '/sectors':['Sectors','Mining and petroleum advisory from exploration planning through project delivery.'],
  '/sectors/oil-gas':['Oil & Gas','Petroleum exploration, development planning, production studies and project economics.'],
  '/projects':['Selected work','Illustrative service scopes. Verified project records are pending.'],
+ '/industry-intelligence/mining-petroleum-contracts':['Afghanistan Mining and Petroleum Contracts','Explore Afghanistan’s publicly disclosed mining and petroleum contracts through an interactive map, commodity statistics, provincial distribution and searchable contract register.'],
  '/insights':['Insights','Draft articles on mining and petroleum project decisions.'],
  '/contact':['Contact Zarvan','Discuss your mining or petroleum project with Zarvan Consultancy Services.'],
 };

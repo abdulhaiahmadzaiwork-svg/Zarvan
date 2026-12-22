@@ -2,7 +2,7 @@ import {t} from '../i18n';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { homeServices } from './home/home-content';
 import { services, insights } from '../lib/site';
-const labels: Record<string, string> = { 'oil-gas':'Oil & Gas',about: 'About', sectors: 'Sectors', services: 'Services', projects: 'Projects', insights: 'Insights', contact: 'Contact' };
+const labels: Record<string, string> = { 'oil-gas':'Oil & Gas',about: 'About', sectors: 'Sectors', services: 'Services', projects: 'Projects', insights: 'Insights', 'industry-intelligence': 'Industry Intelligence', 'mining-petroleum-contracts': 'Mining & Petroleum Contracts', contact: 'Contact' };
 export function Breadcrumbs() {
     const pathname = useRouterState({ select: s => s.location.pathname });
     const parts = pathname.split('/').filter(Boolean);
