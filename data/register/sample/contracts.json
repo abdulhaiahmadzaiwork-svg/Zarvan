@@ -10758,6 +10758,22 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": [
+     "2D seismic, 1,200 line km",
+     "One exploration well to 3,500 m"
+    ],
+    "cond": [
+     "Second exploration well, subject to first-well results",
+     "3D seismic over any discovery"
+    ],
+    "royalty": "15% of crude oil",
+    "cost": "Up to 70% of production per year",
+    "profit": "By R-factor tranche",
+    "bonus": "US$ 2 million on signature",
+    "relinq": "25% of the area at the end of the first phase",
+    "guarantee": "Bank guarantee covering the firm programme"
    }
   },
   {
@@ -10819,6 +10835,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -10880,6 +10906,21 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": [
+     "Reprocessing of 800 km of legacy 2D seismic",
+     "Re-entry and test of one legacy well"
+    ],
+    "cond": [
+     "Appraisal well, subject to a successful test"
+    ],
+    "royalty": "10% of natural gas",
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -10937,6 +10978,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -10995,6 +11046,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -11056,6 +11117,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -11113,6 +11184,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -11175,6 +11256,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -11236,6 +11327,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   },
   {
@@ -11297,6 +11398,16 @@
     "deposits": [],
     "blocks": [],
     "fields": []
+   },
+   "epsc": {
+    "firm": null,
+    "cond": null,
+    "royalty": null,
+    "cost": null,
+    "profit": null,
+    "bonus": null,
+    "relinq": null,
+    "guarantee": null
    }
   }
  ]
