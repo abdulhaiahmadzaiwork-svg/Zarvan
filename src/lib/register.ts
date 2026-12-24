@@ -30,9 +30,13 @@ export type Contract = {
   investment: Investment | null; investment_note: string | null; value_as_published: string | null;
   royalty: string | null; technical: string | null; employment: string | null; social_commitment: string | null;
   history: { date: string; event: string }[];
-  sources: { url: string; title?: string | null; issuer?: string | null; reference?: string | null; published?: string | null; page?: string | null; checked?: string | null }[];
+  sources: { url: string | null; title?: string | null; issuer?: string | null; reference?: string | null; published?: string | null; page?: string | null; checked?: string | null }[];
   verification: { status: "verified" | "reported" | "single-source" | string; checked: string };
   related: { deposits: string[]; blocks: string[]; fields: string[] };
+  /** The row exactly as it appears in a listed source (for example the Ministry's list of mines), in the source's language. */
+  as_listed?: Record<string, string>;
+  /** Discrepancies or gaps in the source, stated in plain words. */
+  data_notes?: string[];
 };
 export type Company = { id: string; name: string; country: string | null; parent: string | null };
 export type Commodity = { id: string; name: string; group: string; colour: string };
@@ -73,6 +77,7 @@ export const awardYear = (c: Contract) => c.dates.signature.slice(0, 4);
 export const VERIFICATION: Record<string, { label: string; text: string }> = {
   verified: { label: "Verified", text: "Checked against an available primary contract document." },
   "officially-announced": { label: "Officially announced", text: "Supported by an official public announcement; the contract itself was not available for review." },
+  "ministry-list": { label: "Ministry list", text: "Listed in a Ministry of Mines and Petroleum list of mining contracts; the contract itself was not available for review." },
   "partially-documented": { label: "Partially documented", text: "Some information is available from published reports, but important contractual details remain unavailable." },
   "under-review": { label: "Under review", text: "Requires further verification. Not published." },
   sample: { label: "Sample data", text: "Illustrative placeholder for development. Not a real contract." },

@@ -9,7 +9,7 @@ export function toEngineRecord(c: Contract): EngineRecord {
     block: c.block, basin: c.basin, cos: c.contractors.map(companyName), op: c.operator ? companyName(c.operator) : null,
     sig: c.dates.signature, eff: c.dates.effective, exp: c.dates.expiry, term: c.term_years, expl: c.exploration_period, status: c.status, area: c.area_km2,
     inv: c.investment, royalty: c.royalty, tech: c.technical, emp: c.employment, social: c.social_commitment, hist: c.history,
-    src: c.sources, auth: c.awarding_authority, method: c.award_method, ver: c.verification.status, epsc,
+    src: c.sources, auth: c.awarding_authority, method: c.award_method, ver: c.verification.status, epsc, pub: c.as_listed ?? null, notes: c.data_notes ?? [],
   };
 }
 

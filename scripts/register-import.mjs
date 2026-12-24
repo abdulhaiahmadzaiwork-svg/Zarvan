@@ -48,7 +48,7 @@ const COLUMNS = ["id", "reference", "contract_name", "alt_names", "sector", "con
   "contractors", "operator", "signature_date", "effective_date", "expiry_date", "term_years", "exploration_period", "status", "status_checked",
   "area_km2", "investment_amount", "investment_currency", "investment_basis", "royalty", "verification", "source_urls", "source_issuer",
   "source_title", "source_reference", "source_published", "source_page", "source_checked", "publication", "internal_notes"];
-const VERIFICATION = ["verified", "officially-announced", "partially-documented", "under-review"];
+const VERIFICATION = ["verified", "officially-announced", "ministry-list", "partially-documented", "under-review"];
 const SECTORS = ["Mining", "Petroleum"];
 const STATUSES = ["Exploration", "Development", "Production", "Active", "Suspended", "Expired", "Terminated", "Relinquished"];
 const BASIS = ["commitment", "contract price"];
@@ -83,7 +83,7 @@ const ids = new Map(), keys = new Map(), out = [], newCompanies = [];
 rows.forEach((cells, i) => {
   const line = i + 2;
   const r = Object.fromEntries(header.map((h, j) => [h, (cells[j] ?? "").trim()]));
-  for (const c of REQUIRED) if (!r[c]) err(line, `"${c}" is empty`);
+  for (const c of REQUIRED) if (!r[c]) { if (c === "signature_date" && r.verification === "ministry-list") warn(line, "signature date is empty or not a valid date in the source list"); else err(line, `"${c}" is empty`); }
   if (r.sector && !SECTORS.includes(r.sector)) err(line, `sector "${r.sector}" must be Mining or Petroleum`);
   const commodities = list(r.commodities).map((k) => { const id = commodityBy.get(norm(k)); if (!id) err(line, `unknown commodity "${k}" (add it to data/register/commodities.json first)`); return id; }).filter(Boolean);
   const provinces = list(r.provinces).map((p) => { const code = provinceBy.get(norm(p)); if (!code) err(line, `invalid province "${p}"`); return code; }).filter(Boolean);
@@ -99,7 +99,7 @@ rows.forEach((cells, i) => {
   for (const u of urls) if (!/^https?:\/\/\S+$/.test(u)) err(line, `source URL "${u}" is not a valid http(s) address`);
   const publication = r.publication || "published";
   if (!["published", "draft"].includes(publication)) err(line, `publication must be published or draft`);
-  if (publication === "published" && r.verification !== "under-review" && !urls.length) err(line, "a published record needs at least one source URL");
+  if (publication === "published" && r.verification !== "under-review" && !urls.length && !r.source_title) err(line, "a published record needs a source URL, or a source title for an official document that is not online");
   if (r.verification === "verified" && !urls.length) err(line, "a verified record needs its source document");
 
   const id = r.id || `${r.signature_date || "undated"}-${slug(r.contract_name || "contract")}`;

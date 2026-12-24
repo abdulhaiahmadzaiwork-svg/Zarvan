@@ -107,6 +107,42 @@
    "colour": "#C29A8E"
   },
   {
+   "id": "travertine",
+   "name": "Travertine",
+   "group": "non-metallic",
+   "colour": "#B49A72"
+  },
+  {
+   "id": "onyx-marble",
+   "name": "Onyx marble",
+   "group": "non-metallic",
+   "colour": "#8D7A64"
+  },
+  {
+   "id": "fluorite",
+   "name": "Fluorite",
+   "group": "non-metallic",
+   "colour": "#6B4C8A"
+  },
+  {
+   "id": "serpentine",
+   "name": "Serpentine",
+   "group": "non-metallic",
+   "colour": "#4E6650"
+  },
+  {
+   "id": "granite",
+   "name": "Granite",
+   "group": "non-metallic",
+   "colour": "#837E78"
+  },
+  {
+   "id": "sulphur",
+   "name": "Sulphur",
+   "group": "non-metallic",
+   "colour": "#C2A630"
+  },
+  {
    "id": "lapis-lazuli",
    "name": "Lapis lazuli",
    "group": "stones",
@@ -129,6 +165,24 @@
    "name": "Tourmaline",
    "group": "stones",
    "colour": "#4F7A6A"
+  },
+  {
+   "id": "nephrite",
+   "name": "Nephrite",
+   "group": "stones",
+   "colour": "#5F7F52"
+  },
+  {
+   "id": "chalcedony",
+   "name": "Chalcedony",
+   "group": "stones",
+   "colour": "#5E9290"
+  },
+  {
+   "id": "rose-quartz",
+   "name": "Rose quartz",
+   "group": "stones",
+   "colour": "#B5727F"
   },
   {
    "id": "coal",
