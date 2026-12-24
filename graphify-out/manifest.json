@@ -1116,9 +1116,9 @@
     "semantic_hash": ""
   },
   "src/routes/industry-intelligence/mining-petroleum-contracts.tsx": {
-    "mtime": 1798103038.0556972,
-    "seen": 1798103066.8400147,
-    "ast_hash": "8a241807c7ed1c7b0878170513895b58",
+    "mtime": 1798103399.2611122,
+    "seen": 1798103446.4287329,
+    "ast_hash": "6d3466f2aee5851bb95498902115045d",
     "semantic_hash": ""
   },
   "src/styles/register.css": {

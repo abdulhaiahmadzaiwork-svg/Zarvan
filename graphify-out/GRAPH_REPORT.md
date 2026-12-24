@@ -1,7 +1,7 @@
 # Graph Report - Zarvan  (2026-12-24)
 
 ## Corpus Check
-- 194 files · ~152,366 words
+- 194 files · ~152,397 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .csv 2, (none) 1, .toml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f3347aa3`
+- Built from commit: `7b70789e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -103,8 +103,8 @@
 3. `t()` - 39 edges
 4. `@tanstack/react-router` - 38 edges
 5. `EngineeringEngine` - 34 edges
-6. `mountRegister()` - 29 edges
-7. `LiteEngine` - 29 edges
+6. `LiteEngine` - 29 edges
+7. `mountRegister()` - 29 edges
 8. `buildOilfield()` - 28 edges
 9. `meta()` - 25 edges
 10. `cms()` - 25 edges
@@ -380,16 +380,16 @@ Nodes (9): @radix-ui/react-slot@^1.2.4, @radix-ui/react-slot, Breadcrumb, Breadc
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `meta`, `Sidebar and Sheet UI`, `Menus, Cards and Tables UI`, `Publishing Studio and Articles`, `package.json`, `Data Intelligence Hero`, `class-variance-authority`, `Dialogs, Buttons and Calendar`, `Pumpjack.tsx`, `Command Palette UI`, `Form and Label UI`, `menubar.tsx`, `@tanstack/react-router`, `Chart UI`, `Drawer UI`, `Navigation Menu UI`, `t`, `dependencies`, `Shell.tsx`, `mining-petroleum-contracts.tsx`, `site.ts`, `services/$slug.tsx`, `ProcessShowcase.tsx`, `carousel.tsx`, `EngineeringExplorer.tsx`, `lucide-react`, `home-content.ts`, `OilGasAnimation.tsx`, `breadcrumb.tsx`?**
-  _High betweenness centrality (0.337) - this node is a cross-community bridge._
+  _High betweenness centrality (0.351) - this node is a cross-community bridge._
 - **What connects `graphify Knowledge Graph Tooling Instructions`, `Shell.tsx Header/Footer wrapping <Outlet /> in __root`, `Site Content in src/lib/site.ts` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `meta` be split into smaller, more focused modules?**
   _Cohesion score 0.1339031339031339 - nodes in this community are weakly interconnected._
 - **Why does `three` connect `engine.ts` to `package.json`, `Data Intelligence Hero`, `Build and Content Scripts`, `fields.ts`, `dependencies`, `liteEngine.ts`, `ProcessShowcase.tsx`?**
-  _High betweenness centrality (0.106) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Should `cms.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05540499849442939 - nodes in this community are weakly interconnected._
 - **Why does `@tanstack/react-router` connect `@tanstack/react-router` to `meta`, `Publishing Studio and Articles`, `package.json`, `Data Intelligence Hero`, `t`, `dependencies`, `Shell.tsx`, `mining-petroleum-contracts.tsx`, `site.ts`, `services/$slug.tsx`, `ProcessShowcase.tsx`, `home-content.ts`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `Sidebar and Sheet UI` be split into smaller, more focused modules?**
   _Cohesion score 0.05450733752620545 - nodes in this community are weakly interconnected._

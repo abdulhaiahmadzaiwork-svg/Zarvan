@@ -85,7 +85,8 @@ const RegisterEngine = memo(function RegisterEngine() {
     return mountRegister(root, {
       ...engineData(), updated: registerUpdated, sample: isSample, disclaimer: DISCLAIMER,
       path: REGISTER_PATH, location: () => router.history.location, subscribe: (fn) => router.history.subscribe(fn),
-      push: (url) => router.history.push(url), replace: (url) => router.history.replace(url),
+      // Filter and drawer changes update the query string only, so the page keeps its scroll position.
+      push: (url) => void router.navigate({ href: url, resetScroll: false }), replace: (url) => void router.navigate({ href: url, replace: true, resetScroll: false }),
       go: (href) => { void router.navigate({ href }); },
       enquiryHref: (r) => `/contact?about=${encodeURIComponent(`Contract assessment: ${r.ref ?? r.name}`)}`,
     });
